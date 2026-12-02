@@ -1,0 +1,17 @@
+{
+  "name": "store-themes",
+  "private": true,
+  "description": "Front-end development tooling for the Store Themes project",
+  "scripts": {
+    "lint:js": "wp-scripts lint-js \"wp-content/{plugins/store-kit,themes/pure}/**/*.js\" --no-error-on-unmatched-pattern",
+    "lint:css": "wp-scripts lint-style \"wp-content/{plugins/store-kit,themes/pure}/**/*.css\" --allow-empty-input",
+    "lint": "npm run lint:js && npm run lint:css",
+    "format": "wp-scripts format wp-content/plugins/store-kit wp-content/themes/pure",
+    "test:e2e": "playwright test",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@wordpress/scripts": "^37.2.0"
+  }
+}

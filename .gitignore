@@ -1,3 +1,29 @@
-.DS_Store
+# Secrets and local environment
+.env
+*.local
+
+# Dependencies
+/vendor/
 node_modules/
+
+# WordPress core, uploads and cache (live in Docker volumes)
+/wordpress/
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
 *.log
+.phpcs-cache
+.phpunit.cache/
+
+# Playwright
+test-results/
+playwright-report/
+
+# Third-party themes that WordPress places on the bind-mounted themes folder; only our themes are tracked.
+/wp-content/themes/*
+!/wp-content/themes/pure

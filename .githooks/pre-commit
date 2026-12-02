@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Blocks the commit if changed PHP/JS/CSS files fail the linters.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+staged() { git diff --cached --name-only --diff-filter=ACM | grep -E "$1" || true; }
+
+if [ -n "$(staged '\.php$')" ]; then
+	echo "→ phpcs"
+	composer lint --quiet
+fi
+
+if [ -n "$(staged '\.(js|css)$')" ]; then
+	echo "→ eslint + stylelint"
+	npm run --silent lint
+fi

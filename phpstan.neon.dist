@@ -1,0 +1,21 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+parameters:
+    level: 5
+    paths:
+        - wp-content/plugins/store-kit
+        # Add each new theme here.
+        - wp-content/themes/pure
+    excludePaths:
+        - wp-content/plugins/store-kit/languages
+        - wp-content/themes/*/languages
+    bootstrapFiles:
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+    ignoreErrors:
+        # WC()->cart is typed non-null in the stubs, but it is null outside the
+        # front end (REST, cron, admin), so the guard in cart_count_fragment() is required.
+        -
+            message: '#^Ternary operator condition is always true\.$#'
+            identifier: ternary.alwaysTrue
+            path: wp-content/themes/pure/inc/woocommerce.php
+            count: 1

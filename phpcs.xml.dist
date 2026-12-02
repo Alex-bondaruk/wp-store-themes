@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<ruleset name="Store Themes">
+	<description>store-themes coding standards: WordPress + PHP 8.1+ compatibility.</description>
+
+	<!-- Add each new theme here. -->
+	<file>wp-content/themes/pure</file>
+	<file>wp-content/plugins/store-kit</file>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg name="cache" value=".phpcs-cache"/>
+	<arg value="ps"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="WordPress-Extra"/>
+	<rule ref="WordPress-Docs"/>
+
+	<config name="testVersion" value="8.1-"/>
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="pure"/>
+				<element value="store-kit"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="Pure"/>
+				<element value="pure"/>
+				<element value="StoreKit"/>
+				<element value="storekit"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

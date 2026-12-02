@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: PHPCS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer lint
+
+  specs:
+    name: Spec traceability
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/check-specs.sh
+
+  phpstan:
+    name: PHPStan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer phpstan
+
+  phpunit:
+    name: PHPUnit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer test
+
+  frontend:
+    name: ESLint + Stylelint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: composer install --no-interaction --prefer-dist
+      - name: Composer advisories (blocking)
+        run: composer audit
+      - run: npm ci
+      - name: npm advisories, shipped dependencies (blocking)
+        run: npm audit --omit=dev
+      # Dev tooling only (transitive deps of @wordpress/scripts); fixing needs a
+      # breaking major bump, so it is reported but does not fail the build.
+      - name: npm advisories, dev tooling (informational)
+        run: npm audit
+        continue-on-error: true
+
+  e2e:
+    name: E2E (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      E2E_BASE_URL: http://localhost:8080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Throwaway CI credentials; the stack lives only for this job.
+      - name: Prepare environment file
+        run: cp .env.example .env
+      - name: Start the stack
+        run: docker compose up -d --wait
+      - name: Install WordPress and WooCommerce
+        run: scripts/install.sh
+      - name: Seed demo products
+        run: scripts/seed-demo.sh
+      - run: npm run test:e2e
+      - name: Diagnose the shop page
+        if: failure()
+        run: |
+          {
+            docker compose run --rm -T wpcli wp post list --post_type=product --fields=ID,post_title,post_status || true
+            echo "coming_soon: $(docker compose run --rm -T wpcli wp option get woocommerce_coming_soon 2>&1 || true)"
+            docker compose run --rm -T wpcli wp eval 'echo "shop permalink: ", get_permalink( wc_get_page_id( "shop" ) ), "\n";' || true
+            curl -sSL -o /tmp/shop.html -w 'shop: %{http_code} %{url_effective}\n' http://localhost:8080/shop/ || true
+            grep -o '<title>[^<]*' /tmp/shop.html || true
+            echo "product markers: $(grep -c 'class="product' /tmp/shop.html || true)"
+            sed -e 's/<script.*//' /tmp/shop.html | head -c 1200
+          } > /tmp/diag.txt 2>&1
+          # Surfaced as an annotation so it is readable without opening the raw log.
+          msg=$(sed -e 's/%/%25/g' -e 's/\r//g' /tmp/diag.txt | awk 'BEGIN{ORS="%0A"}1')
+          echo "::error title=shop-diagnostics::${msg}"
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
