@@ -1,0 +1,45 @@
+<?php
+/**
+ * WooCommerce integration: page wrappers and the header cart counter.
+ *
+ * @package Pure
+ */
+
+namespace Pure\Theme;
+
+defined( 'ABSPATH' ) || exit;
+
+// Replace the default WooCommerce wrappers with our own.
+remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
+remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
+
+/**
+ * Opens the shop page container.
+ */
+function shop_wrapper_start(): void {
+	echo '<div class="pure-container pure-shop"><main class="pure-shop__main">';
+}
+add_action( 'woocommerce_before_main_content', __NAMESPACE__ . '\shop_wrapper_start', 10 );
+
+/**
+ * Closes the shop page container.
+ */
+function shop_wrapper_end(): void {
+	echo '</main></div>';
+}
+add_action( 'woocommerce_after_main_content', __NAMESPACE__ . '\shop_wrapper_end', 10 );
+
+/**
+ * Refreshes the header cart counter after adding a product (AJAX fragment).
+ *
+ * @param array<string, string> $fragments WooCommerce fragments.
+ * @return array<string, string>
+ */
+function cart_count_fragment( array $fragments ): array {
+	$count = WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+
+	$fragments['span.pure-cart__count'] = '<span class="pure-cart__count">' . esc_html( (string) $count ) . '</span>';
+
+	return $fragments;
+}
+add_filter( 'woocommerce_add_to_cart_fragments', __NAMESPACE__ . '\cart_count_fragment' );

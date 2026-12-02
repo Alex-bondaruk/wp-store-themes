@@ -1,0 +1,71 @@
+/* Design tokens: replace with the project's design (Figma variables). */
+:root {
+	--pure-color-text: #1a1a1a;
+	--pure-color-bg: #fff;
+	--pure-color-accent: #2563eb;
+	--pure-color-muted: #f3f4f6;
+	--pure-radius: 8px;
+	--pure-container: 1200px;
+}
+
+body {
+	margin: 0;
+	color: var(--pure-color-text);
+	background: var(--pure-color-bg);
+	font-family: system-ui, sans-serif;
+}
+
+.pure-container {
+	max-width: var(--pure-container);
+	margin: 0 auto;
+	padding: 0 16px;
+}
+
+.pure-header {
+	border-bottom: 1px solid var(--pure-color-muted);
+}
+
+.pure-header__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 64px;
+}
+
+.pure-header__logo {
+	color: inherit;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.pure-header__tools {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.pure-menu,
+.pure-lang {
+	display: flex;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pure-cart__count {
+	display: inline-block;
+	min-width: 1.5em;
+	padding: 0 6px;
+	color: #fff;
+	text-align: center;
+	background: var(--pure-color-accent);
+	border-radius: 999px;
+}
+
+.pure-footer {
+	margin-top: 48px;
+	padding: 24px 0;
+	background: var(--pure-color-muted);
+}

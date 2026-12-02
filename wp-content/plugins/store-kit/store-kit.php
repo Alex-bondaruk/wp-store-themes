@@ -1,0 +1,29 @@
+<?php
+/**
+ * Plugin Name: Store Kit
+ * Description: Business logic of the store (catalog, checkout, integrations). Presentation lives in the theme.
+ * Domain Path: /languages
+ * Version: 0.1.0
+ * Requires at least: 6.5
+ * Requires PHP: 8.1
+ * Text Domain: store-kit
+ *
+ * @package StoreKit
+ */
+
+namespace StoreKit;
+
+defined( 'ABSPATH' ) || exit;
+
+const VERSION = '0.1.0';
+
+require_once __DIR__ . '/includes/class-compat.php';
+
+Compat::init( __FILE__ );
+
+add_action(
+	'init',
+	static function (): void {
+		load_plugin_textdomain( 'store-kit', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	}
+);
