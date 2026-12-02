@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Store templates - showcase</title>
+	<link rel="stylesheet" href="shared/base.css">
+	<style>
+		body { background: #f4f4f6; color: #1b1b1f; padding: 48px 24px; }
+		main { max-width: 1100px; margin: 0 auto; }
+		h1 { margin-bottom: 8px; font-size: 36px; }
+		.lead { margin-bottom: 32px; color: #5b5b63; }
+		.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+		.item { display: grid; gap: 8px; padding: 20px; border-radius: 16px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 8%); transition: transform 0.2s; }
+		.item:hover { transform: translateY(-3px); }
+		.item h2 { font-size: 20px; }
+		.item p { color: #5b5b63; font-size: 14px; }
+		.meta { display: flex; flex-wrap: wrap; gap: 6px; }
+		.meta span { padding: 2px 10px; border-radius: 999px; background: #eceef3; font-size: 12px; }
+		.frame { overflow: hidden; border-radius: 10px; border: 1px solid #e3e3e8; aspect-ratio: 16 / 10; }
+		.frame iframe { width: 1440px; height: 900px; border: 0; transform: scale(0.215); transform-origin: 0 0; pointer-events: none; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Store templates</h1>
+		<p class="lead">Five storefront directions for a WordPress + WooCommerce shop. Pick the closest one; colours, fonts and content are adapted to the brand.</p>
+		<div class="list">
+			<a class="item" href="templates/marketplace-dense/index.html">
+				<div class="frame"><iframe src="templates/marketplace-dense/index.html" title="Preview" loading="lazy" tabindex="-1"></iframe></div>
+				<h2>Dense marketplace</h2>
+				<p>Large catalogs: mega menu, promo tiles, compact product grid.</p>
+				<div class="meta"><span>Large catalog</span><span>Static</span></div>
+			</a>
+			<a class="item" href="templates/clean-minimal/index.html">
+				<div class="frame"><iframe src="templates/clean-minimal/index.html" title="Preview" loading="lazy" tabindex="-1"></iframe></div>
+				<h2>Clean minimal</h2>
+				<p>Few products with a premium feel: big type, white space.</p>
+				<div class="meta"><span>Small catalog</span><span>Subtle animation</span></div>
+			</a>
+			<a class="item" href="templates/dark-immersive/index.html">
+				<div class="frame"><iframe src="templates/dark-immersive/index.html" title="Preview" loading="lazy" tabindex="-1"></iframe></div>
+				<h2>Dark immersive</h2>
+				<p>Drops, gear and youth brands: dark theme, one neon accent.</p>
+				<div class="meta"><span>Brand-led</span><span>Animated</span></div>
+			</a>
+			<a class="item" href="templates/editorial-lifestyle/index.html">
+				<div class="frame"><iframe src="templates/editorial-lifestyle/index.html" title="Preview" loading="lazy" tabindex="-1"></iframe></div>
+				<h2>Editorial lifestyle</h2>
+				<p>Fashion, home, beauty: photography-led, serif headings.</p>
+				<div class="meta"><span>Storytelling</span><span>Light motion</span></div>
+			</a>
+			<a class="item" href="templates/utility-classic/index.html">
+				<div class="frame"><iframe src="templates/utility-classic/index.html" title="Preview" loading="lazy" tabindex="-1"></iframe></div>
+				<h2>Utility classic</h2>
+				<p>Everyday goods and furniture: filters first, clear stock info.</p>
+				<div class="meta"><span>Filters</span><span>No animation</span></div>
+			</a>
+		</div>
+	</main>
+</body>
+</html>
