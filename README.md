@@ -1,4 +1,4 @@
-# wp-store-showcase
+# wp-store-themes
 
 Prototype store templates to show to prospective clients. Static HTML/CSS pages (no build step, no external
 assets) that demonstrate different storefront directions for any kind of products. The chosen direction is later
