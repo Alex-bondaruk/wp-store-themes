@@ -30,4 +30,4 @@ decision (ADR) -> spec (docs/specs) -> tests (tests/) -> code -> check (CI) -> r
 
 | Spec | Title | Status |
 |---|---|---|
-| [0001](0001-theme-pure.md) | Theme "Pure" (clean minimal), all pages | Draft |
+| [0001](0001-theme-pure.md) | Theme "Pure" (clean minimal), all pages | Approved |

@@ -1,6 +1,6 @@
 # Spec 0001: Theme "Pure" (clean minimal), full page set
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-02
 - Related: `docs/adr/0001-content-editing-model.md`, `docs/adr/0003-custom-fields-spike-result.md`, `docs/pages.md`, `docs/plan.md`; static prototype `templates/clean-minimal/`
@@ -17,7 +17,7 @@ performance and E2E checks on a seeded demo site.
 
 ## Non-goals
 Real copy, photos and legal texts (client supplied); payment, delivery and Nova Poshta integrations; wishlist and
-compare; the other four directions (separate specs); Polylang and translations of the theme (later slice); a visual
+compare (planned for a later phase, skipped now); the other four directions (separate specs); Polylang and translations of the theme (later slice); a visual
 page builder.
 
 ## Scenarios
@@ -39,10 +39,11 @@ page builder.
 | S0001-AC8 | Given the theme, when `composer lint`, `composer phpstan` and `npm run lint` run, then all pass | CI |
 | S0001-AC9 | Given a fresh stack, when `scripts/seed-pages.sh` runs twice, then all pages exist once with lorem ipsum and demo products (idempotent) | `tests/e2e/pages.spec.js` |
 | S0001-AC10 | Given colours and fonts in `theme.json`, when a token changes, then the editor and the site both reflect it | `manual: change one token and compare` |
+| S0001-AC11 | Given any page, when its network requests are listed, then fonts total at most 60 KB in at most two WOFF2 files, all self-hosted, and icons come from one SVG sprite (no icon font) | `tests/e2e/assets.spec.js` |
 
 ## Design and behaviour
 Direction "Pure": light background, large type, white space, subtle reveal animation (disabled with
-`prefers-reduced-motion`), system font stack (no web-font requests), gradient placeholders until real images exist.
+`prefers-reduced-motion`), system font stack by default, at most one small self-hosted WOFF2 text font if the brand needs it, SVG sprite for icons, gradient placeholders until real images exist.
 Prototype reference: `templates/clean-minimal/`. States to cover: empty cart, no search results, out of stock, 404.
 
 ## Data, hooks and interfaces
@@ -59,16 +60,17 @@ page. No personal data stored by the theme.
 English source strings with the `pure` text domain. Translations and Polylang are a later slice.
 
 ## Performance
-Targets in S0001-AC7. Rules: no jQuery on non-shop pages beyond what WooCommerce loads, no web fonts, images with
+Targets in S0001-AC7. Rules: no jQuery on non-shop pages beyond what WooCommerce loads, fonts and icons per `docs/adr/0004-fonts-and-icons.md`, images with
 width/height and `loading="lazy"`, critical CSS inline, one small stylesheet per page type.
 
 ## Risks and open questions
-1. **Theme slug and name.** Recommendation: slug `pure`, namespace `Pure\Theme`, CSS prefix `pure-`.
-2. **"Pricing" page.** Recommendation: a plan/tier cards pattern (for example wholesale or loyalty tiers) that can be
-   reused for delivery tariffs. Owner: confirm this meaning.
-3. **Wishlist and compare** out of v1. Recommendation: yes.
-4. **Lighthouse thresholds** are calibrated on the first run; adjust only with a recorded reason.
-5. Content-only behaviour of SCF fields inside patterns is untested (ADR 0003); check in slice 3.
+1. **Theme slug and name.** Decided by the owner: slug `pure`, namespace `Pure\Theme`, CSS prefix `pure-`.
+2. **"Pricing" page.** Decided: not needed; prices live on product cards and product pages.
+3. **Wishlist and compare.** Decided: planned for a later phase, not in this spec.
+4. **Fonts and icons.** Decided: system fonts by default; a small self-hosted font and an icon set are allowed under
+   `docs/adr/0004-fonts-and-icons.md`.
+5. **Lighthouse thresholds** are calibrated on the first run; adjust only with a recorded reason.
+6. Content-only behaviour of SCF fields inside patterns is untested (ADR 0003); check in slice 3.
 
 ## Slices
 1. Repository scaffold: Docker stack, scripts and CI reused from `wp-store-base`; static prototypes move to `prototypes/`.
@@ -85,3 +87,4 @@ width/height and `loading="lazy"`, critical CSS inline, one small stylesheet per
 
 ## Change log
 - 2026-12-02: first draft.
+- 2026-12-02: approved by the owner; pricing page dropped, wishlist/compare deferred, fonts and icons rule added (AC11).
