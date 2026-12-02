@@ -1,0 +1,294 @@
+/* Direction 5: utility classic. Task-first layout with filters; no animation. */
+:root {
+	--ink: #111;
+	--muted: #666;
+	--bg: #fff;
+	--soft: #f5f5f5;
+	--line: #dfdfdf;
+	--brand: #0058a3;
+	--yellow: #fbd914;
+	--warn: #c8530a;
+	--ok: #0a8a4a;
+}
+
+body {
+	color: var(--ink);
+	background: var(--bg);
+	font-size: 14px;
+}
+
+.utility {
+	display: flex;
+	justify-content: flex-end;
+	gap: 24px;
+	padding: 6px 32px;
+	background: var(--soft);
+	font-size: 12px;
+}
+
+.head {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	padding: 16px 32px;
+}
+
+.logo {
+	padding: 6px 14px;
+	border-radius: 4px;
+	background: var(--brand);
+	color: var(--yellow);
+	font-size: 22px;
+	font-weight: 800;
+}
+
+.search {
+	flex: 1;
+}
+
+.search input {
+	width: 100%;
+	padding: 12px 18px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--soft);
+}
+
+.head nav {
+	display: flex;
+	gap: 20px;
+}
+
+.pills {
+	display: flex;
+	gap: 8px;
+	padding: 0 32px 16px;
+	overflow-x: auto;
+}
+
+.pills a {
+	flex: none;
+	padding: 8px 16px;
+	border-radius: 999px;
+	background: var(--soft);
+	font-weight: 600;
+}
+
+.pills a:hover {
+	background: var(--ink);
+	color: #fff;
+}
+
+.mosaic {
+	display: grid;
+	grid-template-columns: 2fr repeat(2, 1fr);
+	grid-template-rows: repeat(2, 240px);
+	gap: 8px;
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 0 32px;
+}
+
+.mosaic a {
+	position: relative;
+	overflow: hidden;
+}
+
+.mosaic .big {
+	grid-row: span 2;
+}
+
+.mosaic .ph {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+}
+
+.mosaic a:nth-child(1) .ph {
+	--ph-a: #d6b28a;
+	--ph-b: #a97a50;
+}
+
+.mosaic a:nth-child(2) .ph {
+	--ph-a: #cfd9c8;
+	--ph-b: #9fb190;
+}
+
+.mosaic a:nth-child(3) .ph {
+	--ph-a: #e6d0b0;
+	--ph-b: #cfa56e;
+}
+
+.mosaic a:nth-child(4) .ph {
+	--ph-a: #cdd5df;
+	--ph-b: #98a6b8;
+}
+
+.mosaic a:nth-child(5) .ph {
+	--ph-a: #e8dcc4;
+	--ph-b: #c9b48a;
+}
+
+.mosaic strong {
+	position: absolute;
+	left: 16px;
+	bottom: 16px;
+	color: #fff;
+	font-size: 20px;
+	line-height: 1.15;
+	text-shadow: 0 1px 6px rgb(0 0 0 / 40%);
+}
+
+.mosaic .big strong {
+	font-size: 34px;
+}
+
+.mosaic i {
+	position: absolute;
+	left: 16px;
+	top: 16px;
+	padding: 3px 8px;
+	background: var(--brand);
+	color: #fff;
+	font-size: 12px;
+	font-style: normal;
+}
+
+.catalog {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 1fr);
+	gap: 32px;
+	max-width: 1400px;
+	margin: 40px auto;
+	padding: 0 32px;
+}
+
+.filters h2 {
+	margin-bottom: 12px;
+	font-size: 20px;
+}
+
+fieldset {
+	margin: 0 0 20px;
+	padding: 0 0 16px;
+	border: 0;
+	border-bottom: 1px solid var(--line);
+}
+
+legend {
+	padding: 0;
+	margin-bottom: 8px;
+	font-weight: 700;
+}
+
+fieldset label {
+	display: block;
+	padding: 4px 0;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px 16px;
+	align-content: start;
+}
+
+.grid li {
+	display: grid;
+	gap: 4px;
+}
+
+.grid .ph {
+	aspect-ratio: 1;
+	margin-bottom: 8px;
+	--ph-a: #ececec;
+	--ph-b: #d3d3d3;
+}
+
+.grid h3 {
+	font-size: 14px;
+}
+
+.desc {
+	color: var(--muted);
+}
+
+.price {
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.stock {
+	color: var(--ok);
+}
+
+.stock.low {
+	color: var(--warn);
+}
+
+.foot {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+	padding: 32px;
+	background: var(--soft);
+}
+
+.foot h3 {
+	margin-bottom: 8px;
+}
+
+.foot a {
+	display: block;
+	padding: 2px 0;
+}
+
+@media (max-width: 900px) {
+	.utility {
+		display: none;
+	}
+
+	.head {
+		flex-wrap: wrap;
+		padding: 12px 16px;
+	}
+
+	.search {
+		order: 3;
+		flex-basis: 100%;
+	}
+
+	.head nav {
+		margin-left: auto;
+	}
+
+	.pills {
+		padding-inline: 16px;
+	}
+
+	.mosaic {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: none;
+		grid-auto-rows: minmax(160px, auto);
+		padding-inline: 16px;
+	}
+
+	.mosaic .big {
+		grid-column: span 2;
+		grid-row: auto;
+		min-height: 220px;
+	}
+
+	.catalog {
+		grid-template-columns: 1fr;
+		padding-inline: 16px;
+	}
+
+	.grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.foot {
+		grid-template-columns: 1fr;
+	}
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Everyday - utility classic template</title>
+	<link rel="stylesheet" href="../../shared/base.css">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="utility">
+		<span>EN</span>
+		<span>Delivery to: <b>Enter ZIP code</b></span>
+		<span>Find a store</span>
+		<span>Help</span>
+	</div>
+
+	<header class="head">
+		<a class="logo" href="#">Everyday</a>
+		<form class="search" role="search">
+			<label class="sr-only" for="q">Search</label>
+			<input id="q" type="search" placeholder="What are you looking for?">
+		</form>
+		<nav aria-label="Account"><a href="#">Log in</a><a href="#">Favourites</a><a class="cart" href="#">Basket (2)</a></nav>
+	</header>
+
+	<nav class="pills" aria-label="Categories">
+		<a href="#">Deals</a><a href="#">New</a><a href="#">Living room</a><a href="#">Kitchen</a><a href="#">Bedroom</a><a href="#">Office</a><a href="#">Outdoor</a><a href="#">Storage</a><a href="#">Lighting</a>
+	</nav>
+
+	<main>
+		<section class="mosaic" aria-label="Featured">
+			<a class="big" href="#"><span class="ph"></span><strong>Holiday deals<br>up to 30% off</strong></a>
+			<a href="#"><span class="ph"></span><strong>Dining sets</strong><i>20% off</i></a>
+			<a href="#"><span class="ph"></span><strong>Kids</strong><i>From $9</i></a>
+			<a href="#"><span class="ph"></span><strong>Storage</strong><i>New</i></a>
+			<a href="#"><span class="ph"></span><strong>Lighting</strong><i>Low price</i></a>
+		</section>
+
+		<section class="catalog" aria-labelledby="all">
+			<aside class="filters" aria-label="Filters">
+				<h2 id="all">Filters</h2>
+				<fieldset><legend>Price</legend><label><input type="checkbox"> Under $50</label><label><input type="checkbox"> $50 - $150</label><label><input type="checkbox"> Over $150</label></fieldset>
+				<fieldset><legend>Colour</legend><label><input type="checkbox"> White</label><label><input type="checkbox"> Oak</label><label><input type="checkbox"> Black</label></fieldset>
+				<fieldset><legend>Availability</legend><label><input type="checkbox"> In stock</label><label><input type="checkbox"> Pick up today</label></fieldset>
+			</aside>
+			<ul class="grid">
+				<li><span class="ph"></span><h3>Product name</h3><p class="desc">Short description, 80x40 cm</p><p class="price">$79</p><p class="stock">In stock</p></li>
+				<li><span class="ph"></span><h3>Product name</h3><p class="desc">Short description, 80x40 cm</p><p class="price">$129</p><p class="stock">In stock</p></li>
+				<li><span class="ph"></span><h3>Product name</h3><p class="desc">Short description, 80x40 cm</p><p class="price">$49</p><p class="stock low">Low stock</p></li>
+				<li><span class="ph"></span><h3>Product name</h3><p class="desc">Short description, 80x40 cm</p><p class="price">$199</p><p class="stock">In stock</p></li>
+				<li><span class="ph"></span><h3>Product name</h3><p class="desc">Short description, 80x40 cm</p><p class="price">$35</p><p class="stock">In stock</p></li>
+				<li><span class="ph"></span><h3>Product name</h3><p class="desc">Short description, 80x40 cm</p><p class="price">$89</p><p class="stock">In stock</p></li>
+			</ul>
+		</section>
+	</main>
+
+	<footer class="foot">
+		<div><h3>Shop</h3><a href="#">All products</a><a href="#">Deals</a></div>
+		<div><h3>Service</h3><a href="#">Delivery</a><a href="#">Returns</a><a href="#">Contacts</a></div>
+		<div><h3>Company</h3><a href="#">About</a><a href="#">Privacy</a></div>
+	</footer>
+</body>
+</html>
