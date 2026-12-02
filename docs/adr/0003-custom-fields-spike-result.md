@@ -1,6 +1,6 @@
 # ADR 0003: Custom fields spike result (ACF Free vs Secure Custom Fields)
 
-- Status: **Proposed** (the owner decides whether comp-net and the catalog switch)
+- Status: **Accepted**: the owner chose SCF on 2026-12-02 (comp-net switched, see its ADR 0004)
 - Date: 2026-12-02
 - Related: ADR 0001, ADR 0002; comp-net ADR 0002 (ACF accepted by the owner)
 
@@ -22,7 +22,9 @@ probe script ran against each plugin, then a functional test with a repeater fie
 
 Other candidates by wordpress.org metadata: Meta Box 5.15.6 (updated 2026-11-28), Pods 3.3.9.2 (2026-08-31), CMB2
 2.13.5 (2026-10-27). Carbon Fields is not distributed as a plugin on wordpress.org (it is a Composer library) and
-was not tested; SCF already covers the need.
+was not tested hands-on. Metadata checked on 2026-12-02: version 3.6.11 (2026-08-27), licence GPL-2.0-only, 295
+open issues, not archived, repeater-style Complex field and block support, but code only (no field builder UI).
+It stays a fallback; SCF is preferred because it has a builder UI and an ACF-compatible API.
 
 ## Findings
 
