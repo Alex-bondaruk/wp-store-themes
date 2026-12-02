@@ -1,0 +1,323 @@
+/* Direction 1: dense marketplace. Static, information-heavy, no animation. */
+:root {
+	--ink: #1c1f26;
+	--muted: #6b7280;
+	--bg: #f2f3f7;
+	--line: #e1e4ea;
+	--brand: #6c3df4;
+	--accent: #ff5a4f;
+	--ok: #1a9c5a;
+}
+
+body {
+	background: var(--bg);
+	color: var(--ink);
+	font-size: 14px;
+}
+
+.topbar {
+	display: flex;
+	justify-content: space-between;
+	padding: 6px 24px;
+	background: var(--ink);
+	color: #fff;
+	font-size: 12px;
+}
+
+.head {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 12px 24px;
+	background: #fff;
+	border-bottom: 1px solid var(--line);
+}
+
+.logo {
+	font-size: 24px;
+	font-weight: 800;
+}
+
+.logo b {
+	color: var(--brand);
+}
+
+.catalog-btn {
+	padding: 10px 16px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--brand);
+	color: #fff;
+	font-weight: 600;
+}
+
+.search {
+	display: flex;
+	flex: 1;
+}
+
+.search input {
+	flex: 1;
+	padding: 10px 14px;
+	border: 2px solid var(--brand);
+	border-right: 0;
+	border-radius: 8px 0 0 8px;
+}
+
+.search button {
+	padding: 0 20px;
+	border: 0;
+	border-radius: 0 8px 8px 0;
+	background: var(--brand);
+	color: #fff;
+}
+
+.tools {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+}
+
+.cart span {
+	display: inline-block;
+	min-width: 20px;
+	padding: 0 6px;
+	border-radius: 10px;
+	background: var(--accent);
+	color: #fff;
+	text-align: center;
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: 240px 1fr;
+	gap: 16px;
+	max-width: 1400px;
+	margin: 16px auto;
+	padding: 0 24px;
+}
+
+.cats {
+	align-self: start;
+	background: #fff;
+	border-radius: 12px;
+	padding: 8px 0;
+}
+
+.cats a {
+	display: block;
+	padding: 9px 16px;
+}
+
+.cats a:hover {
+	background: var(--bg);
+	color: var(--brand);
+}
+
+main {
+	display: grid;
+	gap: 24px;
+	min-width: 0;
+}
+
+h2 {
+	margin-bottom: 12px;
+	font-size: 20px;
+}
+
+.promos {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	grid-template-rows: 1fr 1fr;
+	gap: 12px;
+	height: 320px;
+}
+
+.promo {
+	position: relative;
+	overflow: hidden;
+	border-radius: 14px;
+}
+
+.promo.big {
+	grid-row: span 2;
+}
+
+.promo .ph {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	--ph-a: #8a63ff;
+	--ph-b: #4a2bc9;
+}
+
+.promo:nth-child(2) .ph {
+	--ph-a: #ff8a5c;
+	--ph-b: #ff5a4f;
+}
+
+.promo:nth-child(3) .ph {
+	--ph-a: #38c98d;
+	--ph-b: #1a9c5a;
+}
+
+.promo strong {
+	position: relative;
+	display: block;
+	padding: 20px;
+	color: #fff;
+	font-size: 22px;
+	line-height: 1.2;
+}
+
+.promo.big strong {
+	font-size: 36px;
+}
+
+.cat-row {
+	display: grid;
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.cat-row a {
+	display: grid;
+	gap: 8px;
+	padding: 10px;
+	border-radius: 12px;
+	background: #fff;
+	text-align: center;
+	font-weight: 600;
+}
+
+.cat-row .ph {
+	aspect-ratio: 1;
+	border-radius: 10px;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.card {
+	position: relative;
+	display: grid;
+	gap: 6px;
+	padding: 12px;
+	border-radius: 12px;
+	background: #fff;
+}
+
+.card .ph {
+	aspect-ratio: 1;
+	border-radius: 8px;
+}
+
+.card h3 {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.rate {
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.price b {
+	font-size: 20px;
+}
+
+.price s {
+	color: var(--muted);
+}
+
+.card button {
+	padding: 9px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--ok);
+	color: #fff;
+	font-weight: 600;
+}
+
+.badge {
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	z-index: 1;
+	padding: 2px 8px;
+	border-radius: 6px;
+	background: var(--accent);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.foot {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+	margin-top: 32px;
+	padding: 32px 24px;
+	background: var(--ink);
+	color: #cfd3dc;
+}
+
+.foot h3 {
+	margin-bottom: 8px;
+	color: #fff;
+}
+
+.foot a {
+	display: block;
+	padding: 2px 0;
+}
+
+@media (max-width: 900px) {
+	.layout {
+		grid-template-columns: 1fr;
+	}
+
+	.cats {
+		display: none;
+	}
+
+	.head {
+		flex-wrap: wrap;
+	}
+
+	.search {
+		order: 3;
+		flex-basis: 100%;
+	}
+
+	.tools {
+		margin-left: auto;
+	}
+
+	.promos {
+		grid-template-columns: 1fr;
+		grid-template-rows: auto;
+		height: auto;
+	}
+
+	.promo,
+	.promo.big {
+		grid-row: auto;
+		min-height: 120px;
+	}
+
+	.cat-row {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	.grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.foot {
+		grid-template-columns: 1fr;
+	}
+}
