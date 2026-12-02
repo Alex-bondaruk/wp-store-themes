@@ -9,5 +9,17 @@ implemented as a WordPress + WooCommerce theme (see `wp-store-base`).
 - `prototypes/index.html` gallery that links every template.
 - `docs/research.md` the store research and the reasoning behind the directions.
 
-Open `index.html` in a browser. Placeholders are gradients, so the pages work offline. Content is demo text.
+Open `prototypes/index.html` in a browser. Placeholders are gradients, so the pages work offline. Content is demo text.
 Animations respect `prefers-reduced-motion`.
+
+## Running the real themes
+
+```
+cp .env.example .env        # adjust WP_PORT and WP_URL if 8080 is taken
+docker compose up -d --wait
+scripts/install.sh          # WordPress, WooCommerce, SCF, activates the theme from project.conf
+scripts/seed-demo.sh        # demo products
+npm run test:e2e
+```
+
+Themes live in `wp-content/themes/<slug>` (first: `pure`), the shared plugin in `wp-content/plugins/store-kit`.

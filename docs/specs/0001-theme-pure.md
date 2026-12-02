@@ -73,7 +73,7 @@ width/height and `loading="lazy"`, critical CSS inline, one small stylesheet per
 6. Content-only behaviour of SCF fields inside patterns is untested (ADR 0003); check in slice 3.
 
 ## Slices
-1. Repository scaffold: Docker stack, scripts and CI reused from `wp-store-base`; static prototypes move to `prototypes/`.
+1. Repository scaffold: Docker stack, scripts and CI reused from `wp-store-base`; static prototypes moved to `prototypes/`.
 2. Theme skeleton: `theme.json` tokens, header, footer, base styles.
 3. Home page patterns (hero, picks, highlights) in content-only mode.
 4. Catalog archive and product card; category page; search results.
