@@ -2,7 +2,7 @@
 const { test, expect } = require( '@playwright/test' );
 const { prefix } = require( './theme' );
 
-// Spec: docs/specs/0001-theme-pure.md (S0001-AC3). Needs the demo catalog and the test gateway
+// Spec: docs/specs/0001-theme-pure.md (S0001-AC3); the same specs verify S0002-AC2 (docs/specs/0002-theme-volt.md) with THEME_SLUG=volt. Needs the demo catalog and the test gateway
 // (scripts/seed-demo.sh enables cash on delivery).
 test( 'cart -> classic checkout -> order received', async ( { page } ) => {
 	await page.goto( '/shop/' );

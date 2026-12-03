@@ -2,7 +2,7 @@
 const { test, expect } = require( '@playwright/test' );
 const { prefix } = require( './theme' );
 
-// Spec: docs/specs/0001-theme-pure.md (S0001-AC1, S0001-AC9). Needs scripts/seed-pages.sh.
+// Spec: docs/specs/0001-theme-pure.md (S0001-AC1, S0001-AC9); the same specs verify S0002-AC1 (docs/specs/0002-theme-volt.md) with THEME_SLUG=volt. Needs scripts/seed-pages.sh.
 const pages = [
 	[ '/', `.${ prefix }-hero` ],
 	[ '/shop/', 'ul.products' ],

@@ -3,7 +3,7 @@ const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
 const pages = require( './pages-list' );
 
-// Spec: docs/specs/0001-theme-pure.md (S0001-AC6).
+// Spec: docs/specs/0001-theme-pure.md (S0001-AC6); the same specs verify S0002-AC5 (docs/specs/0002-theme-volt.md) with THEME_SLUG=volt.
 for ( const path of pages ) {
 	test( `S0001-AC6: ${ path } has no serious or critical axe violations`, async ( {
 		page,
