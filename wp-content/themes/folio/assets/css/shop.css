@@ -86,7 +86,7 @@ ul.products li.product img {
 	display: block;
 	width: 100%;
 	margin: 0 0 16px;
-	aspect-ratio: 1;
+	aspect-ratio: 4 / 5;
 	object-fit: cover;
 	background: var(--wp--preset--color--soft);
 	border-radius: var(--wp--custom--radius--medium);
