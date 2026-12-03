@@ -62,6 +62,39 @@ function shop_wrapper_end(): void {
 add_action( 'woocommerce_after_main_content', __NAMESPACE__ . '\shop_wrapper_end', 10 );
 
 /**
+ * Prints a row of product category pills (header and catalog); the current category is marked.
+ */
+function category_pills(): void {
+	if ( ! function_exists( 'wc_get_page_permalink' ) ) {
+		return;
+	}
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'hide_empty' => true,
+			'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
+		)
+	);
+	if ( ! is_array( $terms ) || array() === $terms ) {
+		return;
+	}
+
+	$current = is_product_category() ? get_queried_object_id() : 0;
+
+	echo '<nav class="norm-pills" aria-label="' . esc_attr__( 'Categories', 'norm' ) . '"><div class="norm-container"><ul class="norm-pills__list">';
+	echo '<li><a href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '"' . ( is_shop() ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'All products', 'norm' ) . '</a></li>';
+	foreach ( $terms as $term ) {
+		$link = get_term_link( $term );
+		if ( is_wp_error( $link ) ) {
+			continue;
+		}
+		echo '<li><a href="' . esc_url( $link ) . '"' . ( $current === $term->term_id ? ' aria-current="page"' : '' ) . '>' . esc_html( $term->name ) . '</a></li>';
+	}
+	echo '</ul></div></nav>';
+}
+
+/**
  * Number of items in the cart (0 when WooCommerce or the cart is not available).
  */
 function cart_count(): int {

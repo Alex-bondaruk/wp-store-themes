@@ -1,6 +1,6 @@
 <?php
 /**
- * Site header: logo, menu, search, languages, cart.
+ * Site header: utility strip, logo, search, menu, account, cart and the category pills.
  *
  * @package Norm
  */
@@ -21,10 +21,35 @@ $norm_cart_count = cart_count();
 <?php icon_sprite(); ?>
 <a class="screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'norm' ); ?></a>
 <header class="norm-header">
+	<div class="norm-topbar">
+		<div class="norm-container norm-topbar__inner">
+			<?php $norm_phone = setting( 'phone' ); ?>
+			<?php if ( '' !== $norm_phone ) : ?>
+				<a class="norm-topbar__phone" href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $norm_phone ) ); ?>"><?php echo esc_html( $norm_phone ); ?></a>
+			<?php endif; ?>
+			<?php if ( function_exists( 'pll_the_languages' ) ) : ?>
+				<ul class="norm-lang">
+					<?php
+					pll_the_languages(
+						array(
+							'show_wrapper'  => false,
+							'show_flags'    => false,
+							'show_labels'   => 'codes',
+							'hide_if_empty' => false,
+						)
+					);
+					?>
+				</ul>
+			<?php endif; ?>
+		</div>
+	</div>
+
 	<div class="norm-container norm-header__inner">
 		<a class="norm-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<?php bloginfo( 'name' ); ?>
 		</a>
+
+		<?php get_search_form(); ?>
 
 		<nav id="norm-nav" class="norm-header__nav" aria-label="<?php esc_attr_e( 'Main menu', 'norm' ); ?>">
 			<?php
@@ -41,27 +66,12 @@ $norm_cart_count = cart_count();
 		</nav>
 
 		<div class="norm-header__tools">
-			<?php if ( function_exists( 'pll_the_languages' ) ) : ?>
-				<ul class="norm-lang">
-					<?php
-					pll_the_languages(
-						array(
-							'show_wrapper'  => false,
-							'show_flags'    => false,
-							'show_labels'   => 'codes',
-							'hide_if_empty' => false,
-						)
-					);
-					?>
-				</ul>
-			<?php endif; ?>
-
-			<a class="norm-header__action" href="<?php echo esc_url( home_url( '/?s=&post_type=product' ) ); ?>">
-				<?php icon( 'search' ); ?>
-				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'norm' ); ?></span>
-			</a>
-
 			<?php if ( function_exists( 'WC' ) ) : ?>
+				<a class="norm-header__action" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">
+					<?php icon( 'user' ); ?>
+					<span class="screen-reader-text"><?php esc_html_e( 'My account', 'norm' ); ?></span>
+				</a>
+
 				<a class="norm-header__action norm-cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
 					<?php icon( 'bag' ); ?>
 					<span class="screen-reader-text"><?php esc_html_e( 'Cart', 'norm' ); ?></span>
@@ -75,5 +85,7 @@ $norm_cart_count = cart_count();
 			</button>
 		</div>
 	</div>
+
+	<?php category_pills(); ?>
 </header>
 <div id="content">

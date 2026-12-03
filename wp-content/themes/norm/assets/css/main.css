@@ -744,3 +744,136 @@ h4 {
 	background: var(--wp--preset--color--sale);
 	border-radius: var(--wp--custom--radius--pill);
 }
+
+/* Utility header: grey strip, logo badge, pill search, menu, tools, pills. */
+.norm-header {
+	position: relative;
+	background: var(--wp--preset--color--base);
+	backdrop-filter: none;
+	border-bottom: 0;
+}
+
+.norm-topbar {
+	font-size: var(--wp--preset--font-size--small);
+	background: var(--wp--preset--color--soft);
+}
+
+.norm-topbar__inner {
+	display: flex;
+	gap: 24px;
+	align-items: center;
+	justify-content: flex-end;
+	min-height: 44px;
+}
+
+.norm-topbar a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+}
+
+.norm-header__inner {
+	padding-top: 16px;
+	padding-bottom: 16px;
+}
+
+.norm-header__logo {
+	padding: 0 14px;
+	color: #fbd914;
+	font-size: 1.375rem;
+	font-weight: 800;
+	line-height: 44px;
+	background: var(--wp--preset--color--accent);
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.norm-header__logo:hover {
+	color: #fbd914;
+}
+
+.norm-header .norm-search {
+	flex: 1;
+	gap: 0;
+	max-width: none;
+	margin: 0;
+}
+
+.norm-header .norm-search__field {
+	background: var(--wp--preset--color--soft);
+	border-radius: var(--wp--custom--radius--pill) 0 0 var(--wp--custom--radius--pill);
+}
+
+.norm-header .norm-search__submit {
+	border-radius: 0 var(--wp--custom--radius--pill) var(--wp--custom--radius--pill) 0;
+}
+
+.norm-header__nav {
+	margin-left: 0;
+}
+
+.norm-pills {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.norm-pills__list {
+	display: flex;
+	gap: 8px;
+	margin: 0;
+	padding: 0 0 16px;
+	overflow-x: auto;
+	list-style: none;
+}
+
+.norm-pills a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 16px;
+	color: var(--wp--preset--color--ink);
+	font-weight: 600;
+	white-space: nowrap;
+	text-decoration: none;
+	background: var(--wp--preset--color--soft);
+	border-radius: var(--wp--custom--radius--pill);
+}
+
+.norm-pills a:hover,
+.norm-pills a[aria-current="page"] {
+	color: var(--wp--preset--color--base);
+	background: var(--wp--preset--color--ink);
+}
+
+@media (max-width: 800px) {
+
+	.norm-header__inner {
+		flex-wrap: wrap;
+		gap: 8px 12px;
+	}
+
+	.norm-header__logo {
+		flex: 0 1 auto;
+		order: 1;
+		margin-right: auto;
+	}
+
+	.norm-header__tools {
+		order: 2;
+		margin-left: 0;
+	}
+
+	.norm-header .norm-search {
+		flex-basis: 100%;
+		order: 3;
+	}
+
+	.norm-header__nav {
+		order: 4;
+		position: absolute;
+		top: 100%;
+		right: 0;
+		left: 0;
+		z-index: 30;
+	}
+}
