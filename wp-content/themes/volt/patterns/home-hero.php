@@ -10,9 +10,9 @@
  */
 
 ?>
-<!-- wp:group {"tagName":"section","align":"full","className":"volt-section volt-hero","backgroundColor":"soft","templateLock":"contentOnly","layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignfull volt-section volt-hero has-soft-background-color has-background"><!-- wp:paragraph {"align":"center","textColor":"sale","className":"volt-eyebrow"} -->
-<p class="has-text-align-center volt-eyebrow has-sale-color has-text-color"><?php esc_html_e( 'New collection', 'volt' ); ?></p>
+<!-- wp:group {"tagName":"section","align":"full","className":"volt-section volt-hero","backgroundColor":"base","templateLock":"contentOnly","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull volt-section volt-hero has-base-background-color has-background"><!-- wp:paragraph {"align":"center","textColor":"accent","className":"volt-eyebrow"} -->
+<p class="has-text-align-center volt-eyebrow has-accent-color has-text-color"><?php esc_html_e( 'New collection', 'volt' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"textAlign":"center","level":1,"fontSize":"xx-large"} -->

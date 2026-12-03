@@ -68,9 +68,68 @@ a {
 }
 
 .volt-hero {
+	position: relative;
 	padding-bottom: 0;
 	text-align: center;
 	overflow: hidden;
+	isolation: isolate;
+}
+
+/* Animated glow behind the hero (CSS only, off with reduced motion). */
+.volt-hero::before {
+	position: absolute;
+	inset: -30% -10% auto;
+	z-index: -1;
+	height: 90%;
+	content: "";
+	background:
+		radial-gradient(40% 55% at 30% 40%, #b6ff3c38, transparent 70%),
+		radial-gradient(35% 50% at 72% 55%, #5078ff33, transparent 70%);
+	animation: volt-glow 14s ease-in-out infinite alternate;
+}
+
+.volt-hero > * {
+	animation: volt-rise 0.8s ease-out both;
+}
+
+.volt-hero > :nth-child(2) {
+	animation-delay: 0.1s;
+}
+
+.volt-hero > :nth-child(3) {
+	animation-delay: 0.2s;
+}
+
+.volt-hero > :nth-child(4) {
+	animation-delay: 0.3s;
+}
+
+.volt-hero > :nth-child(5) {
+	animation-delay: 0.45s;
+}
+
+@keyframes volt-glow {
+
+	from {
+		transform: translate3d(-4%, 0, 0) scale(1);
+	}
+
+	to {
+		transform: translate3d(4%, 6%, 0) scale(1.12);
+	}
+}
+
+@keyframes volt-rise {
+
+	from {
+		opacity: 0;
+		transform: translate3d(0, 16px, 0);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
 }
 
 .volt-hero h1 {
@@ -162,7 +221,7 @@ a {
 	position: sticky;
 	top: 0;
 	z-index: 20;
-	background: rgb(255 255 255 / 90%);
+	background: color-mix(in srgb, var(--wp--preset--color--base) 88%, #0000);
 	backdrop-filter: saturate(180%) blur(12px);
 	border-bottom: 1px solid var(--wp--preset--color--line);
 }

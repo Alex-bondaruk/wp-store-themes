@@ -29,8 +29,8 @@
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"className":"volt-tile","backgroundColor":"ink","textColor":"base","layout":{"type":"constrained"}} -->
-<div class="wp-block-group volt-tile has-base-color has-ink-background-color has-text-color has-background"><!-- wp:heading -->
+<div class="wp-block-column"><!-- wp:group {"className":"volt-tile","backgroundColor":"accent","textColor":"base","layout":{"type":"constrained"}} -->
+<div class="wp-block-group volt-tile has-base-color has-accent-background-color has-text-color has-background"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Carbon neutral.', 'volt' ); ?></h2>
 <!-- /wp:heading -->
 
