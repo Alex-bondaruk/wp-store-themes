@@ -3,8 +3,8 @@ const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
 
 // Spec: docs/specs/0007-contact-form.md (S0007-AC1, S0007-AC2, S0007-AC4, S0007-AC6, S0007-AC7).
-// Sending an email is verified by unit tests: local and CI stacks have no mail transport, and a valid
-// submission would also count against the per-address rate limit.
+// A valid submission counts against the per-address rate limit, so sending is checked once per run in
+// tests/e2e/mail.spec.js (with the mail catcher) and by unit tests; this file covers everything else.
 const pages = [
 	[ 'uk', '/contacts/', /Ваше ім.я/ ],
 	[ 'en', '/en/contacts-en/', /Your name/ ],

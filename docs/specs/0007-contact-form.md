@@ -61,7 +61,7 @@ No scripts or styles of its own; one POST per submission.
 ## Risks and open questions
 1. **Email delivery.** Without SMTP the host may not send mail; the form then shows the "failed" message. Fixed by the SMTP need.
 2. **Spam.** Honeypot, speed and rate limit stop simple bots only; a CAPTCHA is the next step if needed.
-3. **Local and CI cannot deliver mail**, so the sending path is verified by unit tests, not by end-to-end tests.
+3. **Sending is verified by unit tests and once per run by `tests/e2e/mail.spec.js`** (a valid submission counts against the rate limit; see spec 0008).
 
 ## Slices
 1. Form class with validation, spam checks and sending, with unit tests.
