@@ -96,3 +96,13 @@ function woocommerce_scripts_to_footer(): void {
 	}
 }
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\woocommerce_scripts_to_footer', 100 );
+
+/**
+ * Uses the theme's warm placeholder instead of WooCommerce's grey one.
+ *
+ * @return string Placeholder image URL.
+ */
+function placeholder_image(): string {
+	return get_theme_file_uri( 'assets/images/placeholder.svg' );
+}
+add_filter( 'woocommerce_placeholder_img_src', __NAMESPACE__ . '\\placeholder_image' );
