@@ -24,5 +24,6 @@ for f in glob.glob(f'gallery/img/{sys.argv[1]}/*.png'):
     os.remove(f)
 PY
 done
+python3 scripts/build-gallery-manifest.py
 wp theme activate "$previous" >/dev/null
 echo "Done. Screenshots are in gallery/img/."
