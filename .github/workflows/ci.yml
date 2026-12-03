@@ -119,6 +119,10 @@ jobs:
           msg=$(tail -n 40 /tmp/seed.log | sed -e 's/%/%25/g' -e 's/\r//g' | awk 'BEGIN{ORS="%0A"}1')
           echo "::error title=seed-log::${msg}"
       - run: npm run test:e2e
+      - name: Lighthouse (mobile performance, S0001-AC7)
+        run: |
+          export CHROME_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")
+          npm run test:lighthouse
       - name: Diagnose the shop page
         if: failure()
         run: |

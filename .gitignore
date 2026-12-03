@@ -27,3 +27,4 @@ playwright-report/
 # Third-party themes that WordPress places on the bind-mounted themes folder; only our themes are tracked.
 /wp-content/themes/*
 !/wp-content/themes/pure
+.lighthouseci/
