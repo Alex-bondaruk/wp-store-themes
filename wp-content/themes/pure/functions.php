@@ -63,6 +63,16 @@ function enqueue_assets(): void {
 		);
 	}
 
+	if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
+		$checkout_css = get_template_directory() . '/assets/css/checkout.css';
+		wp_enqueue_style(
+			'pure-checkout',
+			get_template_directory_uri() . '/assets/css/checkout.css',
+			array( 'pure-shop' ),
+			(string) filemtime( $checkout_css )
+		);
+	}
+
 	$script = get_template_directory() . '/assets/js/navigation.js';
 	wp_enqueue_script(
 		'pure-navigation',
