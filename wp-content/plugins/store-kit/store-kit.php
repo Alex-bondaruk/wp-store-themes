@@ -18,8 +18,10 @@ defined( 'ABSPATH' ) || exit;
 const VERSION = '0.1.0';
 
 require_once __DIR__ . '/includes/class-compat.php';
+require_once __DIR__ . '/includes/class-settings.php';
 
 Compat::init( __FILE__ );
+Settings::init();
 
 add_action(
 	'init',
