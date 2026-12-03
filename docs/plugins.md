@@ -11,6 +11,8 @@ when it is a real trade-off). Pinned versions live in `scripts/plugins.sh`; upda
 | Secure Custom Fields (SCF) | Editor-managed structured fields: repeaters, flexible content, options pages, blocks | 6.9.10 | GPLv2 or later | wordpress.org (`secure-custom-fields`, by WordPress.org) | Free alternative to ACF Pro features; API compatible with ACF. Field groups are registered in code by the core plugin. Not tested with Polylang yet. Remove if not needed. |
 | store-kit | Our business logic | 0.1.0 | proprietary (private) | this repo | `wp-plugin-core` skill applies. |
 
+Development tool (not a WordPress plugin, never deployed): Mailpit `v1.34.1` (MIT), a local mail catcher in `docker-compose.yml`.
+
 Removed on purpose: Akismet and Hello Dolly (bundled samples, unused; deleted by `scripts/install.sh`).
 
 ## Needs that are open (no plugin chosen yet)
@@ -26,7 +28,7 @@ code when they are enough.
 | Page cache / object cache | Depends on the hosting choice |
 | Backups | Depends on the hosting choice; restore must be tested |
 | Security hardening / firewall | Depends on the hosting choice |
-| Transactional email (SMTP) | Needed before production orders |
+| Transactional email (SMTP) | Covered by `store-kit` through environment settings, no plugin (ADR 0007). The provider and DNS records (SPF, DKIM, DMARC) are chosen per client before launch |
 | Contact form | Covered by our own form in `store-kit`, no plugin (ADR 0006). Needs working email delivery, see SMTP above |
 
 ## Rules
