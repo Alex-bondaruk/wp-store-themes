@@ -257,3 +257,10 @@ ul.products li.product img {
 .norm-stock--out::before {
 	content: "";
 }
+
+/* Shortcode output in a constrained group may use the wide width. */
+.norm-section > .woocommerce {
+	max-width: var(--wp--style--global--wide-size);
+	margin-right: auto;
+	margin-left: auto;
+}

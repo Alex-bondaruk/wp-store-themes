@@ -64,33 +64,81 @@ a {
 
 /* Sections and blocks (home patterns) */
 .norm-section {
-	padding: 96px 24px 0;
+	padding: 32px 24px 0;
 }
 
-.norm-hero {
-	padding-bottom: 0;
-	text-align: center;
-	overflow: hidden;
+.norm-section h2 {
+	margin: 0 0 16px;
 }
 
-.norm-hero h1 {
-	margin: 8px 0 16px;
-	letter-spacing: -0.03em;
+/* Hero: a photo-style mosaic, one large tile and four small ones. */
+.norm-mosaic {
+	display: grid;
+	grid-template-columns: 2fr repeat(2, 1fr);
+	grid-template-rows: repeat(2, 240px);
+	gap: 8px;
 }
 
-.norm-hero .wp-block-buttons {
-	margin: 24px 0 48px;
+.norm-mosaic .norm-tile {
+	text-align: left;
+	display: flex;
+	min-height: 0;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 20px;
+	color: var(--wp--preset--color--base);
+	border-radius: var(--wp--custom--radius--small);
 }
 
-.norm-hero__image img {
-	width: 100%;
-	aspect-ratio: 16 / 7;
-	object-fit: cover;
-	border-radius: var(--wp--custom--radius--medium) var(--wp--custom--radius--medium) 0 0;
+.norm-mosaic .norm-tile--big {
+	grid-row: span 2;
+	padding: 32px;
 }
 
-.norm-eyebrow {
-	font-weight: 600;
+.norm-mosaic .norm-tile > * {
+	margin: 0;
+}
+
+.norm-mosaic .norm-tile h1,
+.norm-mosaic .norm-tile h2 {
+	line-height: 1.15;
+}
+
+.norm-mosaic .norm-tile h1 a,
+.norm-mosaic .norm-tile h2 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.norm-tile__tag {
+	align-self: flex-start;
+	margin-bottom: 8px;
+	padding: 3px 8px;
+	color: var(--wp--preset--color--ink);
+	font-size: 0.75rem;
+	font-weight: 700;
+	background: #fbd914;
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.norm-mosaic .norm-tile:nth-child(1) {
+	background-image: linear-gradient(135deg, #6b4a2a, #4a3219);
+}
+
+.norm-mosaic .norm-tile:nth-child(2) {
+	background-image: linear-gradient(135deg, #3f5b3a, #2c4228);
+}
+
+.norm-mosaic .norm-tile:nth-child(3) {
+	background-image: linear-gradient(135deg, #7a4b1c, #5a3510);
+}
+
+.norm-mosaic .norm-tile:nth-child(4) {
+	background-image: linear-gradient(135deg, #3b4f68, #29394d);
+}
+
+.norm-mosaic .norm-tile:nth-child(5) {
+	background-image: linear-gradient(135deg, #5e5340, #433a2c);
 }
 
 .wp-block-button__link {
@@ -357,8 +405,16 @@ a {
 		grid-template-columns: 1fr 1fr;
 	}
 
-	.norm-section {
-		padding-top: 56px;
+	.norm-mosaic {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: none;
+		grid-auto-rows: 160px;
+	}
+
+	.norm-mosaic .norm-tile--big {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		min-height: 220px;
 	}
 
 	.norm-tile {

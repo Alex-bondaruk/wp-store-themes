@@ -1,39 +1,66 @@
 <?php
 /**
- * Title: Home hero
+ * Title: Home mosaic
  * Slug: norm/home-hero
  * Categories: norm-home
- * Keywords: hero, banner, intro
- * Description: Large intro with a headline, short text, two links and an image.
+ * Keywords: hero, mosaic, tiles, categories
+ * Description: One large and four small tiles that link to categories or campaigns.
  *
  * @package Norm
  */
 
 ?>
-<!-- wp:group {"tagName":"section","align":"full","className":"norm-section norm-hero","backgroundColor":"soft","templateLock":"contentOnly","layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignfull norm-section norm-hero has-soft-background-color has-background"><!-- wp:paragraph {"align":"center","textColor":"sale","className":"norm-eyebrow"} -->
-<p class="has-text-align-center norm-eyebrow has-sale-color has-text-color"><?php esc_html_e( 'New collection', 'norm' ); ?></p>
+<!-- wp:group {"tagName":"section","align":"full","className":"norm-section norm-hero","templateLock":"contentOnly","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull norm-section norm-hero"><!-- wp:group {"align":"wide","className":"norm-mosaic","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide norm-mosaic"><!-- wp:group {"className":"norm-tile norm-tile--big","layout":{"type":"default"}} -->
+<div class="wp-block-group norm-tile norm-tile--big"><!-- wp:paragraph {"className":"norm-tile__tag"} -->
+<p class="norm-tile__tag"><?php esc_html_e( 'New season', 'norm' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"textAlign":"center","level":1,"fontSize":"xx-large"} -->
-<h1 class="wp-block-heading has-text-align-center has-xx-large-font-size"><?php esc_html_e( 'Everything you need. Nothing you don\'t.', 'norm' ); ?></h1>
-<!-- /wp:heading -->
+<!-- wp:heading {"level":1,"fontSize":"x-large"} -->
+<h1 class="wp-block-heading has-x-large-font-size"><a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Everything for your home', 'norm' ); ?></a></h1>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
 
-<!-- wp:paragraph {"align":"center","textColor":"muted","fontSize":"large"} -->
-<p class="has-text-align-center has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'Well-made products with a calm, clear presentation. Free delivery and 30-day returns.', 'norm' ); ?></p>
+<!-- wp:group {"className":"norm-tile ","layout":{"type":"default"}} -->
+<div class="wp-block-group norm-tile "><!-- wp:paragraph {"className":"norm-tile__tag"} -->
+<p class="norm-tile__tag"><?php esc_html_e( 'Up to 30% off', 'norm' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Shop now', 'norm' ); ?></a></div>
-<!-- /wp:button -->
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading"><a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Kitchen', 'norm' ); ?></a></h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
 
-<!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'Learn more', 'norm' ); ?></a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
+<!-- wp:group {"className":"norm-tile ","layout":{"type":"default"}} -->
+<div class="wp-block-group norm-tile "><!-- wp:paragraph {"className":"norm-tile__tag"} -->
+<p class="norm-tile__tag"><?php esc_html_e( 'New arrivals', 'norm' ); ?></p>
+<!-- /wp:paragraph -->
 
-<!-- wp:image {"align":"wide","className":"norm-hero__image"} -->
-<figure class="wp-block-image alignwide norm-hero__image"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.svg' ) ); ?>" alt=""/></figure>
-<!-- /wp:image --></section>
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading"><a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Living room', 'norm' ); ?></a></h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"norm-tile ","layout":{"type":"default"}} -->
+<div class="wp-block-group norm-tile "><!-- wp:paragraph {"className":"norm-tile__tag"} -->
+<p class="norm-tile__tag"><?php esc_html_e( 'Bestsellers', 'norm' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading"><a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Bedroom', 'norm' ); ?></a></h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"norm-tile ","layout":{"type":"default"}} -->
+<div class="wp-block-group norm-tile "><!-- wp:paragraph {"className":"norm-tile__tag"} -->
+<p class="norm-tile__tag"><?php esc_html_e( 'Ideas for everyone', 'norm' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading"><a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Gifts', 'norm' ); ?></a></h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group --></section>
 <!-- /wp:group -->
