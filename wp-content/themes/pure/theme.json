@@ -12,10 +12,18 @@
 				{ "slug": "ink", "name": "Ink", "color": "#1d1d1f" },
 				{ "slug": "muted", "name": "Muted text", "color": "#6e6e73" },
 				{ "slug": "base", "name": "Background", "color": "#ffffff" },
-				{ "slug": "soft", "name": "Soft background", "color": "#f5f5f7" },
+				{
+					"slug": "soft",
+					"name": "Soft background",
+					"color": "#f5f5f7"
+				},
 				{ "slug": "line", "name": "Border", "color": "#e8e8ed" },
-				{ "slug": "accent", "name": "Accent", "color": "#0071e3" },
-				{ "slug": "accent-dark", "name": "Accent dark", "color": "#0058b0" },
+				{ "slug": "accent", "name": "Accent", "color": "#0066cc" },
+				{
+					"slug": "accent-dark",
+					"name": "Accent dark",
+					"color": "#004fa3"
+				},
 				{ "slug": "sale", "name": "Sale", "color": "#bf4800" }
 			]
 		},
@@ -33,9 +41,24 @@
 			"fontSizes": [
 				{ "slug": "small", "name": "Small", "size": "0.875rem" },
 				{ "slug": "medium", "name": "Medium", "size": "1rem" },
-				{ "slug": "large", "name": "Large", "size": "1.25rem", "fluid": { "min": "1.125rem", "max": "1.25rem" } },
-				{ "slug": "x-large", "name": "Extra large", "size": "2rem", "fluid": { "min": "1.5rem", "max": "2rem" } },
-				{ "slug": "xx-large", "name": "Huge", "size": "3.5rem", "fluid": { "min": "2.25rem", "max": "3.5rem" } }
+				{
+					"slug": "large",
+					"name": "Large",
+					"size": "1.25rem",
+					"fluid": { "min": "1.125rem", "max": "1.25rem" }
+				},
+				{
+					"slug": "x-large",
+					"name": "Extra large",
+					"size": "2rem",
+					"fluid": { "min": "1.5rem", "max": "2rem" }
+				},
+				{
+					"slug": "xx-large",
+					"name": "Huge",
+					"size": "3.5rem",
+					"fluid": { "min": "2.25rem", "max": "3.5rem" }
+				}
 			]
 		},
 		"spacing": {
@@ -72,7 +95,9 @@
 		"elements": {
 			"link": {
 				"color": { "text": "var(--wp--preset--color--accent)" },
-				":hover": { "color": { "text": "var(--wp--preset--color--accent-dark)" } }
+				":hover": {
+					"color": { "text": "var(--wp--preset--color--accent-dark)" }
+				}
 			},
 			"heading": {
 				"typography": { "fontWeight": "700", "lineHeight": "1.15" }
