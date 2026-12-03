@@ -1,6 +1,6 @@
 <?php
 /**
- * Site header: logo, menu, search, languages, cart.
+ * Site header: utility strip, logo, search, account, cart and the main menu bar.
  *
  * @package Mart
  */
@@ -21,26 +21,13 @@ $mart_cart_count = cart_count();
 <?php icon_sprite(); ?>
 <a class="screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'mart' ); ?></a>
 <header class="mart-header">
-	<div class="mart-container mart-header__inner">
-		<a class="mart-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php bloginfo( 'name' ); ?>
-		</a>
-
-		<nav id="mart-nav" class="mart-header__nav" aria-label="<?php esc_attr_e( 'Main menu', 'mart' ); ?>">
-			<?php
-			wp_nav_menu(
-				array(
-					'theme_location' => 'primary',
-					'container'      => '',
-					'menu_class'     => 'mart-menu',
-					'fallback_cb'    => false,
-					'depth'          => 1,
-				)
-			);
-			?>
-		</nav>
-
-		<div class="mart-header__tools">
+	<div class="mart-topbar">
+		<div class="mart-container mart-topbar__inner">
+			<span class="mart-topbar__note"><?php esc_html_e( 'Free delivery on all orders', 'mart' ); ?></span>
+			<?php $mart_phone = setting( 'phone' ); ?>
+			<?php if ( '' !== $mart_phone ) : ?>
+				<a class="mart-topbar__phone" href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $mart_phone ) ); ?>"><?php echo esc_html( $mart_phone ); ?></a>
+			<?php endif; ?>
 			<?php if ( function_exists( 'pll_the_languages' ) ) : ?>
 				<ul class="mart-lang">
 					<?php
@@ -55,13 +42,23 @@ $mart_cart_count = cart_count();
 					?>
 				</ul>
 			<?php endif; ?>
+		</div>
+	</div>
 
-			<a class="mart-header__action" href="<?php echo esc_url( home_url( '/?s=&post_type=product' ) ); ?>">
-				<?php icon( 'search' ); ?>
-				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'mart' ); ?></span>
-			</a>
+	<div class="mart-container mart-header__inner">
+		<a class="mart-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+			<?php bloginfo( 'name' ); ?>
+		</a>
 
+		<?php get_search_form(); ?>
+
+		<div class="mart-header__tools">
 			<?php if ( function_exists( 'WC' ) ) : ?>
+				<a class="mart-header__action" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">
+					<?php icon( 'user' ); ?>
+					<span class="screen-reader-text"><?php esc_html_e( 'My account', 'mart' ); ?></span>
+				</a>
+
 				<a class="mart-header__action mart-cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
 					<?php icon( 'bag' ); ?>
 					<span class="screen-reader-text"><?php esc_html_e( 'Cart', 'mart' ); ?></span>
@@ -75,5 +72,21 @@ $mart_cart_count = cart_count();
 			</button>
 		</div>
 	</div>
+
+	<nav id="mart-nav" class="mart-header__nav" aria-label="<?php esc_attr_e( 'Main menu', 'mart' ); ?>">
+		<div class="mart-container">
+			<?php
+			wp_nav_menu(
+				array(
+					'theme_location' => 'primary',
+					'container'      => '',
+					'menu_class'     => 'mart-menu',
+					'fallback_cb'    => false,
+					'depth'          => 1,
+				)
+			);
+			?>
+		</div>
+	</nav>
 </header>
 <div id="content">
