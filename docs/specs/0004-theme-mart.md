@@ -1,6 +1,6 @@
 # Spec 0004: Theme "Mart" (dense marketplace), full page set
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-03
 - Related: `docs/specs/0001-theme-pure.md`, `docs/adr/0004-fonts-and-icons.md`, `docs/adr/0005-woocommerce-pages-and-polylang.md`, `docs/pages.md`; static prototype `prototypes/templates/marketplace-dense/`
@@ -83,3 +83,4 @@ lazy loading.
 
 ## Change log
 - 2026-12-03: first draft; approved by the owner's "yes" (marketplace-dense first).
+- 2026-12-03: implemented; all shared checks pass for Mart (E2E, axe, layout with a wide font, editor validity).
