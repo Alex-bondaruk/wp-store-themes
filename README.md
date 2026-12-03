@@ -30,6 +30,7 @@ Themes live in `wp-content/themes/<slug>`, the shared plugin in `wp-content/plug
 | `volt` | dark, high contrast, animated hero | `docs/specs/0002-theme-volt.md` |
 | `folio` | warm editorial, serif, split hero | `docs/specs/0003-theme-folio.md` |
 | `mart` | dense marketplace, wide search, category list | `docs/specs/0004-theme-mart.md` |
+| `norm` | utility classic, category pills, photo mosaic | `docs/specs/0005-theme-norm.md` |
 
 `THEME_SLUG` (default `pure`, set in `project.conf` or the environment) picks the theme that the install script
 activates, the seed script builds pages from, and the E2E specs target (it doubles as the CSS prefix):

@@ -30,4 +30,5 @@ playwright-report/
 !/wp-content/themes/volt
 !/wp-content/themes/folio
 !/wp-content/themes/mart
+!/wp-content/themes/norm
 .lighthouseci/
