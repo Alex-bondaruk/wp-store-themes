@@ -208,7 +208,7 @@ a {
 }
 
 .pure-lang {
-	gap: 12px;
+	gap: 0;
 	text-transform: uppercase;
 }
 
@@ -299,9 +299,6 @@ a {
 	margin-top: 16px;
 }
 
-.pure-footer__menu li + li {
-	margin-top: 8px;
-}
 
 .pure-footer__menu a {
 	color: inherit;
@@ -654,4 +651,47 @@ a {
 	.pure-post-grid {
 		grid-template-columns: 1fr;
 	}
+}
+
+/* Touch targets: primary controls are at least 44px tall (WCAG 2.5.5). */
+.pure-header__logo,
+.pure-lang a,
+.pure-footer__menu a,
+.pure-menu a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+
+.pure-lang a {
+	padding: 0 6px;
+}
+
+.wp-block-button__link,
+.button,
+input[type="submit"],
+input[type="search"],
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+select {
+	min-height: 44px;
+}
+
+a.wp-block-button__link,
+a.button {
+	display: inline-block;
+}
+
+/* Small text links get a 44px hit area without moving the layout. */
+.woocommerce-breadcrumb a,
+.woocommerce div.product .product_meta a,
+.post-navigation a,
+.wp-block-heading a,
+.pure-post-card__title a {
+	display: inline-block;
+	padding: 13px 0;
+	margin: -13px 0;
 }
