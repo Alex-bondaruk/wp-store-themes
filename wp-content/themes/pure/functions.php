@@ -73,6 +73,16 @@ function enqueue_assets(): void {
 		);
 	}
 
+	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+		$account_css = get_template_directory() . '/assets/css/account.css';
+		wp_enqueue_style(
+			'pure-account',
+			get_template_directory_uri() . '/assets/css/account.css',
+			array( 'pure-checkout' ),
+			(string) filemtime( $account_css )
+		);
+	}
+
 	$script = get_template_directory() . '/assets/js/navigation.js';
 	wp_enqueue_script(
 		'pure-navigation',
