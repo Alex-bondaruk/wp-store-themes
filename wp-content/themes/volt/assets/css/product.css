@@ -257,3 +257,144 @@
 .woocommerce #respond input#submit:hover {
 	background: var(--wp--preset--color--accent-dark);
 }
+
+/* Product reviews (WooCommerce Reviews tab). */
+/* stylelint-disable selector-id-pattern -- WooCommerce ids use underscores. */
+.woocommerce #reviews #comments ol.commentlist {
+	margin: 0 0 32px;
+	padding: 0;
+	list-style: none;
+}
+
+.woocommerce #reviews #comments ol.commentlist li {
+	margin: 0 0 16px;
+	padding: 0;
+}
+
+.woocommerce #reviews #comments ol.commentlist li .comment_container {
+	display: flex;
+	gap: 16px;
+	padding: 16px;
+	background: var(--wp--preset--color--soft);
+	border: 0;
+	border-radius: var(--wp--custom--radius--medium);
+}
+
+.woocommerce #reviews #comments ol.commentlist li img.avatar {
+	position: static;
+	flex: none;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: 50%;
+}
+
+.woocommerce #reviews #comments ol.commentlist li .comment-text {
+	flex: 1;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.woocommerce #reviews #comments .star-rating {
+	float: none;
+	margin: 0 0 8px;
+	color: var(--wp--preset--color--accent-dark);
+}
+
+.woocommerce #reviews #comments .meta {
+	margin: 0 0 8px;
+	color: var(--wp--preset--color--ink);
+}
+
+.woocommerce #reviews #comments .meta .woocommerce-review__published-date {
+	color: var(--wp--preset--color--ink);
+}
+
+.woocommerce #reviews #comments .meta strong {
+	color: var(--wp--preset--color--ink);
+}
+
+.woocommerce #reviews #comments .description p {
+	margin: 0;
+}
+
+.woocommerce #review_form #respond {
+	display: grid;
+	gap: 16px;
+}
+
+.woocommerce #review_form #reply-title {
+	display: block;
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+.woocommerce #review_form #respond p {
+	margin: 0;
+}
+
+.woocommerce #review_form #respond label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.woocommerce #review_form #respond input[type="text"],
+.woocommerce #review_form #respond input[type="email"],
+.woocommerce #review_form #respond textarea {
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 14px;
+	color: var(--wp--preset--color--ink);
+	font: inherit;
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.woocommerce #review_form #respond textarea {
+	min-height: 140px;
+}
+
+.woocommerce #review_form #respond input:focus-visible,
+.woocommerce #review_form #respond textarea:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 2px;
+}
+
+.woocommerce #review_form #respond .comment-form-cookies-consent {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.woocommerce #review_form #respond .comment-form-cookies-consent label {
+	display: inline;
+	margin: 0;
+	font-weight: 400;
+}
+
+.woocommerce #review_form #respond .comment-form-cookies-consent input {
+	width: 20px;
+	height: 20px;
+}
+
+.woocommerce #review_form #respond .form-submit input {
+	min-height: 44px;
+	padding: 10px 24px;
+	color: var(--wp--preset--color--base);
+	font: inherit;
+	font-weight: 600;
+	background: var(--wp--preset--color--accent-dark);
+	border: 0;
+	border-radius: var(--wp--custom--radius--pill);
+	cursor: pointer;
+}
+
+.woocommerce #review_form #respond p.stars a {
+	color: var(--wp--preset--color--accent-dark);
+}
+/* stylelint-enable selector-id-pattern */
