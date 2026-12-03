@@ -73,9 +73,7 @@
 <p><?php esc_html_e( 'Tell us about your order or question and we will get back to you as soon as possible.', 'folio' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( 'mailto:hello@example.com' ); ?>"><?php esc_html_e( 'Send an email', 'folio' ); ?></a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+<!-- wp:shortcode -->
+[storekit_contact_form]
+<!-- /wp:shortcode --></div>
 <!-- /wp:group -->
