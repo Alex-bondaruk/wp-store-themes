@@ -55,3 +55,43 @@ msgstr "Посилання на Instagram"
 #: includes/class-settings.php:82
 msgid "Facebook URL"
 msgstr "Посилання на Facebook"
+
+msgid "Your name"
+msgstr "Ваше ім’я"
+
+msgid "Message"
+msgstr "Повідомлення"
+
+msgid "Leave this field empty"
+msgstr "Залиште це поле порожнім"
+
+msgid "Send message"
+msgstr "Надіслати повідомлення"
+
+msgid "Thank you! Your message has been sent."
+msgstr "Дякуємо! Ваше повідомлення надіслано."
+
+msgid "Please check the form: enter your name, a valid email and a message of at least 10 characters."
+msgstr "Перевірте форму: вкажіть ім’я, коректну електронну пошту та повідомлення щонайменше з 10 символів."
+
+msgid "The form has expired. Please try again."
+msgstr "Форма застаріла. Спробуйте ще раз."
+
+msgid "We could not send your message. Please try again later or contact us by phone."
+msgstr "Не вдалося надіслати повідомлення. Спробуйте пізніше або зателефонуйте нам."
+
+#, php-format
+msgid "New message from %s"
+msgstr "Нове повідомлення від %s"
+
+#, php-format
+msgid ""
+"Name: %1$s\n"
+"Email: %2$s\n"
+"\n"
+"%3$s"
+msgstr ""
+"Ім’я: %1$s\n"
+"Електронна пошта: %2$s\n"
+"\n"
+"%3$s"

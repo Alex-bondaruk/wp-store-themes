@@ -69,7 +69,7 @@ class ContactForm {
 				<label for="storekit-website"><?php esc_html_e( 'Leave this field empty', 'store-kit' ); ?></label>
 				<input type="text" id="storekit-website" name="storekit_website" tabindex="-1" autocomplete="off">
 			</div>
-			<button type="submit" class="storekit-form__submit"><?php esc_html_e( 'Send message', 'store-kit' ); ?></button>
+			<button type="submit" class="storekit-form__submit wp-block-button__link"><?php esc_html_e( 'Send message', 'store-kit' ); ?></button>
 		</form>
 		<?php
 		return (string) ob_get_clean();
