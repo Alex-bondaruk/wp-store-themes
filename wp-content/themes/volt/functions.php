@@ -1,0 +1,226 @@
+<?php
+/**
+ * Theme functions bootstrap.
+ *
+ * @package Volt
+ */
+
+namespace Volt\Theme;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Registers theme supports.
+ */
+function setup(): void {
+	load_theme_textdomain( 'volt', get_template_directory() . '/languages' );
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+	add_theme_support( 'woocommerce' );
+	add_theme_support( 'wc-product-gallery-slider' );
+
+	register_nav_menus(
+		array(
+			'primary'        => __( 'Main menu', 'volt' ),
+			'footer-shop'    => __( 'Footer: shop', 'volt' ),
+			'footer-company' => __( 'Footer: company', 'volt' ),
+			'footer-help'    => __( 'Footer: help', 'volt' ),
+		)
+	);
+}
+add_action( 'after_setup_theme', __NAMESPACE__ . '\setup' );
+
+/**
+ * Enqueues theme assets. The version is the file mtime so caches refresh on change.
+ */
+function enqueue_assets(): void {
+	$path = get_template_directory() . '/assets/css/main.css';
+	wp_enqueue_style(
+		'volt-main',
+		get_template_directory_uri() . '/assets/css/main.css',
+		array(),
+		(string) filemtime( $path )
+	);
+
+	if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
+		$shop = get_template_directory() . '/assets/css/shop.css';
+		wp_enqueue_style(
+			'volt-shop',
+			get_template_directory_uri() . '/assets/css/shop.css',
+			array( 'volt-main' ),
+			(string) filemtime( $shop )
+		);
+	}
+
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		$product_css = get_template_directory() . '/assets/css/product.css';
+		wp_enqueue_style(
+			'volt-product',
+			get_template_directory_uri() . '/assets/css/product.css',
+			array( 'volt-shop' ),
+			(string) filemtime( $product_css )
+		);
+	}
+
+	if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
+		$checkout_css = get_template_directory() . '/assets/css/checkout.css';
+		wp_enqueue_style(
+			'volt-checkout',
+			get_template_directory_uri() . '/assets/css/checkout.css',
+			array( 'volt-shop' ),
+			(string) filemtime( $checkout_css )
+		);
+	}
+
+	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+		$account_css = get_template_directory() . '/assets/css/account.css';
+		wp_enqueue_style(
+			'volt-account',
+			get_template_directory_uri() . '/assets/css/account.css',
+			array( 'volt-checkout' ),
+			(string) filemtime( $account_css )
+		);
+	}
+
+	$script = get_template_directory() . '/assets/js/navigation.js';
+	wp_enqueue_script(
+		'volt-navigation',
+		get_template_directory_uri() . '/assets/js/navigation.js',
+		array(),
+		(string) filemtime( $script ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_assets' );
+
+/**
+ * Keeps jQuery off the critical path: no migrate shim, and jQuery loads in the footer.
+ *
+ * WooCommerce still needs jQuery, but it must not block rendering of every page (S0001-AC7).
+ * Inline scripts that use jQuery are printed after it, in the footer.
+ *
+ * @param \WP_Scripts $scripts Script registry.
+ */
+function lighten_jquery( \WP_Scripts $scripts ): void {
+	if ( is_admin() || ! isset( $scripts->registered['jquery'] ) ) {
+		return;
+	}
+	$scripts->registered['jquery']->deps = array( 'jquery-core' );
+	$scripts->add_data( 'jquery', 'group', 1 );
+	$scripts->add_data( 'jquery-core', 'group', 1 );
+}
+add_action( 'wp_default_scripts', __NAMESPACE__ . '\lighten_jquery' );
+
+/**
+ * Reads a store setting from the Store Kit plugin, with a default when the plugin is not active.
+ *
+ * @param string $name     Setting name, e.g. "phone".
+ * @param string $fallback Returned when the setting is missing or empty.
+ */
+function setting( string $name, string $fallback = '' ): string {
+	if ( ! class_exists( '\StoreKit\Settings' ) ) {
+		return $fallback;
+	}
+
+	return \StoreKit\Settings::get( $name, $fallback );
+}
+
+/**
+ * Registers the pattern category used by the theme's patterns.
+ */
+function register_pattern_categories(): void {
+	register_block_pattern_category(
+		'volt-home',
+		array( 'label' => __( 'Volt: home page', 'volt' ) )
+	);
+	register_block_pattern_category(
+		'volt-company',
+		array( 'label' => __( 'Volt: company pages', 'volt' ) )
+	);
+}
+add_action( 'init', __NAMESPACE__ . '\register_pattern_categories' );
+
+/**
+ * Prints the SVG icon sprite once per page (icons are referenced with <use>).
+ */
+function icon_sprite(): void {
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
+	echo file_get_contents( get_template_directory() . '/assets/icons/sprite.svg' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted theme asset.
+}
+
+/**
+ * Prints one icon from the sprite.
+ *
+ * @param string $name Icon name without the prefix, e.g. "bag".
+ */
+function icon( string $name ): void {
+	printf(
+		'<svg class="volt-icon" aria-hidden="true" focusable="false"><use href="#volt-icon-%s"></use></svg>',
+		esc_attr( $name )
+	);
+}
+
+/**
+ * Prints the contact lines and social links set on the Store settings page.
+ */
+function footer_contacts(): void {
+	$phone     = setting( 'phone' );
+	$email     = setting( 'email' );
+	$address   = setting( 'address' );
+	$instagram = setting( 'instagram' );
+	$facebook  = setting( 'facebook' );
+
+	if ( '' === $phone . $email . $address . $instagram . $facebook ) {
+		return;
+	}
+
+	echo '<ul class="volt-footer__menu volt-footer__contacts">';
+	if ( '' !== $phone ) {
+		echo '<li><a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a></li>';
+	}
+	if ( '' !== $email ) {
+		echo '<li><a href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html( $email ) . '</a></li>';
+	}
+	if ( '' !== $address ) {
+		echo '<li>' . esc_html( $address ) . '</li>';
+	}
+	if ( '' !== $instagram ) {
+		echo '<li><a href="' . esc_url( $instagram ) . '" rel="noopener">' . esc_html__( 'Instagram', 'volt' ) . '</a></li>';
+	}
+	if ( '' !== $facebook ) {
+		echo '<li><a href="' . esc_url( $facebook ) . '" rel="noopener">' . esc_html__( 'Facebook', 'volt' ) . '</a></li>';
+	}
+	echo '</ul>';
+}
+
+/**
+ * Prints the three footer menu columns.
+ */
+function footer_menus(): void {
+	$columns = array(
+		'footer-shop'    => __( 'Shop', 'volt' ),
+		'footer-company' => __( 'Company', 'volt' ),
+		'footer-help'    => __( 'Help', 'volt' ),
+	);
+
+	foreach ( $columns as $location => $heading ) {
+		echo '<nav aria-label="' . esc_attr( $heading ) . '">';
+		echo '<p class="volt-footer__title">' . esc_html( $heading ) . '</p>';
+		wp_nav_menu(
+			array(
+				'theme_location' => $location,
+				'container'      => '',
+				'menu_class'     => 'volt-footer__menu',
+				'fallback_cb'    => false,
+				'depth'          => 1,
+			)
+		);
+		echo '</nav>';
+	}
+}
+
+require_once __DIR__ . '/inc/woocommerce.php';

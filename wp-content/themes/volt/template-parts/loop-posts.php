@@ -1,0 +1,21 @@
+<?php
+/**
+ * Grid of post cards with pagination, or an empty state.
+ *
+ * @package Volt
+ */
+
+if ( have_posts() ) :
+	?>
+	<div class="volt-post-grid">
+		<?php
+		while ( have_posts() ) :
+			the_post();
+			get_template_part( 'template-parts/post-card' );
+		endwhile;
+		?>
+	</div>
+	<?php the_posts_pagination(); ?>
+<?php else : ?>
+	<p class="volt-empty"><?php esc_html_e( 'No posts yet.', 'volt' ); ?></p>
+<?php endif; ?>

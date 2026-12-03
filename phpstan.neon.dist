@@ -6,6 +6,7 @@ parameters:
         - wp-content/plugins/store-kit
         # Add each new theme here.
         - wp-content/themes/pure
+        - wp-content/themes/volt
     excludePaths:
         - wp-content/plugins/store-kit/languages
         - wp-content/themes/*/languages
@@ -18,4 +19,9 @@ parameters:
             message: '#^Right side of && is always true\.$#'
             identifier: booleanAnd.rightAlwaysTrue
             path: wp-content/themes/pure/inc/woocommerce.php
+            count: 1
+        -
+            message: '#^Right side of && is always true\.$#'
+            identifier: booleanAnd.rightAlwaysTrue
+            path: wp-content/themes/volt/inc/woocommerce.php
             count: 1
