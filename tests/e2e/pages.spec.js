@@ -30,6 +30,23 @@ for ( const [ path, marker ] of pages ) {
 	} );
 }
 
+// Translations are seeded in English with Polylang; their slugs carry the language suffix.
+for ( const [ path, marker ] of [
+	[ '/en/home-en/', '.pure-hero' ],
+	[ '/en/about-en/', '.pure-company' ],
+	[ '/en/faq-en/', '.wp-block-details' ],
+	[ '/en/blog-en/', '.pure-post-card' ],
+] ) {
+	test( `S0001-AC9: the English page ${ path } is seeded`, async ( {
+		page,
+	} ) => {
+		const response = await page.goto( path );
+		expect( response?.status() ).toBe( 200 );
+		await expect( page.locator( marker ).first() ).toBeVisible();
+		await expect( page.locator( 'html' ) ).toHaveAttribute( 'lang', 'en-US' );
+	} );
+}
+
 test( 'S0001-AC1: an unknown address shows the 404 page', async ( { page } ) => {
 	const response = await page.goto( '/no-such-page/' );
 	expect( response?.status() ).toBe( 404 );
