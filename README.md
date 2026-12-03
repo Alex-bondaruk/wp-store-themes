@@ -43,3 +43,12 @@ THEME_SLUG=volt npm run test:e2e
 ```
 
 CI runs the whole E2E suite and Lighthouse for every theme (matrix in `.github/workflows/ci.yml`).
+
+## Outgoing email
+
+Locally and in CI every message goes to **Mailpit** (service `mailpit`; web interface at http://localhost:8025). On a real
+host set `STOREKIT_SMTP_HOST`, `STOREKIT_SMTP_PORT`, `STOREKIT_SMTP_SECURE` (`tls`, `ssl` or empty), `STOREKIT_SMTP_USER`,
+`STOREKIT_SMTP_PASSWORD`, `STOREKIT_MAIL_FROM` and `STOREKIT_MAIL_FROM_NAME` in the host environment or as constants in
+`wp-config.php`; never commit them. The provider and the SPF, DKIM and DMARC records are chosen per client
+(`docs/adr/0007-smtp-without-plugin.md`).
+

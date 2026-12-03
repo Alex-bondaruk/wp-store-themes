@@ -1,6 +1,6 @@
 # Spec 0008: Outgoing email through SMTP and a local mail catcher
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-03
 - Related: `docs/adr/0007-smtp-without-plugin.md`, `docs/specs/0007-contact-form.md`
@@ -61,3 +61,4 @@ No cost when SMTP is not configured; one connection per sent message otherwise.
 
 ## Change log
 - 2026-12-03: first draft; approved by the owner's choice of "no plugin, SMTP through the environment".
+- 2026-12-03: implemented; a real send is verified locally against Mailpit. The production provider and DNS records remain a launch step per client.
