@@ -8,6 +8,7 @@ parameters:
         - wp-content/themes/pure
         - wp-content/themes/volt
         - wp-content/themes/folio
+        - wp-content/themes/mart
     excludePaths:
         - wp-content/plugins/store-kit/languages
         - wp-content/themes/*/languages
@@ -30,4 +31,9 @@ parameters:
             message: '#^Right side of && is always true\.$#'
             identifier: booleanAnd.rightAlwaysTrue
             path: wp-content/themes/folio/inc/woocommerce.php
+            count: 1
+        -
+            message: '#^Right side of && is always true\.$#'
+            identifier: booleanAnd.rightAlwaysTrue
+            path: wp-content/themes/mart/inc/woocommerce.php
             count: 1

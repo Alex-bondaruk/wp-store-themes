@@ -6,6 +6,7 @@
 	<file>wp-content/themes/pure</file>
 	<file>wp-content/themes/volt</file>
 	<file>wp-content/themes/folio</file>
+	<file>wp-content/themes/mart</file>
 	<file>wp-content/plugins/store-kit</file>
 
 	<arg name="extensions" value="php"/>
@@ -27,6 +28,7 @@
 				<element value="pure"/>
 				<element value="volt"/>
 				<element value="folio"/>
+				<element value="mart"/>
 				<element value="store-kit"/>
 			</property>
 		</properties>
@@ -41,6 +43,8 @@
 				<element value="volt"/>
 				<element value="Folio"/>
 				<element value="folio"/>
+				<element value="Mart"/>
+				<element value="mart"/>
 				<element value="StoreKit"/>
 				<element value="storekit"/>
 			</property>
