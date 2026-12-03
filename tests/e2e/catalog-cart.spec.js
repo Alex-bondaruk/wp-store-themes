@@ -1,11 +1,12 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const { prefix } = require( './theme' );
 
 // Spec: docs/specs/0001-catalog-to-cart.md (criteria S0001-AC1..AC3).
 // Needs the demo catalog: run scripts/seed-demo.sh on a local or CI stack first.
 test( 'catalog -> add to cart -> cart page', async ( { page } ) => {
 	let name = '';
-	const counter = page.locator( '.pure-cart__count' );
+	const counter = page.locator( `.${ prefix }-cart__count` );
 	const card = page.locator( 'li.product' ).first();
 
 	await test.step( 'S0001-AC1: the shop lists product cards with names', async () => {

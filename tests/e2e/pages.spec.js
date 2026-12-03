@@ -1,20 +1,21 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const { prefix } = require( './theme' );
 
 // Spec: docs/specs/0001-theme-pure.md (S0001-AC1, S0001-AC9). Needs scripts/seed-pages.sh.
 const pages = [
-	[ '/', '.pure-hero' ],
+	[ '/', `.${ prefix }-hero` ],
 	[ '/shop/', 'ul.products' ],
-	[ '/about/', '.pure-company' ],
-	[ '/contacts/', '.pure-company' ],
-	[ '/delivery/', '.pure-company' ],
-	[ '/returns/', '.pure-company' ],
+	[ '/about/', `.${ prefix }-company` ],
+	[ '/contacts/', `.${ prefix }-company` ],
+	[ '/delivery/', `.${ prefix }-company` ],
+	[ '/returns/', `.${ prefix }-company` ],
 	[ '/faq/', '.wp-block-details' ],
-	[ '/privacy/', '.pure-company' ],
-	[ '/terms/', '.pure-company' ],
-	[ '/blog/', '.pure-post-card' ],
-	[ '/lorem-post-1/', '.pure-post' ],
-	[ '/cart/', '.pure-page__title, .woocommerce-cart' ],
+	[ '/privacy/', `.${ prefix }-company` ],
+	[ '/terms/', `.${ prefix }-company` ],
+	[ '/blog/', `.${ prefix }-post-card` ],
+	[ '/lorem-post-1/', `.${ prefix }-post` ],
+	[ '/cart/', `.${ prefix }-page__title, .woocommerce-cart` ],
 	[ '/my-account/', '.woocommerce-form-login' ],
 ];
 
@@ -25,17 +26,17 @@ for ( const [ path, marker ] of pages ) {
 		const response = await page.goto( path );
 		expect( response?.status() ).toBe( 200 );
 		await expect( page.locator( marker ).first() ).toBeVisible();
-		await expect( page.locator( '.pure-header' ) ).toBeVisible();
-		await expect( page.locator( '.pure-footer' ) ).toBeVisible();
+		await expect( page.locator( `.${ prefix }-header` ) ).toBeVisible();
+		await expect( page.locator( `.${ prefix }-footer` ) ).toBeVisible();
 	} );
 }
 
 // Translations are seeded in English with Polylang; their slugs carry the language suffix.
 for ( const [ path, marker ] of [
-	[ '/en/home-en/', '.pure-hero' ],
-	[ '/en/about-en/', '.pure-company' ],
+	[ '/en/home-en/', `.${ prefix }-hero` ],
+	[ '/en/about-en/', `.${ prefix }-company` ],
 	[ '/en/faq-en/', '.wp-block-details' ],
-	[ '/en/blog-en/', '.pure-post-card' ],
+	[ '/en/blog-en/', `.${ prefix }-post-card` ],
 ] ) {
 	test( `S0001-AC9: the English page ${ path } is seeded`, async ( {
 		page,
@@ -55,7 +56,7 @@ test( 'S0001-AC1: an unknown address shows the 404 page', async ( {
 } ) => {
 	const response = await page.goto( '/no-such-page/' );
 	expect( response?.status() ).toBe( 404 );
-	await expect( page.locator( '.pure-404' ) ).toBeVisible();
+	await expect( page.locator( `.${ prefix }-404` ) ).toBeVisible();
 } );
 
 test( 'S0001-AC1: the search page finds a demo product', async ( { page } ) => {
@@ -67,6 +68,8 @@ test( 'S0001-AC9: menus are seeded in the header and footer', async ( {
 	page,
 } ) => {
 	await page.goto( '/' );
-	await expect( page.locator( '.pure-menu a' ) ).toHaveCount( 4 );
-	await expect( page.locator( '.pure-footer__menu a' ) ).not.toHaveCount( 0 );
+	await expect( page.locator( `.${ prefix }-menu a` ) ).toHaveCount( 4 );
+	await expect(
+		page.locator( `.${ prefix }-footer__menu a` )
+	).not.toHaveCount( 0 );
 } );

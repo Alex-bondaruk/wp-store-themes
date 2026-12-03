@@ -1,12 +1,15 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const { prefix } = require( './theme' );
 
 // Spec: docs/specs/0001-theme-pure.md (S0001-AC3). Needs the demo catalog and the test gateway
 // (scripts/seed-demo.sh enables cash on delivery).
 test( 'cart -> classic checkout -> order received', async ( { page } ) => {
 	await page.goto( '/shop/' );
 	await page.locator( 'li.product a.add_to_cart_button' ).first().click();
-	await expect( page.locator( '.pure-cart__count' ) ).toHaveText( '1' );
+	await expect( page.locator( `.${ prefix }-cart__count` ) ).toHaveText(
+		'1'
+	);
 
 	await test.step( 'S0001-AC3: the classic checkout form renders', async () => {
 		await page.goto( '/checkout/' );

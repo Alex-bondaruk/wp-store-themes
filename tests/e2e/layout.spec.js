@@ -1,12 +1,12 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const { prefix } = require( './theme' );
 const pages = require( './pages-list' );
 
 // Spec: docs/specs/0001-theme-pure.md (S0001-AC5).
 const widths = [ 1440, 700, 390 ];
 // Controls that are a primary target; inline links inside running text are exempt (WCAG 2.5.8).
-const targets =
-	'header a, footer a, nav a, button, input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, .button, .wp-element-button, .pure-card a';
+const targets = `header a, footer a, nav a, button, input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, .button, .wp-element-button, .${ prefix }-card a`;
 
 for ( const width of widths ) {
 	for ( const path of pages ) {
