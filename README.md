@@ -7,6 +7,7 @@ implemented as a WordPress + WooCommerce theme (see `wp-store-base`).
 - `prototypes/templates/<slug>/` one folder per direction: `index.html` (home) and later catalog, product, cart, contacts.
 - `prototypes/shared/base.css` reset and helpers shared by all templates (image placeholders, reduced-motion handling).
 - `prototypes/index.html` gallery that links every template.
+- `gallery/` static page with screenshots of the five WordPress themes (published to GitHub Pages; re-capture with `scripts/capture-gallery.sh`).
 - `docs/research.md` the store research and the reasoning behind the directions.
 
 Open `prototypes/index.html` in a browser. Placeholders are gradients, so the pages work offline. Content is demo text.
