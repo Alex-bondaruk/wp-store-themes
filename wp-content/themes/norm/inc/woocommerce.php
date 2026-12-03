@@ -95,6 +95,23 @@ function category_pills(): void {
 }
 
 /**
+ * Prints the stock note under the price on catalog cards.
+ */
+function stock_note(): void {
+	global $product;
+	if ( ! $product instanceof \WC_Product ) {
+		return;
+	}
+
+	if ( $product->is_in_stock() ) {
+		echo '<p class="norm-stock">' . esc_html__( 'In stock', 'norm' ) . '</p>';
+		return;
+	}
+	echo '<p class="norm-stock norm-stock--out">' . esc_html__( 'Out of stock', 'norm' ) . '</p>';
+}
+add_action( 'woocommerce_after_shop_loop_item_title', __NAMESPACE__ . '\\stock_note', 20 );
+
+/**
  * Number of items in the cart (0 when WooCommerce or the cart is not available).
  */
 function cart_count(): int {

@@ -48,3 +48,43 @@ test.describe("catalog layout", () => {
 		);
 	});
 });
+
+// Spec: docs/specs/0005-theme-norm.md (S0005-AC8).
+// Only the utility theme shows category pills above the grid.
+test.describe("catalog pills", () => {
+	test.skip("norm" !== prefix, "Only the utility theme has category pills.");
+	test.use({ viewport: { width: 1440, height: 900 } });
+
+	test("S0005-AC8: pills sit above a grid of at least four columns", async ({
+		page,
+	}) => {
+		await page.goto("/shop/");
+		const pills = page.locator(".norm-pills");
+		await expect(pills).toBeVisible();
+		await expect(pills.locator('[aria-current="page"]')).toHaveCount(1);
+
+		const bar = await pills.boundingBox();
+		const firstCard = await page
+			.locator("ul.products li.product")
+			.first()
+			.boundingBox();
+		expect(bar && firstCard && bar.y + bar.height <= firstCard.y).toBe(true);
+
+		const columns = await page
+			.locator("ul.products")
+			.evaluate(
+				(el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
+			);
+		expect(columns).toBeGreaterThanOrEqual(4);
+	});
+
+	test("S0005-AC8: a category pill marks the current category", async ({
+		page,
+	}) => {
+		await page.goto("/shop/");
+		await page.locator(".norm-pills li:nth-child(2) a").click();
+		const current = page.locator('.norm-pills [aria-current="page"]');
+		await expect(current).toHaveCount(1);
+		await expect(current).not.toHaveText(/All products|Усі товари/);
+	});
+});

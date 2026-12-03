@@ -222,3 +222,38 @@ span.onsale {
 		margin-top: 0;
 	}
 }
+
+/* Plain utility cards: square photo, name, bold price, stock note. */
+ul.products li.product img {
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.woocommerce ul.products li.product .price {
+	margin-bottom: 4px;
+	color: var(--wp--preset--color--ink);
+	font-weight: 700;
+}
+
+.woocommerce ul.products li.product .price del {
+	color: var(--wp--preset--color--muted);
+	font-weight: 400;
+	opacity: 1;
+}
+
+.norm-stock {
+	margin: 0 0 12px;
+	color: #0a6b3a;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.norm-stock::before {
+	content: "\2713\00a0";
+}
+
+.norm-stock--out {
+	color: var(--wp--preset--color--muted);
+}
+
+.norm-stock--out::before {
+	content: "";
+}
