@@ -105,6 +105,10 @@ function register_pattern_categories(): void {
 		'pure-home',
 		array( 'label' => __( 'Pure: home page', 'pure' ) )
 	);
+	register_block_pattern_category(
+		'pure-company',
+		array( 'label' => __( 'Pure: company pages', 'pure' ) )
+	);
 }
 add_action( 'init', __NAMESPACE__ . '\register_pattern_categories' );
 
