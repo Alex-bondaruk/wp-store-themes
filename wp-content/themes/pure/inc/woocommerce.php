@@ -82,3 +82,17 @@ function cart_count_fragment( array $fragments ): array {
 	return $fragments;
 }
 add_filter( 'woocommerce_add_to_cart_fragments', __NAMESPACE__ . '\cart_count_fragment' );
+
+/**
+ * Prints WooCommerce front-end scripts in the footer; WooCommerce puts several in the head, which blocks rendering.
+ */
+function woocommerce_scripts_to_footer(): void {
+	$scripts = wp_scripts();
+	$base    = WC()->plugin_url();
+	foreach ( $scripts->registered as $handle => $script ) {
+		if ( is_string( $script->src ) && 0 === strpos( $script->src, $base ) ) {
+			wp_script_add_data( $handle, 'group', 1 );
+		}
+	}
+}
+add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\woocommerce_scripts_to_footer', 100 );

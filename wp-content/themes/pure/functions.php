@@ -98,6 +98,24 @@ function enqueue_assets(): void {
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_assets' );
 
 /**
+ * Keeps jQuery off the critical path: no migrate shim, and jQuery loads in the footer.
+ *
+ * WooCommerce still needs jQuery, but it must not block rendering of every page (S0001-AC7).
+ * Inline scripts that use jQuery are printed after it, in the footer.
+ *
+ * @param \WP_Scripts $scripts Script registry.
+ */
+function lighten_jquery( \WP_Scripts $scripts ): void {
+	if ( is_admin() || ! isset( $scripts->registered['jquery'] ) ) {
+		return;
+	}
+	$scripts->registered['jquery']->deps = array( 'jquery-core' );
+	$scripts->add_data( 'jquery', 'group', 1 );
+	$scripts->add_data( 'jquery-core', 'group', 1 );
+}
+add_action( 'wp_default_scripts', __NAMESPACE__ . '\lighten_jquery' );
+
+/**
  * Reads a store setting from the Store Kit plugin, with a default when the plugin is not active.
  *
  * @param string $name     Setting name, e.g. "phone".
