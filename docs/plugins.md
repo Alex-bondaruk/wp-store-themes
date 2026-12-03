@@ -27,6 +27,7 @@ code when they are enough.
 | Backups | Depends on the hosting choice; restore must be tested |
 | Security hardening / firewall | Depends on the hosting choice |
 | Transactional email (SMTP) | Needed before production orders |
+| Contact form | Covered by our own form in `store-kit`, no plugin (ADR 0006). Needs working email delivery, see SMTP above |
 
 ## Rules
 
