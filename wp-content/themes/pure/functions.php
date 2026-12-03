@@ -42,6 +42,16 @@ function enqueue_assets(): void {
 		(string) filemtime( $path )
 	);
 
+	if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
+		$shop = get_template_directory() . '/assets/css/shop.css';
+		wp_enqueue_style(
+			'pure-shop',
+			get_template_directory_uri() . '/assets/css/shop.css',
+			array( 'pure-main' ),
+			(string) filemtime( $shop )
+		);
+	}
+
 	$script = get_template_directory() . '/assets/js/navigation.js';
 	wp_enqueue_script(
 		'pure-navigation',

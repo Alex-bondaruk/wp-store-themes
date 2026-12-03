@@ -13,6 +13,38 @@ defined( 'ABSPATH' ) || exit;
 remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
 remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
 
+// The theme has no sidebar; filters and navigation live in the page content.
+remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+
+/**
+ * Drops WooCommerce's float layout stylesheets; the theme has its own grid (assets/css/shop.css).
+ *
+ * @param array<string, array<string, mixed>> $styles WooCommerce front-end styles.
+ * @return array<string, array<string, mixed>>
+ */
+function woocommerce_styles( array $styles ): array {
+	unset( $styles['woocommerce-layout'], $styles['woocommerce-smallscreen'] );
+
+	return $styles;
+}
+add_filter( 'woocommerce_enqueue_styles', __NAMESPACE__ . '\woocommerce_styles' );
+
+/**
+ * Products per page and columns in the catalog grid.
+ */
+add_filter(
+	'loop_shop_per_page',
+	static function (): int {
+		return 12;
+	}
+);
+add_filter(
+	'loop_shop_columns',
+	static function (): int {
+		return 4;
+	}
+);
+
 /**
  * Opens the shop page container.
  */
