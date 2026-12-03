@@ -18,6 +18,7 @@ function setup(): void {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support( 'woocommerce' );
+	add_theme_support( 'wc-product-gallery-slider' );
 
 	register_nav_menus(
 		array(
@@ -49,6 +50,16 @@ function enqueue_assets(): void {
 			get_template_directory_uri() . '/assets/css/shop.css',
 			array( 'pure-main' ),
 			(string) filemtime( $shop )
+		);
+	}
+
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		$product_css = get_template_directory() . '/assets/css/product.css';
+		wp_enqueue_style(
+			'pure-product',
+			get_template_directory_uri() . '/assets/css/product.css',
+			array( 'pure-shop' ),
+			(string) filemtime( $product_css )
 		);
 	}
 
