@@ -383,3 +383,43 @@ a {
 		animation: none !important;
 	}
 }
+
+/* Search form and results */
+.pure-search {
+	display: flex;
+	gap: 8px;
+	max-width: 480px;
+	margin: 16px 0 32px;
+}
+
+.pure-search__field {
+	flex: 1;
+	min-width: 0;
+	min-height: 44px;
+	padding: 0 16px;
+	font: inherit;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--pill);
+}
+
+.pure-search__submit {
+	min-height: 44px;
+	padding: 0 24px;
+	color: var(--wp--preset--color--base);
+	font: inherit;
+	font-weight: 600;
+	background: var(--wp--preset--color--accent);
+	border: 0;
+	border-radius: var(--wp--custom--radius--pill);
+	cursor: pointer;
+}
+
+.pure-results {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pure-results li + li {
+	margin-top: 12px;
+}

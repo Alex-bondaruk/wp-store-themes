@@ -56,7 +56,7 @@ $pure_cart_count = cart_count();
 				</ul>
 			<?php endif; ?>
 
-			<a class="pure-header__action" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>">
+			<a class="pure-header__action" href="<?php echo esc_url( home_url( '/?s=&post_type=product' ) ); ?>">
 				<?php icon( 'search' ); ?>
 				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'pure' ); ?></span>
 			</a>
