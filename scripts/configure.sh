@@ -32,6 +32,9 @@ wp option update woocommerce_specific_allowed_countries "[\"$COUNTRY\"]" --forma
 # This script prepares development and CI stacks only; production launch is a deliberate owner action.
 wp option update woocommerce_coming_soon "no"
 
+# WordPress caches the theme pattern list; theme development mode keeps new or edited pattern files visible.
+wp config set WP_DEVELOPMENT_MODE theme --type=constant --quiet
+
 # Orders in dedicated tables (HPOS) instead of wp_posts. No compatibility mode.
 if [ "$(wp option get woocommerce_custom_orders_table_enabled 2>/dev/null || true)" != "yes" ]; then
 	wp wc hpos enable
