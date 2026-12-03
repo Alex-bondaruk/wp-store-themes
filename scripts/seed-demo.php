@@ -60,3 +60,22 @@ update_option(
 		'enable_for_methods' => array(),
 	)
 );
+
+// One approved review on the first demo product, so the Reviews tab has something to style (S0009-AC4). Idempotent.
+$first_id = wc_get_product_id_by_sku( 'DEMO-001' );
+if ( $first_id && ! get_comments( array( 'post_id' => $first_id, 'meta_key' => '_storekit_demo_comment', 'count' => true ) ) ) { // phpcs:ignore
+	$review_id = wp_insert_comment(
+		array(
+			'comment_post_ID'      => $first_id,
+			'comment_type'         => 'review',
+			'comment_author'       => 'Demo customer',
+			'comment_author_email' => 'customer@example.com',
+			'comment_content'      => 'Good quality and quick delivery. Demo review.',
+			'comment_approved'     => 1,
+		)
+	);
+	if ( $review_id ) {
+		add_comment_meta( $review_id, 'rating', 5 );
+		add_comment_meta( $review_id, '_storekit_demo_comment', '1' );
+	}
+}

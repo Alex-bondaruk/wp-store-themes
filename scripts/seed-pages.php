@@ -168,6 +168,24 @@ foreach ( $langs as $lang => $locale ) {
 	restore_previous_locale();
 }
 
+// One approved comment on the first post, so the comment styles have content (S0009-AC1). Idempotent.
+foreach ( $posts[1] as $post_id ) {
+	if ( ! get_comments( array( 'post_id' => $post_id, 'meta_key' => '_storekit_demo_comment', 'count' => true ) ) ) { // phpcs:ignore
+		$comment_id = wp_insert_comment(
+			array(
+				'comment_post_ID'      => $post_id,
+				'comment_author'       => 'Demo reader',
+				'comment_author_email' => 'reader@example.com',
+				'comment_content'      => 'A short demo comment to show how comments look.',
+				'comment_approved'     => 1,
+			)
+		);
+		if ( $comment_id ) {
+			add_comment_meta( $comment_id, '_storekit_demo_comment', '1' );
+		}
+	}
+}
+
 if ( $has_pll && function_exists( 'pll_save_post_translations' ) ) {
 	foreach ( $ids as $translations ) {
 		pll_save_post_translations( $translations );
