@@ -1,6 +1,6 @@
 # Spec 0002: Theme "Volt" (dark immersive), full page set
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-03
 - Related: `docs/specs/0001-theme-pure.md`, `docs/adr/0004-fonts-and-icons.md`, `docs/pages.md`; static prototype `prototypes/templates/dark-immersive/`
