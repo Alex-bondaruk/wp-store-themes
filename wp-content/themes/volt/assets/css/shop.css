@@ -115,7 +115,7 @@ ul.products li.product img {
 
 .woocommerce ul.products li.product .price del {
 	margin-right: 6px;
-	opacity: 0.7;
+	opacity: 1;
 }
 
 .woocommerce ul.products li.product .price ins {
