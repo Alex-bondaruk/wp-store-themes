@@ -1,6 +1,6 @@
 # Spec 0001: Theme "Pure" (clean minimal), full page set
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-02
 - Related: `docs/adr/0001-content-editing-model.md`, `docs/adr/0003-custom-fields-spike-result.md`, `docs/pages.md`, `docs/plan.md`; static prototype `templates/clean-minimal/`
@@ -35,8 +35,8 @@ page builder.
 | S0001-AC4 | Given a page built from theme patterns, when a content manager opens it in the editor, then sections are content-only: text, links and images are editable, layout is not | `manual: editor check per pattern, checklist in docs` |
 | S0001-AC5 | Given any page at 1440, 700 and 390 px, when loaded, then there is no horizontal scroll and touch targets are at least 44 px | `tests/e2e/layout.spec.js` |
 | S0001-AC6 | Given any page, when scanned with axe, then there are zero serious or critical violations | `tests/e2e/a11y.spec.js` |
-| S0001-AC7 | Given the home, catalog and product pages on the seeded site, when measured by Lighthouse (mobile), then performance is at least 90 and there is no render-blocking JavaScript | `lighthouse CI config` |
-| S0001-AC8 | Given the theme, when `composer lint`, `composer phpstan` and `npm run lint` run, then all pass | CI |
+| S0001-AC7 | Given the home, catalog and product pages on the seeded site, when measured by Lighthouse (mobile), then performance is at least 90 and there is no render-blocking JavaScript | `tests/e2e/performance.spec.js` (no blocking JS), `lighthouserc.json` (score) |
+| S0001-AC8 | Given the theme, when `composer lint`, `composer phpstan` and `npm run lint` run, then all pass | `manual: CI runs composer lint, composer phpstan and npm run lint on every push` |
 | S0001-AC9 | Given a fresh stack, when `scripts/seed-pages.sh` runs twice, then all pages exist once with lorem ipsum and demo products (idempotent) | `tests/e2e/pages.spec.js` |
 | S0001-AC10 | Given colours and fonts in `theme.json`, when a token changes, then the editor and the site both reflect it | `manual: change one token and compare` |
 | S0001-AC11 | Given any page, when its network requests are listed, then fonts total at most 60 KB in at most two WOFF2 files, all self-hosted, and icons come from one SVG sprite (no icon font) | `tests/e2e/assets.spec.js` |
