@@ -40,6 +40,9 @@ if [ "$(wp option get woocommerce_custom_orders_table_enabled 2>/dev/null || tru
 	wp wc hpos enable
 fi
 
+# Customers can register on the My account page (the account templates show both forms).
+wp option update woocommerce_enable_myaccount_registration "yes"
+
 # Classic cart and checkout: most regional plugins (delivery, payment acquirers) work on them;
 # the block versions ignore their field filters.
 wp post update "$(wp option get woocommerce_cart_page_id)" \
