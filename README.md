@@ -29,6 +29,7 @@ Themes live in `wp-content/themes/<slug>`, the shared plugin in `wp-content/plug
 | `pure` | clean minimal, light | `docs/specs/0001-theme-pure.md` |
 | `volt` | dark, high contrast, animated hero | `docs/specs/0002-theme-volt.md` |
 | `folio` | warm editorial, serif, split hero | `docs/specs/0003-theme-folio.md` |
+| `mart` | dense marketplace, wide search, category list | `docs/specs/0004-theme-mart.md` |
 
 `THEME_SLUG` (default `pure`, set in `project.conf` or the environment) picks the theme that the install script
 activates, the seed script builds pages from, and the E2E specs target (it doubles as the CSS prefix):
