@@ -1,6 +1,7 @@
 <?php
 // Default pages, menus, blog posts and settings built from the active theme's patterns.
-// Run via scripts/seed-pages.sh. Idempotent: pages are keyed by slug, menus are rebuilt, posts by slug.
+// With Polylang, every language gets its own set, built in that language's locale and linked as translations.
+// Idempotent: items are found by a seed key (post meta) per language, menus are rebuilt.
 // Do NOT run on a live site: it overwrites the content of these pages.
 
 $theme    = getenv( 'THEME_SLUG' );
@@ -18,105 +19,220 @@ function seed_pattern( $registry, $theme, $name ) {
 	if ( ! $pattern ) {
 		WP_CLI::error( "Pattern $theme/$name is not registered. Is the theme active and WP_DEVELOPMENT_MODE=theme set?" );
 	}
-	return $pattern['content'];
+	// The registry caches the content of the first language it renders, so the pattern file is run again.
+	$file = get_theme_file_path( "patterns/$name.php" );
+	if ( ! file_exists( $file ) ) {
+		return $pattern['content'];
+	}
+	ob_start();
+	include $file;
+	return ob_get_clean();
 }
+
+$titles = array(
+	'home'     => array( 'en' => 'Home', 'uk' => 'Головна' ),
+	'about'    => array( 'en' => 'About us', 'uk' => 'Про нас' ),
+	'contacts' => array( 'en' => 'Contacts', 'uk' => 'Контакти' ),
+	'delivery' => array( 'en' => 'Delivery and payment', 'uk' => 'Доставка й оплата' ),
+	'returns'  => array( 'en' => 'Returns', 'uk' => 'Повернення' ),
+	'faq'      => array( 'en' => 'FAQ', 'uk' => 'Часті запитання' ),
+	'privacy'  => array( 'en' => 'Privacy policy', 'uk' => 'Політика конфіденційності' ),
+	'terms'    => array( 'en' => 'Terms and conditions', 'uk' => 'Умови користування' ),
+	'blog'     => array( 'en' => 'Blog', 'uk' => 'Блог' ),
+);
+$patterns = array(
+	'home'     => array( 'home-hero', 'home-picks', 'home-highlights' ),
+	'about'    => array( 'company-about' ),
+	'contacts' => array( 'company-contacts' ),
+	'delivery' => array( 'company-delivery' ),
+	'returns'  => array( 'company-returns' ),
+	'faq'      => array( 'company-faq' ),
+	'privacy'  => array( 'legal-privacy' ),
+	'terms'    => array( 'legal-terms' ),
+	'blog'     => array(),
+);
+$menus = array(
+	'primary'        => array( 'Main menu', array( array( 'Shop', 'Магазин', '/shop/' ), array( 'About', 'Про нас', 'about' ), array( 'Blog', 'Блог', 'blog' ), array( 'Contacts', 'Контакти', 'contacts' ) ) ),
+	'footer-shop'    => array( 'Footer: shop', array( array( 'All products', 'Усі товари', '/shop/' ), array( 'Cart', 'Кошик', '/cart/' ), array( 'My account', 'Мій обліковий запис', '/my-account/' ) ) ),
+	'footer-company' => array( 'Footer: company', array( array( 'About us', 'Про нас', 'about' ), array( 'Contacts', 'Контакти', 'contacts' ), array( 'Blog', 'Блог', 'blog' ) ) ),
+	'footer-help'    => array( 'Footer: help', array( array( 'Delivery and payment', 'Доставка й оплата', 'delivery' ), array( 'Returns', 'Повернення', 'returns' ), array( 'FAQ', 'Часті запитання', 'faq' ), array( 'Privacy policy', 'Політика конфіденційності', 'privacy' ), array( 'Terms and conditions', 'Умови користування', 'terms' ) ) ),
+);
+$lorem = '<!-- wp:paragraph --><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">A subheading</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p><!-- /wp:paragraph -->';
+$excerpt = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+
+$has_pll = function_exists( 'pll_languages_list' ) && function_exists( 'pll_set_post_language' );
+$langs   = array();
+if ( $has_pll ) {
+	foreach ( pll_languages_list( array( 'fields' => '' ) ) as $l ) {
+		$langs[ $l->slug ] = $l->locale;
+	}
+}
+if ( ! $langs ) {
+	$default_slug          = substr( get_locale(), 0, 2 );
+	$langs[ $default_slug ] = get_locale();
+}
+$default_lang = $has_pll ? pll_default_language() : key( $langs );
 
 /**
- * Creates or updates a published page by slug and returns its ID.
+ * Finds a seeded item by key and language; adopts an unkeyed item with the same slug in the default language.
  */
-function seed_page( $slug, $title, $content ) {
-	$existing = get_page_by_path( $slug );
-	$args     = array(
-		'post_type'    => 'page',
-		'post_status'  => 'publish',
-		'post_title'   => $title,
-		'post_name'    => $slug,
-		'post_content' => $content,
-	);
-	if ( $existing ) {
-		$args['ID'] = $existing->ID;
-		return wp_update_post( $args );
-	}
-	return wp_insert_post( $args );
-}
-
-$pages = array(
-	'home'     => array( 'Home', implode( "\n\n", array_map( fn( $n ) => seed_pattern( $registry, $theme, $n ), array( 'home-hero', 'home-picks', 'home-highlights' ) ) ) ),
-	'about'    => array( 'About us', seed_pattern( $registry, $theme, 'company-about' ) ),
-	'contacts' => array( 'Contacts', seed_pattern( $registry, $theme, 'company-contacts' ) ),
-	'delivery' => array( 'Delivery and payment', seed_pattern( $registry, $theme, 'company-delivery' ) ),
-	'returns'  => array( 'Returns', seed_pattern( $registry, $theme, 'company-returns' ) ),
-	'faq'      => array( 'FAQ', seed_pattern( $registry, $theme, 'company-faq' ) ),
-	'privacy'  => array( 'Privacy policy', seed_pattern( $registry, $theme, 'legal-privacy' ) ),
-	'terms'    => array( 'Terms and conditions', seed_pattern( $registry, $theme, 'legal-terms' ) ),
-	'blog'     => array( 'Blog', '' ),
-);
-
-$ids = array();
-foreach ( $pages as $slug => $page ) {
-	$ids[ $slug ] = seed_page( $slug, $page[0], $page[1] );
-}
-
-update_option( 'show_on_front', 'page' );
-update_option( 'page_on_front', $ids['home'] );
-update_option( 'page_for_posts', $ids['blog'] );
-update_option( 'wp_page_for_privacy_policy', $ids['privacy'] );
-update_option( 'posts_per_page', 6 );
-
-// Placeholder blog posts.
-$lorem = '<!-- wp:paragraph --><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">A subheading</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p><!-- /wp:paragraph -->';
-for ( $i = 1; $i <= 7; $i++ ) {
-	$slug = "lorem-post-$i";
-	if ( get_page_by_path( $slug, OBJECT, 'post' ) ) {
-		continue;
-	}
-	wp_insert_post(
+function seed_find( $type, $key, $slug, $lang, $default_lang ) {
+	$found = get_posts(
 		array(
-			'post_title'   => "Lorem post $i",
-			'post_name'    => $slug,
-			'post_status'  => 'publish',
-			'post_content' => $lorem,
-			'post_excerpt' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+			'post_type'        => $type,
+			'post_status'      => 'any',
+			'numberposts'      => 1,
+			'fields'           => 'ids',
+			'meta_key'         => '_seed_key', // phpcs:ignore
+			'meta_value'       => "$key|$lang", // phpcs:ignore
+			'suppress_filters' => true,
 		)
 	);
+	if ( $found ) {
+		return (int) $found[0];
+	}
+	if ( $lang === $default_lang ) {
+		$legacy = get_page_by_path( $slug, OBJECT, $type );
+		if ( $legacy && ! get_post_meta( $legacy->ID, '_seed_key', true ) ) {
+			return (int) $legacy->ID;
+		}
+	}
+	return 0;
 }
 
 /**
- * Rebuilds a menu from [label, target] pairs: a page slug, or a path starting with "/".
+ * Creates or updates an item, tags it with the seed key and sets its language.
  */
-function seed_menu( $name, $location, $items, $ids ) {
-	$menu = wp_get_nav_menu_object( $name );
-	$id   = $menu ? $menu->term_id : wp_create_nav_menu( $name );
+function seed_item( $type, $key, $slug, $lang, $default_lang, $args ) {
+	$args += array(
+		'post_type'   => $type,
+		'post_status' => 'publish',
+		'post_name'   => $slug,
+	);
+	// Translations need their own slug: the same slug in two languages is redirected to the first one.
+	$slug = $lang === $default_lang ? $slug : "$slug-$lang";
+	$args['post_name'] = $slug;
+	$id   = seed_find( $type, $key, $slug, $lang, $default_lang );
+	if ( $id ) {
+		$args['ID'] = $id;
+		wp_update_post( $args );
+	} else {
+		$id = wp_insert_post( $args );
+	}
+	update_post_meta( $id, '_seed_key', "$key|$lang" );
+	if ( function_exists( 'pll_set_post_language' ) ) {
+		pll_set_post_language( $id, $lang );
+	}
+	return (int) $id;
+}
+
+$ids   = array(); // [key][lang] => page ID.
+$posts = array(); // [number][lang] => post ID.
+
+foreach ( $langs as $lang => $locale ) {
+	switch_to_locale( $locale );
+
+	foreach ( $titles as $key => $by_lang ) {
+		$content = '';
+		foreach ( $patterns[ $key ] as $name ) {
+			$content .= seed_pattern( $registry, $theme, $name ) . "\n\n";
+		}
+		$ids[ $key ][ $lang ] = seed_item(
+			'page',
+			$key,
+			$key,
+			$lang,
+			$default_lang,
+			array(
+				'post_title'   => $by_lang[ $lang ] ?? $by_lang['en'],
+				'post_content' => trim( $content ),
+			)
+		);
+	}
+
+	for ( $i = 1; $i <= 7; $i++ ) {
+		$posts[ $i ][ $lang ] = seed_item(
+			'post',
+			"lorem-post-$i",
+			"lorem-post-$i",
+			$lang,
+			$default_lang,
+			array(
+				'post_title'   => "Lorem post $i",
+				'post_content' => $lorem,
+				'post_excerpt' => $excerpt,
+			)
+		);
+	}
+
+	restore_previous_locale();
+}
+
+if ( $has_pll && function_exists( 'pll_save_post_translations' ) ) {
+	foreach ( $ids as $translations ) {
+		pll_save_post_translations( $translations );
+	}
+	foreach ( $posts as $translations ) {
+		pll_save_post_translations( $translations );
+	}
+}
+
+$front = $ids['home'][ $default_lang ];
+update_option( 'show_on_front', 'page' );
+update_option( 'page_on_front', $front );
+update_option( 'page_for_posts', $ids['blog'][ $default_lang ] );
+update_option( 'wp_page_for_privacy_policy', $ids['privacy'][ $default_lang ] );
+update_option( 'posts_per_page', 6 );
+
+/**
+ * Rebuilds one menu for one language; an item target is a page key or a path starting with "/".
+ */
+function seed_menu( $name, $items, $ids, $lang, $default_lang ) {
+	$menu_name = $lang === $default_lang ? $name : "$name ($lang)";
+	$menu      = wp_get_nav_menu_object( $menu_name );
+	$id        = $menu ? $menu->term_id : wp_create_nav_menu( $menu_name );
 	foreach ( (array) wp_get_nav_menu_items( $id ) as $old ) {
 		wp_delete_post( $old->ID, true );
 	}
 	foreach ( $items as $item ) {
-		$args = array(
-			'menu-item-title'  => $item[0],
+		$args   = array(
+			'menu-item-title'  => 'uk' === $lang ? $item[1] : $item[0],
 			'menu-item-status' => 'publish',
 		);
-		if ( isset( $ids[ $item[1] ] ) ) {
+		$target = $item[2];
+		if ( isset( $ids[ $target ][ $lang ] ) ) {
 			$args += array(
 				'menu-item-type'      => 'post_type',
 				'menu-item-object'    => 'page',
-				'menu-item-object-id' => $ids[ $item[1] ],
+				'menu-item-object-id' => $ids[ $target ][ $lang ],
 			);
 		} else {
 			$args += array(
 				'menu-item-type' => 'custom',
-				'menu-item-url'  => home_url( $item[1] ),
+				'menu-item-url'  => home_url( $target ),
 			);
 		}
 		wp_update_nav_menu_item( $id, 0, $args );
 	}
-	$locations              = get_theme_mod( 'nav_menu_locations', array() );
-	$locations[ $location ] = $id;
-	set_theme_mod( 'nav_menu_locations', $locations );
+	return (int) $id;
 }
 
-seed_menu( 'Main menu', 'primary', array( array( 'Shop', '/shop/' ), array( 'About', 'about' ), array( 'Blog', 'blog' ), array( 'Contacts', 'contacts' ) ), $ids );
-seed_menu( 'Footer: shop', 'footer-shop', array( array( 'All products', '/shop/' ), array( 'Cart', '/cart/' ), array( 'My account', '/my-account/' ) ), $ids );
-seed_menu( 'Footer: company', 'footer-company', array( array( 'About us', 'about' ), array( 'Contacts', 'contacts' ), array( 'Blog', 'blog' ) ), $ids );
-seed_menu( 'Footer: help', 'footer-help', array( array( 'Delivery and payment', 'delivery' ), array( 'Returns', 'returns' ), array( 'FAQ', 'faq' ), array( 'Privacy policy', 'privacy' ), array( 'Terms and conditions', 'terms' ) ), $ids );
+$polylang = get_option( 'polylang', array() );
+foreach ( $menus as $location => $menu ) {
+	foreach ( $langs as $lang => $locale ) {
+		$menu_id = seed_menu( $menu[0], $menu[1], $ids, $lang, $default_lang );
+		if ( $lang === $default_lang ) {
+			$locations              = get_theme_mod( 'nav_menu_locations', array() );
+			$locations[ $location ] = $menu_id;
+			set_theme_mod( 'nav_menu_locations', $locations );
+		}
+		if ( $has_pll ) {
+			$polylang['nav_menus'][ get_stylesheet() ][ $location ][ $lang ] = $menu_id;
+		}
+	}
+}
+if ( $has_pll ) {
+	update_option( 'polylang', $polylang );
+}
 
-echo 'Pages: ' . count( $ids ) . ', menus: 4' . "\n";
+echo 'Languages: ' . implode( ', ', array_keys( $langs ) ) . ', pages per language: ' . count( $titles ) . ', menus: ' . ( count( $menus ) * count( $langs ) ) . "\n";
