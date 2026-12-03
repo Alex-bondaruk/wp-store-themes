@@ -96,7 +96,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        theme: [pure, volt]
+        theme: [pure, volt, folio]
     env:
       E2E_BASE_URL: http://localhost:8080
       # Read by project.conf (the theme to activate and seed) and by the specs (its CSS prefix).
