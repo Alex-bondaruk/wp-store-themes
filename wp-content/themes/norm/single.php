@@ -25,6 +25,11 @@ get_header();
 			</div>
 		</article>
 		<?php the_post_navigation(); ?>
+		<?php
+		if ( comments_open() || get_comments_number() ) {
+			comments_template();
+		}
+		?>
 	<?php endwhile; ?>
 </main>
 <?php

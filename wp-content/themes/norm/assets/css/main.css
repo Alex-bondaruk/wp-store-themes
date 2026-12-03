@@ -991,3 +991,176 @@ h4 {
 .storekit-form__message--failed {
 	border-left-color: var(--wp--preset--color--sale);
 }
+
+/* Post comments (comments.php). */
+.storekit-comments {
+	max-width: 720px;
+	margin: 48px auto 0;
+	padding-top: 32px;
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.storekit-comments__title,
+.storekit-comments .comment-reply-title {
+	margin: 0 0 20px;
+	font-size: 1.375rem;
+}
+
+.storekit-comments__count {
+	margin-left: 6px;
+	color: var(--wp--preset--color--muted);
+	font-weight: 400;
+}
+
+.storekit-comments__list,
+.storekit-comments__list .children {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.storekit-comments__list .children {
+	margin-left: 24px;
+	padding-left: 16px;
+	border-left: 2px solid var(--wp--preset--color--line);
+}
+
+.storekit-comments .comment-body {
+	margin-bottom: 20px;
+	padding: 16px;
+	background: var(--wp--preset--color--soft);
+	border-radius: var(--wp--custom--radius--medium);
+}
+
+.storekit-comments .comment-author {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-weight: 600;
+}
+
+.storekit-comments .comment-author .avatar {
+	border-radius: 50%;
+}
+
+.storekit-comments .comment-author .fn {
+	font-style: normal;
+}
+
+.storekit-comments .comment-author .says {
+	display: none;
+}
+
+.storekit-comments .comment-metadata {
+	margin: 0 0 8px;
+	font-size: 0.875rem;
+}
+
+.storekit-comments .comment-metadata a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+}
+
+.storekit-comments .comment-content p {
+	margin: 0 0 12px;
+}
+
+.storekit-comments .reply a,
+.storekit-comments .comment-edit-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--wp--preset--color--accent-dark);
+	font-weight: 600;
+}
+
+.storekit-comments .comment-awaiting-moderation {
+	color: var(--wp--preset--color--muted);
+	font-style: italic;
+}
+
+.storekit-comments .comment-form {
+	display: grid;
+	gap: 16px;
+}
+
+.storekit-comments .comment-form p {
+	margin: 0;
+}
+
+.storekit-comments .comment-form label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.storekit-comments .comment-form input[type="text"],
+.storekit-comments .comment-form input[type="email"],
+.storekit-comments .comment-form input[type="url"],
+.storekit-comments .comment-form textarea {
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 14px;
+	color: var(--wp--preset--color--ink);
+	font: inherit;
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.storekit-comments .comment-form textarea {
+	min-height: 140px;
+	resize: vertical;
+}
+
+.storekit-comments .comment-form input:focus-visible,
+.storekit-comments .comment-form textarea:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 2px;
+}
+
+.storekit-comments .comment-form-cookies-consent {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.storekit-comments .comment-form-cookies-consent label {
+	display: inline;
+	margin: 0;
+	font-weight: 400;
+}
+
+.storekit-comments .comment-form-cookies-consent input {
+	width: 20px;
+	height: 20px;
+}
+
+.storekit-comments .form-submit .submit {
+	min-height: 44px;
+	padding: 10px 24px;
+	color: var(--wp--preset--color--base);
+	font: inherit;
+	font-weight: 600;
+	background: var(--wp--preset--color--accent-dark);
+	border: 0;
+	border-radius: var(--wp--custom--radius--pill);
+	cursor: pointer;
+}
+
+.storekit-comments .logged-in-as,
+.storekit-comments .comment-notes {
+	color: var(--wp--preset--color--muted);
+	font-size: 0.875rem;
+}
+
+@media (max-width: 600px) {
+
+	.storekit-comments__list .children {
+		margin-left: 0;
+		padding-left: 8px;
+	}
+}
