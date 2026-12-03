@@ -14,7 +14,7 @@ use StoreKit\ContactForm;
 require_once dirname( __DIR__, 2 ) . '/wp-content/plugins/store-kit/includes/class-settings.php';
 require_once dirname( __DIR__, 2 ) . '/wp-content/plugins/store-kit/includes/class-contactform.php';
 
-// Spec: docs/specs/0007-contact-form.md (S0007-AC2 .. S0007-AC5).
+// Spec: docs/specs/0007-contact-form.md (S0007-AC2, S0007-AC3, S0007-AC4, S0007-AC5).
 final class ContactFormTest extends TestCase {
 
 	private const NOW = 1800000000;

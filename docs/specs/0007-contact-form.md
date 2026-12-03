@@ -1,6 +1,6 @@
 # Spec 0007: Contact form
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-03
 - Related: `docs/adr/0006-contact-form.md`, `docs/pages.md`, `docs/specs/0001..0005`
@@ -41,7 +41,7 @@ code in the address (`?storekit_contact=sent|invalid|failed`) and shows a messag
 Styles live in each theme and use its tokens; the plugin ships no CSS.
 
 ## Data, hooks and interfaces
-- Class `StoreKit\ContactForm` in `includes/class-contact-form.php`: shortcode `storekit_contact_form`, actions
+- Class `StoreKit\ContactForm` in `includes/class-contactform.php`: shortcode `storekit_contact_form`, actions
   `admin_post_storekit_contact` and `admin_post_nopriv_storekit_contact`.
 - Recipient: `Settings::get( 'email' )`, fallback `get_option( 'admin_email' )`.
 - Filter `storekit_contact_form_recipient` to change the address.
@@ -70,3 +70,4 @@ No scripts or styles of its own; one POST per submission.
 
 ## Change log
 - 2026-12-03: first draft; approved by the owner's choice of an own form (ADR 0006).
+- 2026-12-03: implemented; sending is verified by unit tests, delivery on a real host needs the SMTP need from docs/plugins.md.
