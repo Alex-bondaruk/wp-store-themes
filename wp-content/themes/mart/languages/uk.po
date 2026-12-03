@@ -1,0 +1,737 @@
+# Copyright (C) 2026 
+# This file is distributed under the same license as the Mart theme.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mart 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/mart\n"
+"Last-Translator: Store Themes\n"
+"Language-Team: Ukrainian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-03T12:11:39+00:00\n"
+"PO-Revision-Date: 2026-12-03 12:00+0200\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: mart\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Mart"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Dense marketplace classic theme for a WooCommerce store: presentation only."
+msgstr ""
+
+#: 404.php:12
+msgid "Page not found"
+msgstr "Сторінку не знайдено"
+
+#: 404.php:13
+msgid "The page you are looking for does not exist or has been moved."
+msgstr "Такої сторінки не існує або її було переміщено."
+
+#: 404.php:15
+msgid "Back to the home page"
+msgstr "Повернутися на головну"
+
+#. translators: 1: year, 2: site name.
+#: footer.php:23
+#, php-format
+msgid "© %1$s %2$s"
+msgstr ""
+
+#: functions.php:25
+#: header.php:76
+msgid "Main menu"
+msgstr "Головне меню"
+
+#: functions.php:26
+msgid "Footer: shop"
+msgstr "Підвал: магазин"
+
+#: functions.php:27
+msgid "Footer: company"
+msgstr "Підвал: компанія"
+
+#: functions.php:28
+msgid "Footer: help"
+msgstr "Підвал: допомога"
+
+#: functions.php:138
+msgid "Mart: home page"
+msgstr ""
+
+#: functions.php:142
+msgid "Mart: company pages"
+msgstr ""
+
+#: functions.php:192
+msgid "Instagram"
+msgstr ""
+
+#: functions.php:195
+msgid "Facebook"
+msgstr ""
+
+#: functions.php:205
+msgid "Shop"
+msgstr "Магазин"
+
+#: functions.php:206
+msgid "Company"
+msgstr "Компанія"
+
+#: functions.php:207
+msgid "Help"
+msgstr "Допомога"
+
+#: header.php:22
+msgid "Skip to content"
+msgstr "Перейти до вмісту"
+
+#: header.php:26
+msgid "Free delivery on all orders"
+msgstr "Безкоштовна доставка всіх замовлень"
+
+#: header.php:59
+msgid "My account"
+msgstr "Мій обліковий запис"
+
+#: header.php:64
+msgid "Cart"
+msgstr "Кошик"
+
+#: header.php:71
+msgid "Menu"
+msgstr "Меню"
+
+#: home.php:11
+msgid "Blog"
+msgstr "Блог"
+
+#: inc/woocommerce.php:72
+msgid "Categories"
+msgstr "Категорії"
+
+#: inc/woocommerce.php:73
+msgid "All products"
+msgstr "Усі товари"
+
+#: patterns/company-about.php
+msgctxt "Pattern title"
+msgid "Company: about"
+msgstr ""
+
+#: patterns/company-about.php
+msgctxt "Pattern description"
+msgid "Introduction, three values and a closing call to action."
+msgstr ""
+
+#: patterns/company-about.php:15
+msgid "We make everyday products that are simple to choose, pleasant to use and built to last."
+msgstr "Ми робимо повсякденні речі, які легко обрати, приємно використовувати й які служать довго."
+
+#: patterns/company-about.php:19
+msgid "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
+msgstr ""
+
+#: patterns/company-about.php:26
+msgid "Quality first"
+msgstr "Якість передусім"
+
+#: patterns/company-about.php:30
+msgid "Every product is tested before it reaches the shop."
+msgstr "Кожен товар перевіряється, перш ніж потрапити в магазин."
+
+#: patterns/company-about.php:38
+msgid "Fair prices"
+msgstr "Чесні ціни"
+
+#: patterns/company-about.php:42
+msgid "No hidden fees: the price you see is the price you pay."
+msgstr "Жодних прихованих платежів: ціна на сайті — це ціна до сплати."
+
+#: patterns/company-about.php:50
+msgid "Real support"
+msgstr "Жива підтримка"
+
+#: patterns/company-about.php:54
+msgid "Our team answers within one working day."
+msgstr "Наша команда відповідає протягом одного робочого дня."
+
+#: patterns/company-about.php:61
+msgid "Our story"
+msgstr "Наша історія"
+
+#: patterns/company-about.php:65
+msgid "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+msgstr ""
+
+#: patterns/company-about.php:70
+msgid "Get in touch"
+msgstr "Зв’язатися з нами"
+
+#: patterns/company-contacts.php
+msgctxt "Pattern title"
+msgid "Company: contacts"
+msgstr ""
+
+#: patterns/company-contacts.php
+msgctxt "Pattern description"
+msgid "Contact details in cards and opening hours."
+msgstr ""
+
+#: patterns/company-contacts.php:15
+msgid "We are happy to help with orders, delivery and anything else."
+msgstr "Із задоволенням допоможемо із замовленнями, доставкою та будь-чим іншим."
+
+#: patterns/company-contacts.php:22
+msgid "Phone"
+msgstr "Телефон"
+
+#: patterns/company-contacts.php:26
+msgid "+380 00 000 00 00"
+msgstr ""
+
+#: patterns/company-contacts.php:30
+msgid "Mon-Fri, 9:00-18:00"
+msgstr "Пн–Пт, 9:00–18:00"
+
+#: patterns/company-contacts.php:38
+msgid "Email"
+msgstr "Електронна пошта"
+
+#: patterns/company-contacts.php:42
+msgid "hello@example.com"
+msgstr ""
+
+#: patterns/company-contacts.php:46
+msgid "We reply within one working day."
+msgstr "Відповідаємо протягом одного робочого дня."
+
+#: patterns/company-contacts.php:54
+msgid "Address"
+msgstr "Адреса"
+
+#: patterns/company-contacts.php:58
+msgid "1 Example Street, Kyiv, Ukraine"
+msgstr "вул. Прикладна, 1, Київ, Україна"
+
+#: patterns/company-contacts.php:62
+msgid "Showroom: Mon-Sat, 10:00-19:00"
+msgstr "Шоурум: Пн–Сб, 10:00–19:00"
+
+#: patterns/company-contacts.php:69
+msgid "Write to us"
+msgstr "Напишіть нам"
+
+#: patterns/company-contacts.php:73
+msgid "Tell us about your order or question and we will get back to you as soon as possible."
+msgstr "Розкажіть про замовлення чи запитання, і ми відповімо якнайшвидше."
+
+#: patterns/company-contacts.php:78
+msgid "Send an email"
+msgstr "Написати листа"
+
+#: patterns/company-delivery.php
+msgctxt "Pattern title"
+msgid "Company: delivery and payment"
+msgstr ""
+
+#: patterns/company-delivery.php
+msgctxt "Pattern description"
+msgid "Delivery methods table, payment methods and notes."
+msgstr ""
+
+#: patterns/company-delivery.php:15
+msgid "Choose the delivery and payment method that suits you best."
+msgstr "Оберіть зручні для вас доставку й спосіб оплати."
+
+#: patterns/company-delivery.php:19
+#: patterns/legal-terms.php:35
+msgid "Delivery"
+msgstr "Доставка"
+
+#: patterns/company-delivery.php:23
+msgid "Method"
+msgstr "Спосіб"
+
+#: patterns/company-delivery.php:23
+msgid "Time"
+msgstr "Строк"
+
+#: patterns/company-delivery.php:23
+msgid "Price"
+msgstr "Ціна"
+
+#: patterns/company-delivery.php:23
+msgid "Courier"
+msgstr "Кур’єр"
+
+#: patterns/company-delivery.php:23
+msgid "1-2 days"
+msgstr "1–2 дні"
+
+#: patterns/company-delivery.php:23
+msgid "From 80 UAH"
+msgstr "Від 80 грн"
+
+#: patterns/company-delivery.php:23
+msgid "Pickup point"
+msgstr "Пункт видачі"
+
+#: patterns/company-delivery.php:23
+msgid "1-3 days"
+msgstr "1–3 дні"
+
+#: patterns/company-delivery.php:23
+msgid "From 50 UAH"
+msgstr "Від 50 грн"
+
+#: patterns/company-delivery.php:23
+msgid "Store pickup"
+msgstr "Самовивіз із магазину"
+
+#: patterns/company-delivery.php:23
+msgid "Same day"
+msgstr "Того ж дня"
+
+#: patterns/company-delivery.php:23
+msgid "Free"
+msgstr "Безкоштовно"
+
+#: patterns/company-delivery.php:27
+msgid "Orders over 2000 UAH ship free. Delivery times are estimates and may vary in remote areas."
+msgstr "Замовлення від 2000 грн доставляємо безкоштовно. Строки орієнтовні й можуть бути більшими у віддалених районах."
+
+#: patterns/company-delivery.php:31
+msgid "Payment"
+msgstr "Оплата"
+
+#: patterns/company-delivery.php:36
+msgid "Pay by card online"
+msgstr "Оплата карткою онлайн"
+
+#: patterns/company-delivery.php:40
+msgid "Cash on delivery"
+msgstr "Оплата при отриманні"
+
+#: patterns/company-delivery.php:44
+msgid "Bank transfer for companies"
+msgstr "Безготівковий розрахунок для компаній"
+
+#: patterns/company-delivery.php:49
+msgid "All card payments are processed securely by our payment partner."
+msgstr "Усі платежі карткою безпечно обробляє наш платіжний партнер."
+
+#: patterns/company-faq.php
+msgctxt "Pattern title"
+msgid "Company: FAQ"
+msgstr ""
+
+#: patterns/company-faq.php
+msgctxt "Pattern description"
+msgid "Frequently asked questions as expandable items. Managers can add or remove questions."
+msgstr ""
+
+#: patterns/company-faq.php:15
+msgid "Quick answers to common questions."
+msgstr "Короткі відповіді на поширені запитання."
+
+#: patterns/company-faq.php:19
+msgid "How long does delivery take?"
+msgstr "Скільки триває доставка?"
+
+#: patterns/company-faq.php:21
+msgid "Most orders arrive within 1-3 working days after dispatch."
+msgstr "Більшість замовлень приходять за 1–3 робочі дні після відправлення."
+
+#: patterns/company-faq.php:26
+msgid "Can I change or cancel my order?"
+msgstr "Чи можна змінити або скасувати замовлення?"
+
+#: patterns/company-faq.php:28
+msgid "Yes, contact us before the order is dispatched and we will update it."
+msgstr "Так, зв’яжіться з нами до відправлення, і ми внесемо зміни."
+
+#: patterns/company-faq.php:33
+msgid "Which payment methods do you accept?"
+msgstr "Які способи оплати ви приймаєте?"
+
+#: patterns/company-faq.php:35
+msgid "Cards, cash on delivery and bank transfer for companies."
+msgstr "Картки, оплата при отриманні та безготівковий розрахунок для компаній."
+
+#: patterns/company-faq.php:40
+msgid "How do I return a product?"
+msgstr "Як повернути товар?"
+
+#: patterns/company-faq.php:42
+msgid "Follow the steps on the returns page; the refund arrives within 5 working days."
+msgstr "Виконайте кроки зі сторінки повернень; гроші повертаються протягом 5 робочих днів."
+
+#: patterns/company-faq.php:47
+msgid "Is there a warranty?"
+msgstr "Чи є гарантія?"
+
+#: patterns/company-faq.php:49
+msgid "Yes. Warranty terms are listed on each product page."
+msgstr "Так. Умови гарантії вказані на сторінці кожного товару."
+
+#: patterns/company-returns.php
+msgctxt "Pattern title"
+msgid "Company: returns"
+msgstr ""
+
+#: patterns/company-returns.php
+msgctxt "Pattern description"
+msgid "Return policy steps and conditions."
+msgstr ""
+
+#: patterns/company-returns.php:15
+msgid "Changed your mind? You can return most products within 14 days."
+msgstr "Передумали? Більшість товарів можна повернути протягом 14 днів."
+
+#: patterns/company-returns.php:19
+msgid "How to return"
+msgstr "Як повернути"
+
+#: patterns/company-returns.php:24
+msgid "Contact us with your order number."
+msgstr "Зв’яжіться з нами та назвіть номер замовлення."
+
+#: patterns/company-returns.php:28
+msgid "Pack the product in its original packaging."
+msgstr "Запакуйте товар в оригінальне пакування."
+
+#: patterns/company-returns.php:32
+msgid "Send it to the address we give you."
+msgstr "Надішліть його на вказану нами адресу."
+
+#: patterns/company-returns.php:36
+msgid "We refund the money within 5 working days."
+msgstr "Ми повернемо гроші протягом 5 робочих днів."
+
+#: patterns/company-returns.php:41
+msgid "Conditions"
+msgstr "Умови"
+
+#: patterns/company-returns.php:46
+msgid "The product is unused and complete."
+msgstr "Товар не використовувався й повністю укомплектований."
+
+#: patterns/company-returns.php:50
+msgid "You have the receipt or order number."
+msgstr "У вас є чек або номер замовлення."
+
+#: patterns/company-returns.php:54
+msgid "Some categories cannot be returned for hygiene reasons."
+msgstr "Деякі категорії не підлягають поверненню з гігієнічних причин."
+
+#: patterns/company-returns.php:59
+msgid "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
+msgstr ""
+
+#: patterns/home-hero.php
+msgctxt "Pattern title"
+msgid "Home hero"
+msgstr ""
+
+#: patterns/home-hero.php
+msgctxt "Pattern description"
+msgid "A large promo banner with two smaller promo cards beside it."
+msgstr ""
+
+#: patterns/home-hero.php:18
+msgid "Big sale"
+msgstr "Великий розпродаж"
+
+#: patterns/home-hero.php:22
+msgid "Everything you need, at the best price."
+msgstr "Усе потрібне за найкращою ціною."
+
+#: patterns/home-hero.php:26
+msgid "Thousands of products, free delivery and 30-day returns."
+msgstr "Тисячі товарів, безкоштовна доставка і повернення протягом 30 днів."
+
+#: patterns/home-hero.php:31
+msgid "Shop now"
+msgstr "До магазину"
+
+#: patterns/home-hero.php:40
+msgid "New arrivals"
+msgstr "Новинки"
+
+#: patterns/home-hero.php:44
+msgid "Fresh products every week."
+msgstr "Свіжі товари щотижня."
+
+#: patterns/home-hero.php:50
+msgid "Gift ideas"
+msgstr "Ідеї подарунків"
+
+#: patterns/home-hero.php:54
+msgid "Something for everyone."
+msgstr "Дещо для кожного."
+
+#: patterns/home-highlights.php
+msgctxt "Pattern title"
+msgid "Home highlights"
+msgstr ""
+
+#: patterns/home-highlights.php
+msgctxt "Pattern description"
+msgid "Two large tiles for brand promises or campaigns."
+msgstr ""
+
+#: patterns/home-highlights.php:18
+msgid "Made to last."
+msgstr "Зроблено надовго."
+
+#: patterns/home-highlights.php:22
+msgid "Five-year warranty on every product."
+msgstr "П’ять років гарантії на кожен товар."
+
+#: patterns/home-highlights.php:26
+#: patterns/home-highlights.php:42
+msgid "Read more"
+msgstr "Докладніше"
+
+#: patterns/home-highlights.php:34
+msgid "Carbon neutral."
+msgstr "Вуглецево нейтрально."
+
+#: patterns/home-highlights.php:38
+msgid "Shipping included, always."
+msgstr "Доставка вже включена, завжди."
+
+#: patterns/home-picks.php
+msgctxt "Pattern title"
+msgid "Home product rows"
+msgstr ""
+
+#: patterns/home-picks.php
+msgctxt "Pattern description"
+msgid "Two rows of products: the newest and the ones on sale. Change the number in the shortcode."
+msgstr ""
+
+#: patterns/home-picks.php:15
+msgid "New products"
+msgstr "Нові товари"
+
+#: patterns/home-picks.php:23
+msgid "On sale"
+msgstr "Розпродаж"
+
+#: patterns/legal-privacy.php
+msgctxt "Pattern title"
+msgid "Legal: privacy policy"
+msgstr ""
+
+#: patterns/legal-privacy.php
+msgctxt "Pattern description"
+msgid "Privacy policy skeleton with placeholder text. Have it reviewed before launch."
+msgstr ""
+
+#: patterns/legal-privacy.php:15
+msgid "This is placeholder text, not legal advice. Replace it with your own policy before the site goes live."
+msgstr "Це текст-заповнювач, а не юридична порада. Замініть його власною політикою до запуску сайту."
+
+#: patterns/legal-privacy.php:19
+msgid "What data we collect"
+msgstr "Які дані ми збираємо"
+
+#: patterns/legal-privacy.php:24
+msgid "Contact details you give us when you order"
+msgstr "Контактні дані, які ви вказуєте під час замовлення"
+
+#: patterns/legal-privacy.php:28
+msgid "Delivery address and order history"
+msgstr "Адреса доставки та історія замовлень"
+
+#: patterns/legal-privacy.php:32
+msgid "Technical data such as cookies and device type"
+msgstr "Технічні дані, як-от файли cookie й тип пристрою"
+
+#: patterns/legal-privacy.php:37
+msgid "How we use it"
+msgstr "Як ми їх використовуємо"
+
+#: patterns/legal-privacy.php:41
+#: patterns/legal-privacy.php:49
+#: patterns/legal-terms.php:23
+#: patterns/legal-terms.php:31
+#: patterns/legal-terms.php:39
+#: patterns/legal-terms.php:47
+#: patterns/legal-terms.php:55
+msgid "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+msgstr ""
+
+#: patterns/legal-privacy.php:45
+msgid "Your rights"
+msgstr "Ваші права"
+
+#: patterns/legal-privacy.php:53
+msgid "Contact"
+msgstr "Контакти"
+
+#: patterns/legal-privacy.php:57
+msgid "Questions about this policy: hello@example.com."
+msgstr "Запитання щодо цієї політики: hello@example.com."
+
+#: patterns/legal-terms.php
+msgctxt "Pattern title"
+msgid "Legal: terms and conditions"
+msgstr ""
+
+#: patterns/legal-terms.php
+msgctxt "Pattern description"
+msgid "Terms of sale skeleton with placeholder text. Have it reviewed before launch."
+msgstr ""
+
+#: patterns/legal-terms.php:15
+msgid "This is placeholder text, not legal advice. Replace it with your own terms before the site goes live."
+msgstr "Це текст-заповнювач, а не юридична порада. Замініть його власними умовами до запуску сайту."
+
+#: patterns/legal-terms.php:19
+msgid "Ordering"
+msgstr "Оформлення замовлення"
+
+#: patterns/legal-terms.php:27
+msgid "Prices and payment"
+msgstr "Ціни та оплата"
+
+#: patterns/legal-terms.php:43
+msgid "Returns and warranty"
+msgstr "Повернення та гарантія"
+
+#: patterns/legal-terms.php:51
+msgid "Liability"
+msgstr "Відповідальність"
+
+#. translators: %s: search query.
+#: search.php:14
+#, php-format
+msgid "Search results for: %s"
+msgstr "Результати пошуку: %s"
+
+#: search.php:30
+msgid "Nothing found. Try a different search."
+msgstr "Нічого не знайдено. Спробуйте інший запит."
+
+#: searchform.php:10
+#: searchform.php:15
+msgid "Search"
+msgstr "Пошук"
+
+#: searchform.php:11
+msgid "Search products"
+msgstr "Пошук товарів"
+
+#: template-parts/loop-posts.php:20
+msgid "No posts yet."
+msgstr "Записів поки немає."
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Muted text"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Page background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Border"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand blue"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand blue dark"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Sale"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "System"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Huge"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XS"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "S"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "M"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "L"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XXL"
+msgstr ""
