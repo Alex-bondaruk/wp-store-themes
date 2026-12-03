@@ -804,3 +804,9 @@ h4 {
 		justify-self: end;
 	}
 }
+
+/* WooCommerce's grey breadcrumb fails contrast on the warm background. */
+.woocommerce .woocommerce-breadcrumb,
+.woocommerce .woocommerce-breadcrumb a {
+	color: var(--wp--preset--color--muted);
+}
