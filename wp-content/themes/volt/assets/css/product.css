@@ -253,3 +253,24 @@
 		margin-top: 24px;
 	}
 }
+
+/* WooCommerce's stylesheet makes the active tab and review button light. */
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active,
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active:hover {
+	background: none;
+}
+
+.woocommerce #respond input#submit {
+	min-height: 48px;
+	padding: 0 28px;
+	color: var(--wp--preset--color--base);
+	font-weight: 600;
+	background: var(--wp--preset--color--accent);
+	border: 0;
+	border-radius: var(--wp--custom--radius--pill);
+	cursor: pointer;
+}
+
+.woocommerce #respond input#submit:hover {
+	background: var(--wp--preset--color--accent-dark);
+}
