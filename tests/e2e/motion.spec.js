@@ -2,14 +2,20 @@
 const { test, expect } = require( '@playwright/test' );
 const { prefix } = require( './theme' );
 
-// Spec: docs/specs/0002-theme-volt.md (S0002-AC8). Only themes with an animated hero are checked.
+// Spec: docs/specs/0002-theme-volt.md (S0002-AC8), docs/specs/0003-theme-folio.md (S0003-AC8).
+// Only themes with an animated hero are checked; the value is the element that animates by default.
+const animated = {
+	volt: '.volt-hero > h1',
+	folio: '.folio-hero__image img',
+};
+
 test.describe( 'hero motion', () => {
-	test.skip( prefix !== 'volt', 'Only Volt has an animated hero.' );
+	test.skip( ! ( prefix in animated ), 'This theme has no animated hero.' );
 
 	test( 'S0002-AC8: the hero animates by default', async ( { page } ) => {
 		await page.goto( '/' );
 		const name = await page
-			.locator( `.${ prefix }-hero > h1` )
+			.locator( animated[ prefix ] )
 			.evaluate( ( el ) => getComputedStyle( el ).animationName );
 		expect( name ).not.toBe( 'none' );
 	} );
@@ -24,18 +30,14 @@ test.describe( 'hero motion', () => {
 		} );
 		const page = await context.newPage();
 		await page.goto( '/' );
-		const names = await page
-			.locator( `.${ prefix }-hero, .${ prefix }-hero > *` )
-			.evaluateAll( ( els ) =>
-				els.map( ( el ) => getComputedStyle( el ).animationName )
-			);
+		const hero = page.locator( `.${ prefix }-hero` );
+		const names = await hero.evaluate( ( el ) =>
+			[ el, ...el.querySelectorAll( '*' ) ].flatMap( ( node ) => [
+				getComputedStyle( node ).animationName,
+				getComputedStyle( node, '::before' ).animationName,
+			] )
+		);
 		expect( names.filter( ( n ) => n !== 'none' ) ).toEqual( [] );
-		const glow = await page
-			.locator( `.${ prefix }-hero` )
-			.evaluate(
-				( el ) => getComputedStyle( el, '::before' ).animationName
-			);
-		expect( glow ).toBe( 'none' );
 		await context.close();
 	} );
 } );
