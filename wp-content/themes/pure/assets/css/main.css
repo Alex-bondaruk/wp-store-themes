@@ -719,3 +719,11 @@ a.button {
 		padding: 0 4px;
 	}
 }
+
+/* Long words (Ukrainian ones especially) must wrap instead of overflowing. */
+h1,
+h2,
+h3,
+h4 {
+	overflow-wrap: break-word;
+}
