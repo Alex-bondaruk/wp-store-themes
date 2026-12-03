@@ -9,8 +9,9 @@
 	font-size: var(--wp--preset--font-size--small);
 }
 
-.woocommerce-breadcrumb a {
-	color: inherit;
+.woocommerce .woocommerce-breadcrumb,
+.woocommerce .woocommerce-breadcrumb a {
+	color: var(--wp--preset--color--muted);
 }
 
 .woocommerce-products-header__title,
@@ -351,4 +352,31 @@ span.onsale {
 	.mart-categories .current-cat {
 		border-color: var(--wp--preset--color--accent);
 	}
+}
+
+/* Product rows on the home page have no sidebar, so they fit five cards. */
+.mart-section ul.products {
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	margin-bottom: 24px;
+}
+
+@media (max-width: 1000px) {
+
+	.mart-section ul.products {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 700px) {
+
+	.mart-section ul.products {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* Shortcode output in a constrained group may use the wide width. */
+.mart-section > .woocommerce {
+	max-width: var(--wp--style--global--wide-size);
+	margin-right: auto;
+	margin-left: auto;
 }

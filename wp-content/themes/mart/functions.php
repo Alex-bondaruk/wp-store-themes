@@ -43,7 +43,7 @@ function enqueue_assets(): void {
 		(string) filemtime( $path )
 	);
 
-	if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
+	if ( function_exists( 'is_woocommerce' ) && ( is_front_page() || is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
 		$shop = get_template_directory() . '/assets/css/shop.css';
 		wp_enqueue_style(
 			'mart-shop',

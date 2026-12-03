@@ -17,8 +17,8 @@
 
 <!-- wp:columns -->
 <div class="wp-block-columns"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"className":"mart-card-plain","backgroundColor":"soft","layout":{"type":"constrained"}} -->
-<div class="wp-block-group mart-card-plain has-soft-background-color has-background"><!-- wp:heading {"level":3} -->
+<div class="wp-block-column"><!-- wp:group {"className":"mart-card-plain","backgroundColor":"base","layout":{"type":"constrained"}} -->
+<div class="wp-block-group mart-card-plain has-base-background-color has-background"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php esc_html_e( 'Phone', 'mart' ); ?></h3>
 <!-- /wp:heading -->
 
@@ -33,8 +33,8 @@
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"className":"mart-card-plain","backgroundColor":"soft","layout":{"type":"constrained"}} -->
-<div class="wp-block-group mart-card-plain has-soft-background-color has-background"><!-- wp:heading {"level":3} -->
+<div class="wp-block-column"><!-- wp:group {"className":"mart-card-plain","backgroundColor":"base","layout":{"type":"constrained"}} -->
+<div class="wp-block-group mart-card-plain has-base-background-color has-background"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php esc_html_e( 'Email', 'mart' ); ?></h3>
 <!-- /wp:heading -->
 
@@ -49,8 +49,8 @@
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"className":"mart-card-plain","backgroundColor":"soft","layout":{"type":"constrained"}} -->
-<div class="wp-block-group mart-card-plain has-soft-background-color has-background"><!-- wp:heading {"level":3} -->
+<div class="wp-block-column"><!-- wp:group {"className":"mart-card-plain","backgroundColor":"base","layout":{"type":"constrained"}} -->
+<div class="wp-block-group mart-card-plain has-base-background-color has-background"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php esc_html_e( 'Address', 'mart' ); ?></h3>
 <!-- /wp:heading -->
 

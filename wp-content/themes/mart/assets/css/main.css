@@ -64,33 +64,75 @@ a {
 
 /* Sections and blocks (home patterns) */
 .mart-section {
-	padding: 96px 24px 0;
+	padding: 32px 24px 0;
 }
 
-.mart-hero {
-	padding-bottom: 0;
-	text-align: center;
-	overflow: hidden;
+.mart-section h2 {
+	margin: 0 0 16px;
 }
 
-.mart-hero h1 {
-	margin: 8px 0 16px;
-	letter-spacing: -0.03em;
+/* Hero: a large banner plus two promo cards. */
+.mart-hero__grid {
+	gap: 16px;
+	margin: 0;
 }
 
-.mart-hero .wp-block-buttons {
-	margin: 24px 0 48px;
+.mart-hero__grid > .wp-block-column {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
 }
 
-.mart-hero__image img {
-	width: 100%;
-	aspect-ratio: 16 / 7;
-	object-fit: cover;
-	border-radius: var(--wp--custom--radius--medium) var(--wp--custom--radius--medium) 0 0;
+.mart-banner,
+.mart-promo {
+	border-radius: var(--wp--custom--radius--medium);
+}
+
+.mart-banner {
+	text-align: left;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 360px;
+	padding: 40px;
+	background-image: linear-gradient(135deg, #0b57d0, #083d96);
+}
+
+.mart-banner h1 {
+	margin: 8px 0 12px;
+	letter-spacing: -0.02em;
+}
+
+.mart-banner .wp-block-button__link {
+	color: var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--base);
+}
+
+.mart-banner .wp-block-button__link:hover {
+	color: var(--wp--preset--color--accent-dark);
+	background: var(--wp--preset--color--soft);
+}
+
+.mart-promo {
+	flex: 1;
+	padding: 24px;
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--line);
+}
+
+.mart-promo h2 {
+	margin: 0 0 4px;
+}
+
+.mart-promo h2 a {
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
 }
 
 .mart-eyebrow {
 	font-weight: 600;
+	text-transform: uppercase;
 }
 
 .wp-block-button__link {
@@ -145,8 +187,8 @@ a {
 }
 
 .mart-tile {
-	min-height: 360px;
-	padding: 48px;
+	min-height: 200px;
+	padding: 32px;
 }
 
 .mart-tile h2 {
@@ -357,13 +399,14 @@ a {
 		grid-template-columns: 1fr 1fr;
 	}
 
-	.mart-section {
-		padding-top: 56px;
+	.mart-banner {
+		min-height: 280px;
+		padding: 28px;
 	}
 
 	.mart-tile {
-		min-height: 240px;
-		padding: 32px;
+		min-height: 160px;
+		padding: 24px;
 	}
 }
 
@@ -865,4 +908,10 @@ h4 {
 	.mart-header__nav .mart-menu a {
 		padding: 0;
 	}
+}
+
+/* Constrained layout centres children with auto margins; keep text left. */
+.mart-banner > * {
+	margin-right: 0;
+	margin-left: 0;
 }

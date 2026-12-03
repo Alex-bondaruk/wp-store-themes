@@ -13,8 +13,8 @@
 <!-- wp:group {"tagName":"section","align":"full","className":"mart-section","templateLock":"contentOnly","layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull mart-section"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"className":"mart-tile","backgroundColor":"soft","textColor":"ink","layout":{"type":"constrained"}} -->
-<div class="wp-block-group mart-tile has-ink-color has-soft-background-color has-text-color has-background"><!-- wp:heading -->
+<div class="wp-block-column"><!-- wp:group {"className":"mart-tile","backgroundColor":"base","textColor":"ink","layout":{"type":"constrained"}} -->
+<div class="wp-block-group mart-tile has-ink-color has-base-background-color has-text-color has-background"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Made to last.', 'mart' ); ?></h2>
 <!-- /wp:heading -->
 
