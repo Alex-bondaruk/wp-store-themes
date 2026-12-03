@@ -295,6 +295,10 @@ a {
 	list-style: none;
 }
 
+.pure-footer__contacts {
+	margin-top: 16px;
+}
+
 .pure-footer__menu li + li {
 	margin-top: 8px;
 }

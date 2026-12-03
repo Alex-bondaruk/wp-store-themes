@@ -12,7 +12,8 @@
 		<div class="pure-footer__grid">
 			<div>
 				<p class="pure-footer__title"><?php bloginfo( 'name' ); ?></p>
-				<p class="pure-footer__about"><?php bloginfo( 'description' ); ?></p>
+				<p class="pure-footer__about"><?php echo esc_html( Pure\Theme\setting( 'footer_about', get_bloginfo( 'description' ) ) ); ?></p>
+				<?php Pure\Theme\footer_contacts(); ?>
 			</div>
 			<?php Pure\Theme\footer_menus(); ?>
 		</div>

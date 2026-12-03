@@ -98,6 +98,20 @@ function enqueue_assets(): void {
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_assets' );
 
 /**
+ * Reads a store setting from the Store Kit plugin, with a default when the plugin is not active.
+ *
+ * @param string $name     Setting name, e.g. "phone".
+ * @param string $fallback Returned when the setting is missing or empty.
+ */
+function setting( string $name, string $fallback = '' ): string {
+	if ( ! class_exists( '\StoreKit\Settings' ) ) {
+		return $fallback;
+	}
+
+	return \StoreKit\Settings::get( $name, $fallback );
+}
+
+/**
  * Registers the pattern category used by the theme's patterns.
  */
 function register_pattern_categories(): void {
@@ -130,6 +144,39 @@ function icon( string $name ): void {
 		'<svg class="pure-icon" aria-hidden="true" focusable="false"><use href="#pure-icon-%s"></use></svg>',
 		esc_attr( $name )
 	);
+}
+
+/**
+ * Prints the contact lines and social links set on the Store settings page.
+ */
+function footer_contacts(): void {
+	$phone     = setting( 'phone' );
+	$email     = setting( 'email' );
+	$address   = setting( 'address' );
+	$instagram = setting( 'instagram' );
+	$facebook  = setting( 'facebook' );
+
+	if ( '' === $phone . $email . $address . $instagram . $facebook ) {
+		return;
+	}
+
+	echo '<ul class="pure-footer__menu pure-footer__contacts">';
+	if ( '' !== $phone ) {
+		echo '<li><a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a></li>';
+	}
+	if ( '' !== $email ) {
+		echo '<li><a href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html( $email ) . '</a></li>';
+	}
+	if ( '' !== $address ) {
+		echo '<li>' . esc_html( $address ) . '</li>';
+	}
+	if ( '' !== $instagram ) {
+		echo '<li><a href="' . esc_url( $instagram ) . '" rel="noopener">' . esc_html__( 'Instagram', 'pure' ) . '</a></li>';
+	}
+	if ( '' !== $facebook ) {
+		echo '<li><a href="' . esc_url( $facebook ) . '" rel="noopener">' . esc_html__( 'Facebook', 'pure' ) . '</a></li>';
+	}
+	echo '</ul>';
 }
 
 /**
