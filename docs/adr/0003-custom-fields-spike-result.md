@@ -31,8 +31,11 @@ It stays a fallback; SCF is preferred because it has a builder UI and an ACF-com
 - SCF gives for free what ACF Free withholds (repeaters, flexible content, options pages, blocks) and its ACF
   compatible API means field groups written for ACF run unchanged.
 - SCF and ACF cannot run together; SCF deactivates ACF on activation.
-- Not tested: behaviour with Polylang (copying and translating field values), the content-only pattern interaction,
-  upgrade safety between SCF releases.
+- Verified later on the Pure theme (2026-12-03): the options page registered in code opens in the admin, saves
+  through the form and its values reach the front end; it works together with Polylang. Option values are **global**
+  (the same on `/` and `/en/`), so translatable text belongs in patterns, which are per language, and not in
+  settings. Per-language option values would need Polylang Pro or per-language field names.
+- Not tested: SCF fields inside content-only patterns (none are used yet) and upgrade safety between SCF releases.
 - Risks to weigh: SCF is a fork of ACF maintained by WordPress.org, so its long-term direction depends on that
   maintainer and on the continuing ACF and WP Engine dispute; the vendor of ACF may change terms.
 
@@ -43,5 +46,5 @@ It stays a fallback; SCF is preferred because it has a builder UI and an ACF-com
    Pro stays possible.
 2. **comp-net**: the owner chose official ACF in ADR 0002. Switching is the owner's decision; the data format is
    compatible, so it can be done later without migration of stored values.
-3. Before the first field that holds translatable text, test SCF with Polylang on `/en/`.
+3. Keep translatable text out of SCF options (they are global across languages); use patterns for it.
 4. Add SCF to the plugin registry with a pinned version after `wp-plugin-vetting`.
