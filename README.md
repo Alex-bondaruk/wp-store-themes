@@ -22,4 +22,20 @@ scripts/seed-pages.sh       # pages, menus, blog posts and demo products (idempo
 npm run test:e2e
 ```
 
-Themes live in `wp-content/themes/<slug>` (first: `pure`), the shared plugin in `wp-content/plugins/store-kit`.
+Themes live in `wp-content/themes/<slug>`, the shared plugin in `wp-content/plugins/store-kit`:
+
+| Theme | Direction | Spec |
+|---|---|---|
+| `pure` | clean minimal, light | `docs/specs/0001-theme-pure.md` |
+| `volt` | dark, high contrast, animated hero | `docs/specs/0002-theme-volt.md` |
+
+`THEME_SLUG` (default `pure`, set in `project.conf` or the environment) picks the theme that the install script
+activates, the seed script builds pages from, and the E2E specs target (it doubles as the CSS prefix):
+
+```
+THEME_SLUG=volt scripts/install.sh     # on a fresh stack; or: wp theme activate volt
+THEME_SLUG=volt scripts/seed-pages.sh
+THEME_SLUG=volt npm run test:e2e
+```
+
+CI runs the whole E2E suite and Lighthouse for every theme (matrix in `.github/workflows/ci.yml`).
