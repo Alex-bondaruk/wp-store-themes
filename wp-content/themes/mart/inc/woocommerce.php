@@ -35,7 +35,7 @@ add_filter( 'woocommerce_enqueue_styles', __NAMESPACE__ . '\woocommerce_styles' 
 add_filter(
 	'loop_shop_per_page',
 	static function (): int {
-		return 12;
+		return 16;
 	}
 );
 add_filter(
@@ -46,9 +46,45 @@ add_filter(
 );
 
 /**
- * Opens the shop page container.
+ * Whether the page shows the category list beside the products (catalog and category pages).
+ */
+function has_category_sidebar(): bool {
+	return function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() );
+}
+
+/**
+ * Prints the product category list shown beside the catalog.
+ */
+function category_sidebar(): void {
+	$categories = wp_list_categories(
+		array(
+			'taxonomy'     => 'product_cat',
+			'title_li'     => '',
+			'show_count'   => true,
+			'hierarchical' => true,
+			'hide_empty'   => true,
+			'exclude'      => (string) get_option( 'default_product_cat' ),
+			'echo'         => false,
+		)
+	);
+
+	echo '<aside class="mart-shop__sidebar" aria-labelledby="mart-categories-title">';
+	echo '<h2 id="mart-categories-title" class="mart-shop__sidebar-title">' . esc_html__( 'Categories', 'mart' ) . '</h2>';
+	echo '<ul class="mart-categories"><li class="' . esc_attr( is_shop() ? 'current-cat' : '' ) . '"><a href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">' . esc_html__( 'All products', 'mart' ) . '</a></li>';
+	echo wp_kses_post( is_string( $categories ) ? $categories : '' );
+	echo '</ul></aside>';
+}
+
+/**
+ * Opens the shop page container; catalog pages get the category list beside the products.
  */
 function shop_wrapper_start(): void {
+	if ( has_category_sidebar() ) {
+		echo '<div class="mart-container mart-shop mart-shop--sidebar">';
+		category_sidebar();
+		echo '<main class="mart-shop__main">';
+		return;
+	}
 	echo '<div class="mart-container mart-shop"><main class="mart-shop__main">';
 }
 add_action( 'woocommerce_before_main_content', __NAMESPACE__ . '\shop_wrapper_start', 10 );
@@ -59,7 +95,7 @@ add_action( 'woocommerce_before_main_content', __NAMESPACE__ . '\shop_wrapper_st
 function shop_wrapper_end(): void {
 	echo '</main></div>';
 }
-add_action( 'woocommerce_after_main_content', __NAMESPACE__ . '\shop_wrapper_end', 10 );
+add_action( 'woocommerce_after_main_content', __NAMESPACE__ . '\\shop_wrapper_end', 10 );
 
 /**
  * Number of items in the cart (0 when WooCommerce or the cart is not available).
