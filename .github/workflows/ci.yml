@@ -111,7 +111,13 @@ jobs:
       - name: Install WordPress and WooCommerce
         run: scripts/install.sh
       - name: Seed pages, menus, posts and demo products
-        run: scripts/seed-pages.sh
+        run: scripts/seed-pages.sh 2>&1 | tee /tmp/seed.log; test "${PIPESTATUS[0]}" -eq 0
+      - name: Show the seed log
+        if: failure()
+        run: |
+          # Surfaced as an annotation so it is readable without opening the raw log.
+          msg=$(tail -n 40 /tmp/seed.log | sed -e 's/%/%25/g' -e 's/\r//g' | awk 'BEGIN{ORS="%0A"}1')
+          echo "::error title=seed-log::${msg}"
       - run: npm run test:e2e
       - name: Diagnose the shop page
         if: failure()
