@@ -1,6 +1,6 @@
 # Spec 0003: Theme "Folio" (editorial lifestyle), full page set
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-03
 - Related: `docs/specs/0001-theme-pure.md`, `docs/specs/0002-theme-volt.md`, `docs/adr/0004-fonts-and-icons.md`, `docs/pages.md`; static prototype `prototypes/templates/editorial-lifestyle/`
@@ -44,7 +44,7 @@ Direction "Folio": warm off-white background (`#faf6f1`), sand panels (`#eadfd2`
 terracotta accent (`#9a5b3c` for links and buttons, with white text). System serif stack for headings and the system
 sans stack for body text. Header with the logo centred and the menu and tools on the sides. Split hero (text and a large
 image), large 4:5 product images, small square corners, underlined text links, outlined secondary buttons. Light motion:
-a slow zoom on the hero image and a soft fade-in of the hero text, both CSS only and off with `prefers-reduced-motion`.
+a slow zoom on the hero image and a soft rise-in of the hero text, both CSS only and off with `prefers-reduced-motion`.
 SVG sprite for icons, warm gradient placeholders until real images exist. States: empty cart, no search results,
 out of stock, 404.
 
