@@ -1,22 +1,19 @@
 <?php
 /**
- * Static front page: renders the page content (replace with the real home sections).
+ * Static front page: the page content is built from the theme's home patterns.
  *
  * @package Pure
  */
 
 get_header();
 ?>
-<main class="pure-container pure-content">
+<main class="pure-main">
 	<?php
 	while ( have_posts() ) :
 		the_post();
-		?>
-		<article <?php post_class(); ?>>
-			<h1><?php the_title(); ?></h1>
-			<?php the_content(); ?>
-		</article>
-	<?php endwhile; ?>
+		the_content();
+	endwhile;
+	?>
 </main>
 <?php
 get_footer();

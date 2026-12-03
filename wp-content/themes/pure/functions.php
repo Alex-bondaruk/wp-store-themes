@@ -57,6 +57,17 @@ function enqueue_assets(): void {
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_assets' );
 
 /**
+ * Registers the pattern category used by the theme's patterns.
+ */
+function register_pattern_categories(): void {
+	register_block_pattern_category(
+		'pure-home',
+		array( 'label' => __( 'Pure: home page', 'pure' ) )
+	);
+}
+add_action( 'init', __NAMESPACE__ . '\register_pattern_categories' );
+
+/**
  * Prints the SVG icon sprite once per page (icons are referenced with <use>).
  */
 function icon_sprite(): void {
