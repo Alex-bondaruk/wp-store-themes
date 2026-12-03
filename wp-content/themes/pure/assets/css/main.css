@@ -654,13 +654,22 @@ a {
 }
 
 /* Touch targets: primary controls are at least 44px tall (WCAG 2.5.5). */
-.pure-header__logo,
 .pure-lang a,
 .pure-footer__menu a,
 .pure-menu a {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
+}
+
+/* The logo may shrink with an ellipsis, so a wide font cannot overflow. */
+.pure-header__logo {
+	display: block;
+	min-width: 0;
+	min-height: 44px;
+	overflow: hidden;
+	line-height: 44px;
+	text-overflow: ellipsis;
 }
 
 .pure-lang a {
@@ -694,4 +703,19 @@ a.button {
 	display: inline-block;
 	padding: 13px 0;
 	margin: -13px 0;
+}
+
+@media (max-width: 480px) {
+
+	.pure-header__inner {
+		gap: 4px;
+	}
+
+	.pure-header__tools {
+		gap: 0;
+	}
+
+	.pure-lang a {
+		padding: 0 4px;
+	}
 }
