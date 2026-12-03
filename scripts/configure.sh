@@ -40,8 +40,10 @@ if [ "$(wp option get woocommerce_custom_orders_table_enabled 2>/dev/null || tru
 	wp wc hpos enable
 fi
 
-# Classic checkout: most regional plugins (delivery, payment acquirers) work on it;
-# the block checkout ignores their field filters.
+# Classic cart and checkout: most regional plugins (delivery, payment acquirers) work on them;
+# the block versions ignore their field filters.
+wp post update "$(wp option get woocommerce_cart_page_id)" \
+	--post_content='<!-- wp:shortcode -->[woocommerce_cart]<!-- /wp:shortcode -->'
 wp post update "$(wp option get woocommerce_checkout_page_id)" \
 	--post_content='<!-- wp:shortcode -->[woocommerce_checkout]<!-- /wp:shortcode -->'
 

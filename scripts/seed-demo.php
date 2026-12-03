@@ -39,3 +39,14 @@ for ( $i = 1; $i <= 6; $i++ ) {
 	++$created;
 }
 echo "Demo products created: $created, total demo products: " . count( wc_get_products( array( 'limit' => -1, 'return' => 'ids', 'meta_key' => $meta, 'meta_value' => '1' ) ) ) . "\n"; // phpcs:ignore
+
+// Cash on delivery as the test gateway, so an order can be placed on dev and CI stacks (S0001-AC3).
+update_option(
+	'woocommerce_cod_settings',
+	array(
+		'enabled'            => 'yes',
+		'title'              => 'Cash on delivery',
+		'description'        => 'Pay when the order arrives.',
+		'enable_for_methods' => array(),
+	)
+);
