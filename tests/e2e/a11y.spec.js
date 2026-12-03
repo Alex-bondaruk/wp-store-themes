@@ -8,6 +8,8 @@ for ( const path of pages ) {
 	test( `S0001-AC6: ${ path } has no serious or critical axe violations`, async ( {
 		page,
 	} ) => {
+		// Axe judges the settled page: reduced motion removes mid-animation opacity (motion has its own spec).
+		await page.emulateMedia( { reducedMotion: 'reduce' } );
 		await page.goto( path );
 		const results = await new AxeBuilder( { page } ).analyze();
 		const serious = results.violations
