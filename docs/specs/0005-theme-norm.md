@@ -1,6 +1,6 @@
 # Spec 0005: Theme "Norm" (utility classic), full page set
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-03
 - Related: `docs/specs/0001-theme-pure.md`, `docs/specs/0004-theme-mart.md`, `docs/adr/0004-fonts-and-icons.md`, `docs/pages.md`; static prototype `prototypes/templates/utility-classic/`
@@ -73,3 +73,4 @@ Targets in S0005-AC6; same rules as the other themes.
 
 ## Change log
 - 2026-12-03: first draft; approved by the owner's "yes".
+- 2026-12-03: implemented; all shared checks pass for Norm (E2E, axe, layout with a wide font, editor validity).
