@@ -335,17 +335,20 @@ span.onsale {
 
 	.mart-categories li {
 		flex: 0 0 auto;
-	}
-
-	.mart-categories a {
-		gap: 8px;
-		padding: 0 12px;
+		flex-wrap: nowrap;
+		gap: 6px;
+		padding-right: 12px;
 		white-space: nowrap;
 		border: 1px solid var(--wp--preset--color--line);
 		border-radius: var(--wp--custom--radius--pill);
 	}
 
-	.mart-categories .current-cat > a {
+	.mart-categories li > a {
+		padding: 0 0 0 12px;
+		border-left: 0;
+	}
+
+	.mart-categories .current-cat {
 		border-color: var(--wp--preset--color--accent);
 	}
 }
