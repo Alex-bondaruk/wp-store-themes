@@ -1,0 +1,57 @@
+# Copyright (C) 2026 
+# This file is distributed under the same license as the Store Kit plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Store Kit 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/store-kit\n"
+"Last-Translator: Store Themes\n"
+"Language-Team: Ukrainian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"POT-Creation-Date: 2026-12-03T08:06:23+00:00\n"
+"PO-Revision-Date: 2026-12-03 10:00+0200\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: store-kit\n"
+
+#. Plugin Name of the plugin
+#: store-kit.php
+msgid "Store Kit"
+msgstr ""
+
+#. Description of the plugin
+#: store-kit.php
+msgid "Business logic of the store (catalog, checkout, integrations). Presentation lives in the theme."
+msgstr ""
+
+#: includes/class-settings.php:42
+#: includes/class-settings.php:43
+#: includes/class-settings.php:55
+msgid "Store settings"
+msgstr "Налаштування магазину"
+
+#: includes/class-settings.php:77
+msgid "Footer text"
+msgstr "Текст у підвалі"
+
+#: includes/class-settings.php:78
+msgid "Phone"
+msgstr "Телефон"
+
+#: includes/class-settings.php:79
+msgid "Email"
+msgstr "Електронна пошта"
+
+#: includes/class-settings.php:80
+msgid "Address"
+msgstr "Адреса"
+
+#: includes/class-settings.php:81
+msgid "Instagram URL"
+msgstr "Посилання на Instagram"
+
+#: includes/class-settings.php:82
+msgid "Facebook URL"
+msgstr "Посилання на Facebook"
