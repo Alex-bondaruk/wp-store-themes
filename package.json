@@ -3,10 +3,10 @@
   "private": true,
   "description": "Front-end development tooling for the Store Themes project",
   "scripts": {
-    "lint:js": "wp-scripts lint-js \"wp-content/{plugins/store-kit,themes/pure,themes/volt}/**/*.js\" --no-error-on-unmatched-pattern",
-    "lint:css": "wp-scripts lint-style \"wp-content/{plugins/store-kit,themes/pure,themes/volt}/**/*.css\" --allow-empty-input",
+    "lint:js": "wp-scripts lint-js \"wp-content/{plugins/store-kit,themes/pure,themes/volt,themes/folio}/**/*.js\" --no-error-on-unmatched-pattern",
+    "lint:css": "wp-scripts lint-style \"wp-content/{plugins/store-kit,themes/pure,themes/volt,themes/folio}/**/*.css\" --allow-empty-input",
     "lint": "npm run lint:js && npm run lint:css",
-    "format": "wp-scripts format wp-content/plugins/store-kit wp-content/themes/pure wp-content/themes/volt",
+    "format": "wp-scripts format wp-content/plugins/store-kit wp-content/themes/pure wp-content/themes/volt wp-content/themes/folio",
     "test:e2e": "playwright test",
 		"test:lighthouse": "lhci autorun",
     "prepare": "git config core.hooksPath .githooks || true"

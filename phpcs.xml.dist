@@ -5,6 +5,7 @@
 	<!-- Add each new theme here. -->
 	<file>wp-content/themes/pure</file>
 	<file>wp-content/themes/volt</file>
+	<file>wp-content/themes/folio</file>
 	<file>wp-content/plugins/store-kit</file>
 
 	<arg name="extensions" value="php"/>
@@ -25,6 +26,7 @@
 			<property name="text_domain" type="array">
 				<element value="pure"/>
 				<element value="volt"/>
+				<element value="folio"/>
 				<element value="store-kit"/>
 			</property>
 		</properties>
@@ -37,6 +39,8 @@
 				<element value="pure"/>
 				<element value="Volt"/>
 				<element value="volt"/>
+				<element value="Folio"/>
+				<element value="folio"/>
 				<element value="StoreKit"/>
 				<element value="storekit"/>
 			</property>
