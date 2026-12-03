@@ -1,10 +1,13 @@
 <?php
 /**
- * Site header: logo, menu, languages, cart.
+ * Site header: logo, menu, search, languages, cart.
  *
  * @package Pure
  */
 
+namespace Pure\Theme;
+
+$pure_cart_count = cart_count();
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -15,13 +18,15 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<?php icon_sprite(); ?>
+<a class="screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'pure' ); ?></a>
 <header class="pure-header">
 	<div class="pure-container pure-header__inner">
 		<a class="pure-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<?php bloginfo( 'name' ); ?>
 		</a>
 
-		<nav class="pure-header__nav" aria-label="<?php esc_attr_e( 'Main menu', 'pure' ); ?>">
+		<nav id="pure-nav" class="pure-header__nav" aria-label="<?php esc_attr_e( 'Main menu', 'pure' ); ?>">
 			<?php
 			wp_nav_menu(
 				array(
@@ -51,12 +56,24 @@
 				</ul>
 			<?php endif; ?>
 
+			<a class="pure-header__action" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>">
+				<?php icon( 'search' ); ?>
+				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'pure' ); ?></span>
+			</a>
+
 			<?php if ( function_exists( 'WC' ) ) : ?>
-				<a class="pure-cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
-					<?php esc_html_e( 'Cart', 'pure' ); ?>
-					<span class="pure-cart__count"><?php echo esc_html( (string) WC()->cart->get_cart_contents_count() ); ?></span>
+				<a class="pure-header__action pure-cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
+					<?php icon( 'bag' ); ?>
+					<span class="screen-reader-text"><?php esc_html_e( 'Cart', 'pure' ); ?></span>
+					<span class="pure-cart__count" data-count="<?php echo esc_attr( (string) $pure_cart_count ); ?>"><?php echo esc_html( (string) $pure_cart_count ); ?></span>
 				</a>
 			<?php endif; ?>
+
+			<button type="button" class="pure-header__action pure-header__toggle" aria-expanded="false" aria-controls="pure-nav">
+				<?php icon( 'menu' ); ?>
+				<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'pure' ); ?></span>
+			</button>
 		</div>
 	</div>
 </header>
+<div id="content">

@@ -21,7 +21,10 @@ function setup(): void {
 
 	register_nav_menus(
 		array(
-			'primary' => __( 'Main menu', 'pure' ),
+			'primary'        => __( 'Main menu', 'pure' ),
+			'footer-shop'    => __( 'Footer: shop', 'pure' ),
+			'footer-company' => __( 'Footer: company', 'pure' ),
+			'footer-help'    => __( 'Footer: help', 'pure' ),
 		)
 	);
 }
@@ -38,7 +41,65 @@ function enqueue_assets(): void {
 		array(),
 		(string) filemtime( $path )
 	);
+
+	$script = get_template_directory() . '/assets/js/navigation.js';
+	wp_enqueue_script(
+		'pure-navigation',
+		get_template_directory_uri() . '/assets/js/navigation.js',
+		array(),
+		(string) filemtime( $script ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_assets' );
+
+/**
+ * Prints the SVG icon sprite once per page (icons are referenced with <use>).
+ */
+function icon_sprite(): void {
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
+	echo file_get_contents( get_template_directory() . '/assets/icons/sprite.svg' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted theme asset.
+}
+
+/**
+ * Prints one icon from the sprite.
+ *
+ * @param string $name Icon name without the prefix, e.g. "bag".
+ */
+function icon( string $name ): void {
+	printf(
+		'<svg class="pure-icon" aria-hidden="true" focusable="false"><use href="#pure-icon-%s"></use></svg>',
+		esc_attr( $name )
+	);
+}
+
+/**
+ * Prints the three footer menu columns.
+ */
+function footer_menus(): void {
+	$columns = array(
+		'footer-shop'    => __( 'Shop', 'pure' ),
+		'footer-company' => __( 'Company', 'pure' ),
+		'footer-help'    => __( 'Help', 'pure' ),
+	);
+
+	foreach ( $columns as $location => $heading ) {
+		echo '<nav aria-label="' . esc_attr( $heading ) . '">';
+		echo '<p class="pure-footer__title">' . esc_html( $heading ) . '</p>';
+		wp_nav_menu(
+			array(
+				'theme_location' => $location,
+				'container'      => '',
+				'menu_class'     => 'pure-footer__menu',
+				'fallback_cb'    => false,
+				'depth'          => 1,
+			)
+		);
+		echo '</nav>';
+	}
+}
 
 require_once __DIR__ . '/inc/woocommerce.php';

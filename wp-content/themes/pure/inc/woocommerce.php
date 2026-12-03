@@ -30,15 +30,22 @@ function shop_wrapper_end(): void {
 add_action( 'woocommerce_after_main_content', __NAMESPACE__ . '\shop_wrapper_end', 10 );
 
 /**
+ * Number of items in the cart (0 when WooCommerce or the cart is not available).
+ */
+function cart_count(): int {
+	return function_exists( 'WC' ) && WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+}
+
+/**
  * Refreshes the header cart counter after adding a product (AJAX fragment).
  *
  * @param array<string, string> $fragments WooCommerce fragments.
  * @return array<string, string>
  */
 function cart_count_fragment( array $fragments ): array {
-	$count = WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+	$count = cart_count();
 
-	$fragments['span.pure-cart__count'] = '<span class="pure-cart__count">' . esc_html( (string) $count ) . '</span>';
+	$fragments['span.pure-cart__count'] = '<span class="pure-cart__count" data-count="' . esc_attr( (string) $count ) . '">' . esc_html( (string) $count ) . '</span>';
 
 	return $fragments;
 }

@@ -13,9 +13,9 @@ parameters:
         - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
     ignoreErrors:
         # WC()->cart is typed non-null in the stubs, but it is null outside the
-        # front end (REST, cron, admin), so the guard in cart_count_fragment() is required.
+        # front end (REST, cron, admin), so the guard in cart_count() is required.
         -
-            message: '#^Ternary operator condition is always true\.$#'
-            identifier: ternary.alwaysTrue
+            message: '#^Right side of && is always true\.$#'
+            identifier: booleanAnd.rightAlwaysTrue
             path: wp-content/themes/pure/inc/woocommerce.php
             count: 1
