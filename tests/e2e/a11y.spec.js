@@ -1,0 +1,26 @@
+// @ts-check
+const { test, expect } = require( '@playwright/test' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
+const pages = require( './pages-list' );
+
+// Spec: docs/specs/0001-theme-pure.md (S0001-AC6).
+for ( const path of pages ) {
+	test( `S0001-AC6: ${ path } has no serious or critical axe violations`, async ( {
+		page,
+	} ) => {
+		await page.goto( path );
+		const results = await new AxeBuilder( { page } ).analyze();
+		const serious = results.violations
+			.filter( ( v ) =>
+				[ 'serious', 'critical' ].includes( v.impact || '' )
+			)
+			.map(
+				( v ) =>
+					`${ v.id } (${ v.impact }): ${ v.nodes
+						.slice( 0, 3 )
+						.map( ( n ) => n.target.join( ' ' ) )
+						.join( ' | ' ) }`
+			);
+		expect( serious ).toEqual( [] );
+	} );
+}

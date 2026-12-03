@@ -11,7 +11,9 @@ test( 'catalog -> add to cart -> cart page', async ( { page } ) => {
 	await test.step( 'S0001-AC1: the shop lists product cards with names', async () => {
 		await page.goto( '/shop/' );
 		await expect( card ).toBeVisible();
-		name = ( await card.locator( '.woocommerce-loop-product__title' ).innerText() ).trim();
+		name = (
+			await card.locator( '.woocommerce-loop-product__title' ).innerText()
+		).trim();
 		expect( name ).not.toBe( '' );
 	} );
 

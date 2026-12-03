@@ -43,11 +43,16 @@ for ( const [ path, marker ] of [
 		const response = await page.goto( path );
 		expect( response?.status() ).toBe( 200 );
 		await expect( page.locator( marker ).first() ).toBeVisible();
-		await expect( page.locator( 'html' ) ).toHaveAttribute( 'lang', 'en-US' );
+		await expect( page.locator( 'html' ) ).toHaveAttribute(
+			'lang',
+			'en-US'
+		);
 	} );
 }
 
-test( 'S0001-AC1: an unknown address shows the 404 page', async ( { page } ) => {
+test( 'S0001-AC1: an unknown address shows the 404 page', async ( {
+	page,
+} ) => {
 	const response = await page.goto( '/no-such-page/' );
 	expect( response?.status() ).toBe( 404 );
 	await expect( page.locator( '.pure-404' ) ).toBeVisible();
