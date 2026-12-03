@@ -1,6 +1,6 @@
 # Spec 0006: Demo gallery of the five themes
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-03
 - Related: `docs/plan.md` (preview site), `docs/specs/0001..0005`
@@ -57,3 +57,4 @@ Images are WebP, lazy-loaded, with width and height set; the page has no JavaScr
 
 ## Change log
 - 2026-12-03: first draft; approved by the owner's choice of a static gallery.
+- 2026-12-03: implemented; the Pages workflow is added, enabling Pages in the repository settings is the owner's step.
