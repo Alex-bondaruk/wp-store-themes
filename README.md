@@ -18,7 +18,7 @@ Animations respect `prefers-reduced-motion`.
 cp .env.example .env        # adjust WP_PORT and WP_URL if 8080 is taken
 docker compose up -d --wait
 scripts/install.sh          # WordPress, WooCommerce, SCF, activates the theme from project.conf
-scripts/seed-demo.sh        # demo products
+scripts/seed-pages.sh       # pages, menus, blog posts and demo products (idempotent)
 npm run test:e2e
 ```
 

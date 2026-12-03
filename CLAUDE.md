@@ -17,6 +17,7 @@ A chosen theme is later copied into a client project created from `wp-store-base
 ## Commands
 - `docker compose up -d` - start (first `cp .env.example .env`)
 - `scripts/install.sh` - first install; `scripts/configure.sh` - plugins, languages, store settings (idempotent)
+- `scripts/seed-pages.sh` - every page, menu and blog post from the theme patterns, then demo products (idempotent; never on the live site)
 - `scripts/seed-demo.sh [--clean]` - demo products for development and E2E (never on the live site)
 - `scripts/i18n.sh` - regenerate `.pot` files and compile `.mo` for the theme and plugin
 - `docker compose run --rm wpcli wp <cmd>` - WP-CLI

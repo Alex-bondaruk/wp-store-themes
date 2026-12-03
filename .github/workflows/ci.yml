@@ -110,8 +110,8 @@ jobs:
         run: docker compose up -d --wait
       - name: Install WordPress and WooCommerce
         run: scripts/install.sh
-      - name: Seed demo products
-        run: scripts/seed-demo.sh
+      - name: Seed pages, menus, posts and demo products
+        run: scripts/seed-pages.sh
       - run: npm run test:e2e
       - name: Diagnose the shop page
         if: failure()
