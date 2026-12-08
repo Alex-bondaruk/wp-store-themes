@@ -200,6 +200,29 @@ if ( $has_pll && function_exists( 'pll_save_post_translations' ) ) {
 	}
 }
 
+// Cart and checkout content follows the theme type: blocks for a block theme (spec 0010), the classic shortcodes
+// (the default of configure.sh) for classic themes. Seeding after a theme switch restores the matching pair.
+$cart_pages = array(
+	'cart'     => '<!-- wp:shortcode -->[woocommerce_cart]<!-- /wp:shortcode -->',
+	'checkout' => '<!-- wp:shortcode -->[woocommerce_checkout]<!-- /wp:shortcode -->',
+);
+if ( wp_is_block_theme() ) {
+	// The cart and checkout blocks need their inner blocks; WooCommerce builds the default markup (a protected method).
+	foreach ( array( 'cart' => 'get_cart_block_content', 'checkout' => 'get_checkout_block_content' ) as $page_name => $method ) {
+		try {
+			$cart_pages[ $page_name ] = ( new ReflectionMethod( 'WC_Install', $method ) )->invoke( null );
+		} catch ( ReflectionException $e ) {
+			WP_CLI::error( "WooCommerce no longer provides WC_Install::$method; update the seed." );
+		}
+	}
+}
+foreach ( $cart_pages as $page_name => $page_content ) {
+	$page_id = function_exists( 'wc_get_page_id' ) ? wc_get_page_id( $page_name ) : 0;
+	if ( $page_id > 0 ) {
+		wp_update_post( array( 'ID' => $page_id, 'post_content' => $page_content ) );
+	}
+}
+
 $front = $ids['home'][ $default_lang ];
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $front );
