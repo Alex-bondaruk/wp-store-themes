@@ -14,6 +14,11 @@ const selectors = isBlock
 			cartCount: '.wc-block-mini-cart__badge',
 			shopMarker: 'li.wc-block-product',
 			cartMarker: '.wp-block-woocommerce-cart',
+			commentsRoot: '.frame-comments',
+			commentAuthor: '.wp-block-comment-author-name',
+			commentContent: '.wp-block-comment-content',
+			commentSubmit: '.form-submit [type="submit"]',
+			commentReply: '.comment-reply-link',
 		}
 	: {
 			productCard: 'li.product',
@@ -22,6 +27,11 @@ const selectors = isBlock
 			cartCount: `.${ prefix }-cart__count`,
 			shopMarker: 'ul.products',
 			cartMarker: `.${ prefix }-page__title, .woocommerce-cart`,
+			commentsRoot: '.storekit-comments',
+			commentAuthor: '.comment-author',
+			commentContent: '.comment-content',
+			commentSubmit: '.form-submit .submit',
+			commentReply: '.reply a',
 		};
 
 /**

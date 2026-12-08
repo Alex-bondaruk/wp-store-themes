@@ -1,5 +1,6 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const { selectors } = require( './theme' );
 
 // Spec: docs/specs/0009-comments-and-reviews.md (S0009-AC1, S0009-AC3, S0009-AC4); runs for every theme with THEME_SLUG.
 // S0009-AC5 is covered by a11y.spec.js (pages-list.js holds a post and a product with seeded comments).
@@ -8,15 +9,15 @@ test( 'S0009-AC1: a post shows its comment and the comment form', async ( {
 	page,
 } ) => {
 	await page.goto( '/lorem-post-1/' );
-	const comments = page.locator( '.storekit-comments' );
-	await expect( comments.locator( '.comment-author' ) ).toContainText(
+	const comments = page.locator( selectors.commentsRoot );
+	await expect( comments.locator( selectors.commentAuthor ) ).toContainText(
 		'Demo reader'
 	);
-	await expect( comments.locator( '.comment-content' ) ).toContainText(
+	await expect( comments.locator( selectors.commentContent ) ).toContainText(
 		'demo comment'
 	);
 	await expect( comments.locator( 'textarea#comment' ) ).toBeVisible();
-	await expect( comments.locator( '.form-submit .submit' ) ).toBeVisible();
+	await expect( comments.locator( selectors.commentSubmit ) ).toBeVisible();
 } );
 
 test( 'S0009-AC3: comment form fields are touch-sized and fit at 375 px', async ( {
@@ -24,12 +25,12 @@ test( 'S0009-AC3: comment form fields are touch-sized and fit at 375 px', async 
 } ) => {
 	await page.setViewportSize( { width: 375, height: 800 } );
 	await page.goto( '/lorem-post-1/' );
-	const comments = page.locator( '.storekit-comments' );
+	const comments = page.locator( selectors.commentsRoot );
 	for ( const selector of [
 		'input#author',
 		'input#email',
-		'.form-submit .submit',
-		'.reply a',
+		selectors.commentSubmit,
+		selectors.commentReply,
 	] ) {
 		const box = await comments.locator( selector ).first().boundingBox();
 		expect( box, selector ).not.toBeNull();

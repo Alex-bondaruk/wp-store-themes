@@ -22,12 +22,6 @@ const all = [
 ];
 
 // Frame (spec 0010) gains its pages slice by slice; later slices extend this list until it matches `all`.
-const frameReady = [
-	'/',
-	'/shop/',
-	'/product/demo-product-1/',
-	'/cart/',
-	'/checkout/',
-];
+const frameReady = all;
 
 module.exports = isBlock ? frameReady : all;
