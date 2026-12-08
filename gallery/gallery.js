@@ -5,6 +5,7 @@
 		{ id: 'folio', name: 'Folio', text: 'Warm editorial look with a serif headline. For lifestyle and design brands.' },
 		{ id: 'mart', name: 'Mart', text: 'Dense marketplace: wide search and a category list beside many products.' },
 		{ id: 'norm', name: 'Norm', text: 'Utility classic: category pills, a photo mosaic and stock notes.' },
+		{ id: 'frame', name: 'Frame', text: 'Block theme: the Pure look built with the Site Editor and WooCommerce Blocks.' },
 	];
 	const pages = [
 		[ 'home', 'Home' ],

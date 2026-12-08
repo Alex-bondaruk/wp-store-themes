@@ -36,7 +36,7 @@ const devices = {
 		const page = await context.newPage();
 		// A product in the cart makes the cart and checkout screenshots meaningful.
 		await page.goto( base + '/shop/' );
-		await page.locator( 'a.add_to_cart_button' ).first().click();
+		await page.locator( '.add_to_cart_button.ajax_add_to_cart' ).first().click();
 		await page.waitForTimeout( 1500 );
 		for ( const [ name, url ] of pages ) {
 			await page.goto( base + url );

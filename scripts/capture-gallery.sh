@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 themes=("$@")
-[ ${#themes[@]} -gt 0 ] || themes=(pure volt folio mart norm)
+[ ${#themes[@]} -gt 0 ] || themes=(pure volt folio mart norm frame)
 wp() { docker compose run --rm -T wpcli wp "$@"; }
 previous="$(wp theme list --status=active --field=name | tail -1 | tr -d '\r')"
 

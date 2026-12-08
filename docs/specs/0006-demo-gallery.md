@@ -1,4 +1,4 @@
-# Spec 0006: Demo gallery of the five themes
+# Spec 0006: Demo gallery of the six themes
 
 - Status: Implemented
 - Owner (approver): project owner
@@ -6,11 +6,11 @@
 - Related: `docs/plan.md` (preview site), `docs/specs/0001..0005`
 
 ## Context
-Prospective clients should see the five themes without installing anything. A live WordPress preview needs hosting, which
+Prospective clients should see the six themes without installing anything. A live WordPress preview needs hosting, which
 is still an owner decision. The owner chose a static gallery first ("Static gallery on GitHub Pages") and a live site later.
 
 ## Goal
-One public web page where a visitor switches between the five themes and between desktop and mobile and sees real
+One public web page where a visitor switches between the six themes and between desktop and mobile and sees real
 screenshots of every key page. It needs no server and costs nothing.
 
 ## Non-goals
@@ -30,7 +30,7 @@ A live store (planned later, after the hosting decision); video; editing content
 | S0006-AC4 | Given a push to `main`, when CI runs, then the gallery is published to GitHub Pages | `manual: the Pages workflow run is green and the URL opens` |
 
 ## Design and behaviour
-A single static `gallery/index.html` with a theme switcher (five buttons with a short description of each direction),
+A single static `gallery/index.html` with a theme switcher (six buttons with a short description of each direction),
 a desktop/mobile toggle and a vertical list of screenshots with captions. System fonts, no framework, images lazy-loaded
 as WebP. Captions and descriptions are English (the audience is the owner's clients; the page can be translated later).
 
