@@ -1,8 +1,9 @@
 # Spec 0010: Block theme "Frame" (full site editing on WooCommerce Blocks)
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-08
+- Approved: 2026-12-08 by the project owner (name "Frame" and test rework confirmed)
 - Related: `docs/specs/0001-theme-pure.md` (shared theme rules), ADR 0001 (content editing model), ADR 0004 (system fonts)
 
 ## Context
