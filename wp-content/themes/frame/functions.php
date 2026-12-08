@@ -43,6 +43,10 @@ function register_pattern_categories(): void {
 		'frame-home',
 		array( 'label' => __( 'Frame: home page', 'frame' ) )
 	);
+	register_block_pattern_category(
+		'frame-company',
+		array( 'label' => __( 'Frame: company pages', 'frame' ) )
+	);
 }
 add_action( 'init', __NAMESPACE__ . '\register_pattern_categories' );
 
