@@ -32,6 +32,16 @@ function enqueue_assets(): void {
 		array(),
 		(string) filemtime( $path )
 	);
+
+	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+		$account = get_template_directory() . '/assets/css/account.css';
+		wp_enqueue_style(
+			'frame-account',
+			get_template_directory_uri() . '/assets/css/account.css',
+			array( 'frame-main' ),
+			(string) filemtime( $account )
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_assets' );
 
