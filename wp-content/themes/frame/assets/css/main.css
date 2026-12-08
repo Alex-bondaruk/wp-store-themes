@@ -392,3 +392,117 @@ select.orderby {
 .storekit-form__message--failed {
 	border-left-color: var(--wp--preset--color--sale);
 }
+
+/* Blog */
+.frame-posts .wp-block-post-featured-image {
+	margin-bottom: 12px;
+}
+
+.frame-posts .wp-block-post-featured-image img {
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.frame-post-card .wp-block-post-title {
+	margin: 4px 0;
+	font-size: var(--wp--preset--font-size--large);
+}
+
+.frame-post-card .wp-block-post-title a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+}
+
+.frame-post-card .wp-block-post-excerpt {
+	color: var(--wp--preset--color--muted);
+}
+
+.frame-posts .wp-block-query-pagination {
+	margin-top: 32px;
+}
+
+.frame-posts .wp-block-query-pagination a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 8px;
+}
+
+.frame-post .wp-block-post-title {
+	letter-spacing: -0.02em;
+}
+
+.frame-404 {
+	text-align: center;
+}
+
+/* Comments (core comment blocks) */
+.frame-comments {
+	margin-top: 48px;
+}
+
+.frame-comment {
+	padding: 16px 20px;
+	border-radius: var(--wp--custom--radius--medium);
+}
+
+.frame-comment .wp-block-comment-author-name {
+	font-weight: 600;
+}
+
+.frame-comment .wp-block-comment-date a,
+.frame-comment .wp-block-comment-reply-link a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--wp--preset--color--ink);
+}
+
+.frame-comment .wp-block-comment-reply-link a {
+	color: var(--wp--preset--color--accent-dark);
+}
+
+.frame-comments .comment-form input[type="url"] {
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 14px;
+	font: inherit;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.frame-comments .comment-form-cookies-consent {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.frame-comments .comment-form-cookies-consent input {
+	width: 24px;
+	height: 24px;
+}
+
+.frame-footer__grid h3 {
+	margin: 0 0 8px;
+}
+
+.frame-footer__menu .wp-block-navigation-item__content {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+}
+
+.frame-footer__menu .wp-block-navigation-item__content:hover {
+	text-decoration: underline;
+}
+
+.show-password-input {
+	min-width: 44px;
+	min-height: 44px;
+}

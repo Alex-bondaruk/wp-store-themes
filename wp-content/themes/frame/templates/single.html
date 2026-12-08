@@ -7,9 +7,28 @@
 
 <!-- wp:post-content {"layout":{"type":"constrained"}} /-->
 
-<!-- wp:comments -->
-<div class="wp-block-comments"><!-- wp:comments-title /-->
-<!-- wp:comment-template --><!-- wp:comment-author-name /--><!-- wp:comment-content /--><!-- /wp:comment-template -->
+<!-- wp:comments {"className":"frame-comments"} -->
+<div class="wp-block-comments frame-comments"><!-- wp:comments-title {"level":2} /-->
+
+<!-- wp:comment-template -->
+<!-- wp:group {"className":"frame-comment","backgroundColor":"soft","layout":{"type":"constrained"}} -->
+<div class="wp-block-group frame-comment has-soft-background-color has-background"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:comment-author-name {"fontSize":"small"} /-->
+
+<!-- wp:comment-date {"fontSize":"small"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:comment-content /-->
+
+<!-- wp:comment-reply-link /--></div>
+<!-- /wp:group -->
+<!-- /wp:comment-template -->
+
+<!-- wp:comments-pagination -->
+<!-- wp:comments-pagination-previous /-->
+<!-- wp:comments-pagination-next /-->
+<!-- /wp:comments-pagination -->
+
 <!-- wp:post-comments-form /--></div>
 <!-- /wp:comments --></main>
 <!-- /wp:group -->
