@@ -45,3 +45,47 @@ function register_pattern_categories(): void {
 	);
 }
 add_action( 'init', __NAMESPACE__ . '\register_pattern_categories' );
+
+/**
+ * Drops the mini-cart drawer markup. The header cart links to the cart page, so the drawer never opens, but
+ * WooCommerce still prints it in the footer with aria-hidden and focusable content, which axe reports.
+ *
+ * @param string $content Block HTML.
+ * @return string
+ */
+function drop_mini_cart_drawer( string $content ): string {
+	global $wp_filter;
+
+	if ( empty( $wp_filter['wp_footer'] ) ) {
+		return $content;
+	}
+	foreach ( $wp_filter['wp_footer']->callbacks as $priority => $callbacks ) {
+		foreach ( $callbacks as $callback ) {
+			$function = $callback['function'];
+			if ( is_array( $function ) && isset( $function[1] ) && 'render_mini_cart_overlay' === $function[1] ) {
+				remove_action( 'wp_footer', $function, $priority );
+			}
+		}
+	}
+	return $content;
+}
+add_filter( 'render_block_woocommerce/mini-cart', __NAMESPACE__ . '\drop_mini_cart_drawer' );
+
+/**
+ * Starts the aria-label of a product button with its visible text (WCAG "label in name").
+ * WooCommerce labels the button "Read more about <product>" while the visible text differs after translation.
+ *
+ * @param string $content Block HTML.
+ * @return string
+ */
+function product_button_label_in_name( string $content ): string {
+	if ( ! preg_match( '/aria-label="([^"]*)"/', $content, $label ) ) {
+		return $content;
+	}
+	$text = trim( wp_strip_all_tags( $content ) );
+	if ( '' === $text || false !== stripos( $label[1], $text ) ) {
+		return $content;
+	}
+	return str_replace( $label[0], 'aria-label="' . esc_attr( $text . ': ' . html_entity_decode( $label[1] ) ) . '"', $content );
+}
+add_filter( 'render_block_woocommerce/product-button', __NAMESPACE__ . '\product_button_label_in_name' );

@@ -219,3 +219,38 @@ svg {
 .frame-product-card .wp-block-button__link {
 	min-height: 44px;
 }
+
+/* Touch targets (44px) for small links and controls from core blocks. */
+.frame-header__logo a,
+.frame-footer__title a,
+.frame-card h3 a,
+.wc-block-breadcrumbs a,
+.woocommerce-breadcrumb a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close,
+.wc-block-mini-cart__button {
+	min-width: 44px;
+	min-height: 44px;
+}
+
+.wp-block-button__link,
+select.orderby {
+	min-height: 44px;
+}
+
+/* Review and comment form fields */
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form textarea {
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 14px;
+	font: inherit;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--small);
+}

@@ -20,6 +20,6 @@
 <!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Contacts', 'frame' ); ?>","url":"/contacts/","kind":"custom"} /-->
 <!-- /wp:navigation -->
 
-<!-- wp:woocommerce/mini-cart /--></div>
+<!-- wp:woocommerce/mini-cart {"onCartClickBehaviour":"navigate_to_cart_page"} /--></div>
 <!-- /wp:group --></header>
 <!-- /wp:group -->
