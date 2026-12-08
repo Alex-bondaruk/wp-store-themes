@@ -510,3 +510,10 @@ select.orderby {
 .frame-footer__menu .wp-block-navigation__container {
 	gap: 0;
 }
+
+/* Reserve the gallery space so a late image does not shift the page */
+.woocommerce-product-gallery img.wp-post-image {
+	aspect-ratio: 1;
+	height: auto;
+	width: 100%;
+}

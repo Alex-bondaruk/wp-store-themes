@@ -122,3 +122,95 @@ function lighten_jquery( \WP_Scripts $scripts ): void {
 	$scripts->add_data( 'jquery-core', 'strategy', 'defer' );
 }
 add_action( 'wp_default_scripts', __NAMESPACE__ . '\lighten_jquery' );
+
+/**
+ * Drops the classic WooCommerce stylesheets: the block templates style the shop themselves.
+ *
+ * Those files are render-blocking and cost Lighthouse performance on every shop page.
+ *
+ * @param array<string, mixed> $styles Registered WooCommerce stylesheets.
+ * @return array<string, mixed>
+ */
+function drop_classic_woocommerce_styles( array $styles ): array {
+	unset( $styles['woocommerce-layout'], $styles['woocommerce-smallscreen'], $styles['woocommerce-general'] );
+	return $styles;
+}
+add_filter( 'woocommerce_enqueue_styles', __NAMESPACE__ . '\drop_classic_woocommerce_styles' );
+
+/**
+ * Turns the product gallery into plain markup: no slider, zoom or lightbox.
+ *
+ * Their scripts swap the first image after load, which delays the largest paint of the product page.
+ */
+function plain_product_gallery(): void {
+	wp_dequeue_style( 'photoswipe' );
+	wp_dequeue_style( 'photoswipe-default-skin' );
+	// The mini-cart drawer is removed, so its stylesheet is never needed.
+	wp_dequeue_style( 'wc-blocks-style-mini-cart-contents' );
+}
+add_action( 'wp_print_styles', __NAMESPACE__ . '\plain_product_gallery', 100 );
+add_filter( 'woocommerce_single_product_zoom_enabled', '__return_false', 99 );
+add_filter( 'woocommerce_single_product_flexslider_enabled', '__return_false', 99 );
+add_filter( 'woocommerce_single_product_photoswipe_enabled', '__return_false', 99 );
+
+/**
+ * Loads the main product image eagerly: it is the largest paint of the product page.
+ *
+ * WooCommerce marks it lazy with `sizes="auto"`, so the browser fetches it twice.
+ *
+ * @param string $html Gallery block markup.
+ * @return string
+ */
+function prioritise_main_product_image( string $html ): string {
+	$tags  = new \WP_HTML_Tag_Processor( $html );
+	$first = true;
+	while ( $tags->next_tag( array( 'tag_name' => 'img' ) ) ) {
+		$tags->remove_attribute( 'loading' );
+		$tags->remove_attribute( 'sizes' );
+		if ( $first ) {
+			$tags->set_attribute( 'fetchpriority', 'high' );
+			$first = false;
+		}
+	}
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_woocommerce/product-image-gallery', __NAMESPACE__ . '\prioritise_main_product_image' );
+
+/**
+ * Prints small theme and WooCommerce stylesheets inline instead of as render-blocking links.
+ *
+ * A block-theme page pulls a dozen tiny block stylesheets; one request each is the main cost of
+ * the first paint. Relative `url()` references are rewritten to absolute ones.
+ *
+ * @param string $tag    Link tag.
+ * @param string $handle Style handle.
+ * @param string $href   Stylesheet URL.
+ * @return string
+ */
+function inline_small_stylesheets( string $tag, string $handle, string $href ): string {
+	if ( is_admin() ) {
+		return $tag;
+	}
+	$base = array(
+		content_url( 'plugins/woocommerce/' ) => WP_CONTENT_DIR . '/plugins/woocommerce/',
+		includes_url( 'blocks/' )             => ABSPATH . 'wp-includes/blocks/',
+		get_template_directory_uri() . '/'    => get_template_directory() . '/',
+	);
+	foreach ( $base as $url => $dir ) {
+		if ( 0 !== strpos( $href, $url ) ) {
+			continue;
+		}
+		$path = $dir . strtok( substr( $href, strlen( $url ) ), '?' );
+		if ( ! is_readable( $path ) || filesize( $path ) > 60000 ) {
+			return $tag;
+		}
+		$css = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		if ( false === $css ) {
+			return $tag;
+		}
+		$css = preg_replace( '/url\(\s*([\'"]?)(?!data:|https?:|\/|#)/', 'url($1' . dirname( $href ) . '/', $css );
+		return '<style id="' . esc_attr( $handle ) . '-inline-css">' . $css . "</style>\n";
+	}
+	return $tag;
+}
+add_filter( 'style_loader_tag', __NAMESPACE__ . '\inline_small_stylesheets', 10, 3 );
