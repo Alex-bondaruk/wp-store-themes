@@ -58,13 +58,16 @@ the template markup itself is out of scope (Non-goals).
 Block themes load per-block CSS only for used blocks; this is measured, not assumed (S0010-AC5, AC7).
 
 ## Risks and open questions
-1. Existing E2E tests rely on classic selectors; the cart and checkout blocks have different markup, so tests need a
-   theme-aware layer (owner: how much test rework is acceptable?).
-2. Content-only editing (ADR 0001) works differently in the Site Editor; parity is unproven.
-3. Name "Frame" is a working title; the owner may prefer another.
+1. Existing E2E tests rely on classic selectors; the cart and checkout blocks have different markup. Resolved: a
+   theme-aware layer in `tests/e2e/theme.js` (selectors per theme type), approved by the owner.
+2. Content-only editing (ADR 0001) works differently in the Site Editor; parity is unproven (checked in S0010-AC6).
+3. Name "Frame": confirmed by the owner.
+4. WooCommerce Blocks print a hidden mini-cart drawer with focusable content and a product button label that does not
+   contain its visible text; both fail axe out of the box and are fixed with two small render filters in `functions.php`.
+   They go into the comparison document (slice 4) as maintenance cost of the block approach.
 
 ## Slices
-1. Spec approved; skeleton theme, `theme.json`, header/footer parts, home template, seed support.
-2. Catalog, product, cart and checkout templates with WooCommerce Blocks; test adaptation.
-3. Remaining pages as patterns; gallery entry; CI matrix.
-4. Comparison document with measured numbers.
+1. Done: spec approved; skeleton theme, `theme.json`, header/footer parts, home template, seed support.
+2. Done: catalog, product, cart and checkout templates with WooCommerce Blocks; test adaptation.
+3. Done: remaining pages as patterns, blog and comments with core blocks, Ukrainian strings, gallery entry, CI matrix.
+4. Comparison document with measured numbers (`docs/comparison-classic-vs-block.md`); then set the spec to Implemented.
