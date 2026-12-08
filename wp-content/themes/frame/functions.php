@@ -103,3 +103,23 @@ function product_button_label_in_name( string $content ): string {
 	return str_replace( $label[0], 'aria-label="' . esc_attr( $text . ': ' . html_entity_decode( $label[1] ) ) . '"', $content );
 }
 add_filter( 'render_block_woocommerce/product-button', __NAMESPACE__ . '\product_button_label_in_name' );
+
+/**
+ * Keeps jQuery off the critical path: no migrate shim, and jQuery is deferred.
+ *
+ * WooCommerce still needs jQuery, but it must not block rendering of every page (S0001-AC7).
+ *
+ * @param \WP_Scripts $scripts Script registry.
+ */
+function lighten_jquery( \WP_Scripts $scripts ): void {
+	if ( is_admin() || ! isset( $scripts->registered['jquery'] ) ) {
+		return;
+	}
+	$scripts->registered['jquery']->deps = array( 'jquery-core' );
+	$scripts->add_data( 'jquery', 'group', 1 );
+	$scripts->add_data( 'jquery-core', 'group', 1 );
+	// WooCommerce block scripts are deferred in the head and pull jQuery in with them, so jQuery is deferred too.
+	$scripts->add_data( 'jquery-core', 'strategy', 'defer' );
+	$scripts->add_data( 'jquery', 'strategy', 'defer' );
+}
+add_action( 'wp_default_scripts', __NAMESPACE__ . '\lighten_jquery' );
