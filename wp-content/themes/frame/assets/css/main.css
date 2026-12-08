@@ -181,3 +181,41 @@ svg {
 .wp-site-blocks > * {
 	margin-block-start: 0;
 }
+
+/* Shop */
+.frame-shop__bar {
+	margin-bottom: 24px;
+}
+
+.frame-product-card {
+	height: 100%;
+}
+
+.frame-product-card .wp-block-post-title {
+	margin: 12px 0 4px;
+	font-size: 1rem;
+}
+
+.frame-product-card .wp-block-post-title a,
+.frame-product__top .wp-block-post-title {
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+}
+
+.frame-product-card .wp-block-woocommerce-product-image {
+	overflow: hidden;
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.frame-product-card .wc-block-components-product-price {
+	color: var(--wp--preset--color--ink);
+}
+
+.frame-product-card .wp-block-button {
+	margin-top: 12px;
+	text-align: left;
+}
+
+.frame-product-card .wp-block-button__link {
+	min-height: 44px;
+}
