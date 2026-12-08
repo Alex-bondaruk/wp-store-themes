@@ -8,6 +8,7 @@
 	<file>wp-content/themes/folio</file>
 	<file>wp-content/themes/mart</file>
 	<file>wp-content/themes/norm</file>
+	<file>wp-content/themes/frame</file>
 	<file>wp-content/plugins/store-kit</file>
 
 	<arg name="extensions" value="php"/>
@@ -31,6 +32,7 @@
 				<element value="folio"/>
 				<element value="mart"/>
 				<element value="norm"/>
+				<element value="frame"/>
 				<element value="store-kit"/>
 			</property>
 		</properties>
@@ -49,6 +51,8 @@
 				<element value="mart"/>
 				<element value="Norm"/>
 				<element value="norm"/>
+				<element value="Frame"/>
+				<element value="frame"/>
 				<element value="StoreKit"/>
 				<element value="storekit"/>
 			</property>

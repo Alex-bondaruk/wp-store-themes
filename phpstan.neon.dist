@@ -10,6 +10,7 @@ parameters:
         - wp-content/themes/folio
         - wp-content/themes/mart
         - wp-content/themes/norm
+        - wp-content/themes/frame
     excludePaths:
         - wp-content/plugins/store-kit/languages
         - wp-content/themes/*/languages
