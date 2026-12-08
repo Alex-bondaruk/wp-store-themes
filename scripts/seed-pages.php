@@ -16,6 +16,11 @@ $registry = WP_Block_Patterns_Registry::get_instance();
  */
 function seed_pattern( $registry, $theme, $name ) {
 	$pattern = $registry->get_registered( $theme . '/' . $name );
+	if ( ! $pattern && wp_is_block_theme() && ! file_exists( get_theme_file_path( "patterns/$name.php" ) ) ) {
+		// A block theme gets its pages slice by slice (docs/specs/0010-block-theme.md); the page stays empty until then.
+		WP_CLI::warning( "Pattern $theme/$name does not exist yet; the page is left empty." );
+		return '';
+	}
 	if ( ! $pattern ) {
 		WP_CLI::error( "Pattern $theme/$name is not registered. Is the theme active and WP_DEVELOPMENT_MODE=theme set?" );
 	}
