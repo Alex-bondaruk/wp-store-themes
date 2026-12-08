@@ -506,3 +506,7 @@ select.orderby {
 	min-width: 44px;
 	min-height: 44px;
 }
+
+.frame-footer__menu .wp-block-navigation__container {
+	gap: 0;
+}

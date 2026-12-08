@@ -120,6 +120,5 @@ function lighten_jquery( \WP_Scripts $scripts ): void {
 	$scripts->add_data( 'jquery-core', 'group', 1 );
 	// WooCommerce block scripts are deferred in the head and pull jQuery in with them, so jQuery is deferred too.
 	$scripts->add_data( 'jquery-core', 'strategy', 'defer' );
-	$scripts->add_data( 'jquery', 'strategy', 'defer' );
 }
 add_action( 'wp_default_scripts', __NAMESPACE__ . '\lighten_jquery' );

@@ -31,3 +31,17 @@ test( 'S0010-AC3: the home page has no horizontal scroll at 390 px', async ( {
 	);
 	expect( overflow ).toBe( false );
 } );
+
+const pages = require( './pages-list' );
+
+for ( const path of pages ) {
+	test( `S0010-AC1: ${ path } prints no PHP notice or warning`, async ( {
+		page,
+	} ) => {
+		await page.goto( path );
+		const text = await page.locator( 'body' ).innerText();
+		expect( text ).not.toMatch(
+			/(Notice|Warning|Deprecated|Fatal error):/
+		);
+	} );
+}
