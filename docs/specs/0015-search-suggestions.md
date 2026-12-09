@@ -1,8 +1,9 @@
 # Spec 0015: Search suggestions
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-09
+- Approved: 2026-12-09 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0011 (the product-data card format), spec 0012 and 0014 (same plugin and opt-in pattern), ADR 0004
   (no external requests)
 
@@ -90,3 +91,4 @@ met (the script is deferred and idle until the field gets focus).
 
 ## Change log
 - 2026-12-09: drafted.
+- 2026-12-09: approved by the owner.
