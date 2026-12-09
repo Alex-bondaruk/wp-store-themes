@@ -1,0 +1,101 @@
+// @ts-check
+const { test, expect } = require( '@playwright/test' );
+const { prefix } = require( './theme' );
+
+// Spec: docs/specs/0013-catalog-filters.md (S0013-AC1 to S0013-AC5, GET form, all six themes).
+// Needs scripts/seed-pages.sh and scripts/seed-demo.sh (global attributes memory, screen size, colour).
+// Demo products 1 to 12: memory is 8, 16, 32 GB in turn; prices are 100 x the number (sale prices on every third).
+
+// The other themes opt in with their own slice of the spec; until then they have no filter panel.
+test.beforeEach( () => {
+	test.skip(
+		prefix !== 'pure',
+		'Only Pure has the filters so far (slice 1 of spec 0013)'
+	);
+} );
+
+const panel = '[data-storekit-filters]';
+const products = 'ul.products > li, li.wc-block-product';
+
+async function openShop( page, query = '' ) {
+	await page.goto( '/shop/' + query );
+	await page.locator( panel ).evaluate( ( el ) => {
+		el.open = true;
+	} );
+}
+
+test( 'S0013-AC1: a maximum price narrows the list and the address carries the filter', async ( {
+	page,
+} ) => {
+	await openShop( page );
+	const all = await page.locator( products ).count();
+	await page.locator( 'input[name="max_price"]' ).fill( '300' );
+	await page.locator( '.storekit-filters__apply' ).click();
+	await expect( page ).toHaveURL( /max_price=300/ );
+	const filtered = await page.locator( products ).count();
+	expect( filtered ).toBeGreaterThan( 0 );
+	expect( filtered ).toBeLessThan( all );
+} );
+
+test( 'S0013-AC2: an attribute value narrows the list to products that have it', async ( {
+	page,
+} ) => {
+	await openShop( page );
+	await page.locator( 'input[name="filter_memory[]"]' ).first().check();
+	await page.locator( '.storekit-filters__apply' ).click();
+	await expect( page ).toHaveURL( /filter_memory=[^&]+/ );
+	const count = await page.locator( products ).count();
+	expect( count ).toBe( 4 );
+} );
+
+test( 'S0013-AC3: active filters are listed and each can be removed; clear all returns the full list', async ( {
+	page,
+} ) => {
+	await page.goto(
+		'/shop/?max_price=300&filter_memory=16-gb&query_type_memory=or'
+	);
+	const chips = page.locator( '.storekit-filters__chip' );
+	await expect( chips ).toHaveCount( 2 );
+	await chips.first().click();
+	await expect( page ).not.toHaveURL( /max_price/ );
+	await expect( page ).toHaveURL( /filter_memory=16-gb/ );
+	await page.locator( '.storekit-filters__clear' ).click();
+	await expect( page ).not.toHaveURL( /filter_memory/ );
+	await expect( page.locator( '.storekit-filters__chip' ) ).toHaveCount( 0 );
+} );
+
+test( 'S0013-AC4: filters that match nothing show an empty message with a way back', async ( {
+	page,
+} ) => {
+	await page.goto( '/shop/?min_price=999999' );
+	await expect( page.locator( '.storekit-filters__none' ) ).toBeVisible();
+	await page.locator( '.storekit-filters__none a' ).click();
+	await expect( page ).not.toHaveURL( /min_price/ );
+	await expect( page.locator( products ).first() ).toBeVisible();
+} );
+
+test( 'S0013-AC5: on a category page the category stays and the result stays inside it', async ( {
+	page,
+} ) => {
+	await page.goto( '/shop/' );
+	const categoryUrl = await page
+		.locator( 'input[name="product_cat"]:not([value=""])' )
+		.first()
+		.evaluate( ( el ) => el.value );
+	await page.goto( '/product-category/' + categoryUrl + '/' );
+	const inCategory = await page.locator( products ).count();
+	await page.locator( panel ).evaluate( ( el ) => {
+		el.open = true;
+	} );
+	await expect( page.locator( 'input[name="product_cat"]' ) ).toHaveCount(
+		0
+	);
+	await page.locator( 'input[name="filter_memory[]"]' ).first().check();
+	await page.locator( '.storekit-filters__apply' ).click();
+	await expect( page ).toHaveURL(
+		new RegExp( '/product-category/' + categoryUrl )
+	);
+	const after = await page.locator( products ).count();
+	expect( after ).toBeGreaterThan( 0 );
+	expect( after ).toBeLessThanOrEqual( inCategory );
+} );
