@@ -127,3 +127,54 @@ msgstr "Видалити %s з обраного"
 #, php-format
 msgid "Wishlist: %s"
 msgstr "Обране: %s"
+
+msgid "Compare"
+msgstr "Порівняти"
+
+msgid "Compare: %s"
+msgstr "Порівняти: %s"
+
+msgid "Product comparison"
+msgstr "Порівняння товарів"
+
+msgid "You can compare up to %d products. Remove one to add another."
+msgstr "Можна порівнювати до %d товарів. Видаліть один, щоб додати інший."
+
+msgid "Products to compare: %s"
+msgstr "Товарів для порівняння: %s"
+
+msgid "Compare products"
+msgstr "Порівняти товари"
+
+msgid "You have not chosen any products to compare."
+msgstr "Ви ще не обрали товарів для порівняння."
+
+msgid "Add at least one more product to compare."
+msgstr "Додайте ще принаймні один товар для порівняння."
+
+msgid "Show only differences"
+msgstr "Показати лише відмінності"
+
+msgid "The comparison needs JavaScript to remember your products."
+msgstr "Для порівняння потрібен JavaScript, щоб запам’ятати ваші товари."
+
+msgid "In stock"
+msgstr "В наявності"
+
+msgid "Out of stock"
+msgstr "Немає в наявності"
+
+msgid "Price"
+msgstr "Ціна"
+
+msgid "Availability"
+msgstr "Наявність"
+
+msgid "Product comparison table"
+msgstr "Таблиця порівняння товарів"
+
+msgid "Feature"
+msgstr "Характеристика"
+
+msgid "Remove %s from the comparison"
+msgstr "Видалити %s з порівняння"

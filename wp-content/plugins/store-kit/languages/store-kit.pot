@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T09:45:15+00:00\n"
+"POT-Creation-Date: 2026-12-09T12:12:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: store-kit\n"
@@ -22,6 +22,95 @@ msgstr ""
 #. Description of the plugin
 #: store-kit.php
 msgid "Business logic of the store (catalog, checkout, integrations). Presentation lives in the theme."
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/class-compare.php:99
+#, php-format
+msgid "Compare: %s"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/class-compare.php:100
+msgid "Compare"
+msgstr ""
+
+#: includes/class-compare.php:131
+#: includes/class-compare.php:244
+msgid "Product comparison"
+msgstr ""
+
+#. translators: %d: maximum number of products.
+#: includes/class-compare.php:132
+#, php-format
+msgid "You can compare up to %d products. Remove one to add another."
+msgstr ""
+
+#. translators: %s: number of products in the comparison.
+#: includes/class-compare.php:133
+#, php-format
+msgid "Products to compare: %s"
+msgstr ""
+
+#: includes/class-compare.php:135
+msgid "Compare products"
+msgstr ""
+
+#: includes/class-compare.php:163
+msgid "You have not chosen any products to compare."
+msgstr ""
+
+#: includes/class-compare.php:164
+#: includes/class-wishlist.php:318
+msgid "Go to the shop"
+msgstr ""
+
+#: includes/class-compare.php:168
+msgid "Add at least one more product to compare."
+msgstr ""
+
+#: includes/class-compare.php:172
+msgid "Show only differences"
+msgstr ""
+
+#: includes/class-compare.php:176
+msgid "The comparison needs JavaScript to remember your products."
+msgstr ""
+
+#: includes/class-compare.php:194
+msgid "In stock"
+msgstr ""
+
+#: includes/class-compare.php:194
+msgid "Out of stock"
+msgstr ""
+
+#: includes/class-compare.php:197
+msgid "Price"
+msgstr ""
+
+#: includes/class-compare.php:201
+msgid "Availability"
+msgstr ""
+
+#: includes/class-compare.php:242
+msgid "Product comparison table"
+msgstr ""
+
+#: includes/class-compare.php:247
+msgid "Feature"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/class-compare.php:252
+#, php-format
+msgid "Remove %s from the comparison"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/class-compare.php:252
+#: includes/class-wishlist.php:311
+msgid "Remove"
 msgstr ""
 
 #: includes/class-contactform.php:57
@@ -106,8 +195,8 @@ msgstr ""
 #: includes/class-wishlist.php:87
 #: includes/class-wishlist.php:101
 #: includes/class-wishlist.php:124
-#: includes/class-wishlist.php:244
-#: includes/class-wishlist.php:265
+#: includes/class-wishlist.php:254
+#: includes/class-wishlist.php:275
 msgid "Wishlist"
 msgstr ""
 
@@ -116,39 +205,30 @@ msgid "Products"
 msgstr ""
 
 #. translators: %s: product name.
-#: includes/class-wishlist.php:242
+#: includes/class-wishlist.php:252
 #, php-format
 msgid "Wishlist: %s"
 msgstr ""
 
 #. translators: %s: product name.
-#: includes/class-wishlist.php:300
+#: includes/class-wishlist.php:310
 #, php-format
 msgid "Remove %s from the wishlist"
 msgstr ""
 
-#. translators: %s: product name.
-#: includes/class-wishlist.php:301
-msgid "Remove"
-msgstr ""
-
-#: includes/class-wishlist.php:302
-#: includes/class-wishlist.php:304
+#: includes/class-wishlist.php:312
+#: includes/class-wishlist.php:314
 msgid "Loading your wishlist…"
 msgstr ""
 
-#: includes/class-wishlist.php:303
+#: includes/class-wishlist.php:313
 msgid "The wishlist could not be loaded. Please try again."
 msgstr ""
 
-#: includes/class-wishlist.php:307
+#: includes/class-wishlist.php:317
 msgid "Your wishlist is empty."
 msgstr ""
 
-#: includes/class-wishlist.php:308
-msgid "Go to the shop"
-msgstr ""
-
-#: includes/class-wishlist.php:310
+#: includes/class-wishlist.php:320
 msgid "The wishlist needs JavaScript."
 msgstr ""
