@@ -13,7 +13,7 @@ use StoreKit\Wishlist;
 
 require_once dirname( __DIR__, 2 ) . '/wp-content/plugins/store-kit/includes/class-wishlist.php';
 
-// Spec: docs/specs/0011-wishlist.md (S0011-AC3: only valid product IDs reach the page).
+// Spec: docs/specs/0011-wishlist.md (S0011-AC3: only valid product IDs reach the page; privacy export and eraser).
 final class WishlistTest extends TestCase {
 
 	protected function setUp(): void {
@@ -47,5 +47,43 @@ final class WishlistTest extends TestCase {
 	public function test_parse_ids_is_capped(): void {
 		$raw = implode( ',', range( 1, Wishlist::MAX_ITEMS + 20 ) );
 		$this->assertCount( Wishlist::MAX_ITEMS, Wishlist::parse_ids( $raw ) );
+	}
+
+	public function test_user_ids_reads_the_saved_list(): void {
+		Functions\when( 'get_user_meta' )->justReturn( array( 7, '9', 7, 0 ) );
+		$this->assertSame( array( 7, 9 ), Wishlist::user_ids( 5 ) );
+	}
+
+	public function test_user_ids_ignores_a_corrupt_value(): void {
+		Functions\when( 'get_user_meta' )->justReturn( 'junk' );
+		$this->assertSame( array(), Wishlist::user_ids( 5 ) );
+	}
+
+	public function test_export_lists_the_products(): void {
+		Functions\when( 'get_user_by' )->justReturn( (object) array( 'ID' => 5 ) );
+		Functions\when( 'get_user_meta' )->justReturn( array( 7, 9 ) );
+		Functions\when( 'get_the_title' )->alias( static fn( int $id ): string => "Product $id" );
+		$result = Wishlist::export_data( 'a@example.com' );
+		$this->assertTrue( $result['done'] );
+		$this->assertSame( 'Product 7, Product 9', $result['data'][0]['data'][0]['value'] );
+	}
+
+	public function test_export_is_empty_for_an_unknown_email(): void {
+		Functions\when( 'get_user_by' )->justReturn( false );
+		$this->assertSame( array(), Wishlist::export_data( 'x@example.com' )['data'] );
+	}
+
+	public function test_erase_deletes_the_list(): void {
+		Functions\when( 'get_user_by' )->justReturn( (object) array( 'ID' => 5 ) );
+		Functions\when( 'get_user_meta' )->justReturn( array( 7 ) );
+		Functions\expect( 'delete_user_meta' )->once()->with( 5, Wishlist::META_KEY );
+		$this->assertTrue( Wishlist::erase_data( 'a@example.com' )['items_removed'] );
+	}
+
+	public function test_erase_does_nothing_without_a_list(): void {
+		Functions\when( 'get_user_by' )->justReturn( (object) array( 'ID' => 5 ) );
+		Functions\when( 'get_user_meta' )->justReturn( '' );
+		Functions\expect( 'delete_user_meta' )->never();
+		$this->assertFalse( Wishlist::erase_data( 'a@example.com' )['items_removed'] );
 	}
 }

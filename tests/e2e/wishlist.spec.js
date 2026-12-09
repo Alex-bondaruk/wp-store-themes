@@ -70,3 +70,50 @@ test( 'S0011-AC4: an empty wishlist shows an empty state with a link to the shop
 		/\/shop\/?$/
 	);
 } );
+
+test( 'S0011-AC5: a logged-in customer keeps the list in the account across browsers', async ( {
+	browser,
+} ) => {
+	const login = async ( context ) => {
+		const page = await context.newPage();
+		await page.goto( '/wp-login.php' );
+		await page.fill( '#user_login', 'demo-customer' );
+		await page.fill( '#user_pass', 'demo-customer-pass' );
+		await page.click( '#wp-submit' );
+		await page.waitForURL( /^(?!.*wp-login).*$/ );
+		return page;
+	};
+
+	const first = await browser.newContext();
+	const one = await login( first );
+	await one.goto( '/product/demo-product-1/' );
+	const heart = one.locator( button ).first();
+	if ( ( await heart.getAttribute( 'aria-pressed' ) ) === 'true' ) {
+		await heart.click();
+		await expect( heart ).toHaveAttribute( 'aria-pressed', 'false' );
+	}
+	const saved = one.waitForResponse( ( r ) =>
+		r.url().includes( 'admin-ajax.php' )
+	);
+	await heart.click();
+	await saved;
+	await first.close();
+
+	// A new browser context has no localStorage: the list can only come from the account.
+	const second = await browser.newContext();
+	const two = await login( second );
+	await two.goto( '/product/demo-product-1/' );
+	await expect( two.locator( button ).first() ).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+	await expect( two.locator( count ) ).toHaveText( '1' );
+
+	// Leave the account clean for the next run.
+	const cleared = two.waitForResponse( ( r ) =>
+		r.url().includes( 'admin-ajax.php' )
+	);
+	await two.locator( button ).first().click();
+	await cleared;
+	await second.close();
+} );
