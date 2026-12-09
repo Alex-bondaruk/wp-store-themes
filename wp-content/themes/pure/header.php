@@ -7,7 +7,8 @@
 
 namespace Pure\Theme;
 
-$pure_cart_count = cart_count();
+$pure_cart_count       = cart_count();
+$pure_has_search_panel = class_exists( '\StoreKit\Suggest' ) && current_theme_supports( 'storekit-search' );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -56,7 +57,7 @@ $pure_cart_count = cart_count();
 				</ul>
 			<?php endif; ?>
 
-			<a class="pure-header__action" href="<?php echo esc_url( home_url( '/?s=&post_type=product' ) ); ?>">
+			<a class="pure-header__action" href="<?php echo esc_url( home_url( '/?s=&post_type=product' ) ); ?>"<?php echo $pure_has_search_panel ? ' data-storekit-search-toggle="pure-search-panel"' : ''; ?>>
 				<?php icon( 'search' ); ?>
 				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'pure' ); ?></span>
 			</a>
@@ -79,5 +80,10 @@ $pure_cart_count = cart_count();
 			</button>
 		</div>
 	</div>
+	<?php if ( $pure_has_search_panel ) : ?>
+		<div id="pure-search-panel" class="pure-container pure-header__search" data-storekit-search-panel hidden>
+			<?php get_search_form(); ?>
+		</div>
+	<?php endif; ?>
 </header>
 <div id="content">
