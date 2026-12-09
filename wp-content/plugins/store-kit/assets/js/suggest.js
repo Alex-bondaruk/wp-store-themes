@@ -19,12 +19,45 @@
 		return node;
 	}
 
+	// The header search icon links to the search page; with JavaScript it opens the search panel instead.
+	function setDrawer( drawer, open ) {
+		const toggle = document.querySelector(
+			'[data-storekit-search-toggle="' + drawer.id + '"]'
+		);
+		drawer.hidden = ! open;
+		if ( toggle ) {
+			toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		}
+		if ( open ) {
+			drawer.querySelector( 'input[name="s"]' ).focus();
+		} else if ( toggle ) {
+			toggle.focus();
+		}
+	}
+
+	function initToggle( toggle ) {
+		const drawer = document.getElementById(
+			toggle.dataset.storekitSearchToggle
+		);
+		if ( ! drawer ) {
+			return;
+		}
+		toggle.setAttribute( 'role', 'button' );
+		toggle.setAttribute( 'aria-controls', drawer.id );
+		toggle.setAttribute( 'aria-expanded', 'false' );
+		toggle.addEventListener( 'click', function ( event ) {
+			event.preventDefault();
+			setDrawer( drawer, drawer.hidden );
+		} );
+	}
+
 	function init( form ) {
 		const field = form.querySelector( 'input[name="s"]' );
 		const panel = form.querySelector( '[data-storekit-suggest-panel]' );
 		const list = form.querySelector( '[role="listbox"]' );
 		const none = form.querySelector( '[data-storekit-suggest-none]' );
 		const status = form.querySelector( '[data-storekit-suggest-status]' );
+		const drawer = form.closest( '[data-storekit-search-panel]' );
 		let timer = 0;
 		let controller = null;
 		let active = -1;
@@ -166,6 +199,9 @@
 				if ( ! panel.hidden ) {
 					event.preventDefault();
 					close();
+				} else if ( drawer && ! drawer.hidden ) {
+					event.preventDefault();
+					setDrawer( drawer, false );
 				}
 			} else if ( event.key === 'ArrowDown' && items.length ) {
 				event.preventDefault();
@@ -208,4 +244,7 @@
 	}
 
 	document.querySelectorAll( '[data-storekit-suggest]' ).forEach( init );
+	document
+		.querySelectorAll( '[data-storekit-search-toggle]' )
+		.forEach( initToggle );
 } )();
