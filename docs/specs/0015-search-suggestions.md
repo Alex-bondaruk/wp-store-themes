@@ -1,6 +1,6 @@
 # Spec 0015: Search suggestions
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-09
 - Approved: 2026-12-09 by the project owner (recommendations in the open questions accepted)
@@ -92,3 +92,4 @@ met (the script is deferred and idle until the field gets focus).
 ## Change log
 - 2026-12-09: drafted.
 - 2026-12-09: approved by the owner.
+- 2026-12-09: implemented in three slices. Frame shows a search row under its header (no panel); Pure, Volt and Folio open the panel from the icon only when JavaScript runs, because the search page of those themes has no form in its content. Recorded in `docs/comparison-classic-vs-block.md`.
