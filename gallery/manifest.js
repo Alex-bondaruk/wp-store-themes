@@ -11,11 +11,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			2585
+			2981
 		],
 		"catalog-mobile": [
 			390,
-			4068
+			4138
 		],
 		"checkout-desktop": [
 			1440,
@@ -61,11 +61,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			2375
+			3019
 		],
 		"catalog-mobile": [
 			390,
-			4013
+			4083
 		],
 		"checkout-desktop": [
 			1440,
@@ -111,11 +111,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			2394
+			2907
 		],
 		"catalog-mobile": [
 			390,
-			4154
+			4224
 		],
 		"checkout-desktop": [
 			1440,
@@ -161,11 +161,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			2721
+			3056
 		],
 		"catalog-mobile": [
 			390,
-			4209
+			4279
 		],
 		"checkout-desktop": [
 			1440,
@@ -211,11 +211,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			2373
+			2769
 		],
 		"catalog-mobile": [
 			390,
-			3823
+			3893
 		],
 		"checkout-desktop": [
 			1440,
@@ -261,11 +261,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			2373
+			2769
 		],
 		"catalog-mobile": [
 			390,
-			3823
+			3893
 		],
 		"checkout-desktop": [
 			1440,
