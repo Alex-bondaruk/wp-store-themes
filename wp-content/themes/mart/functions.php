@@ -20,6 +20,7 @@ function setup(): void {
 	add_theme_support( 'storekit-wishlist' );
 	add_theme_support( 'storekit-compare' );
 	add_theme_support( 'storekit-filters' );
+	add_theme_support( 'storekit-recent' );
 	add_theme_support( 'woocommerce' );
 	add_theme_support( 'wc-product-gallery-slider' );
 
