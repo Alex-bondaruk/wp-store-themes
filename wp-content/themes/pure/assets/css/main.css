@@ -1152,6 +1152,7 @@ h4 {
 }
 
 .storekit-compare__scroll {
+	position: relative; /* contains the visually hidden table caption so it cannot widen the page */
 	overflow-x: auto;
 }
 
