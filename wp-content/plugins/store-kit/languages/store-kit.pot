@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T12:12:40+00:00\n"
+"POT-Creation-Date: 2026-12-09T13:58:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: store-kit\n"
@@ -86,6 +86,7 @@ msgid "Out of stock"
 msgstr ""
 
 #: includes/class-compare.php:197
+#: includes/class-filters.php:408
 msgid "Price"
 msgstr ""
 
@@ -164,6 +165,59 @@ msgstr ""
 
 #: includes/class-contactform.php:236
 msgid "We could not send your message. Please try again later or contact us by phone."
+msgstr ""
+
+#: includes/class-filters.php:272
+msgid "No products match these filters."
+msgstr ""
+
+#: includes/class-filters.php:273
+#: includes/class-filters.php:397
+msgid "Clear all filters"
+msgstr ""
+
+#. translators: %s: price.
+#: includes/class-filters.php:298
+#, php-format
+msgid "Price from %s"
+msgstr ""
+
+#. translators: %s: price.
+#: includes/class-filters.php:306
+#, php-format
+msgid "Price up to %s"
+msgstr ""
+
+#: includes/class-filters.php:388
+msgid "Filters"
+msgstr ""
+
+#: includes/class-filters.php:391
+msgid "Active filters"
+msgstr ""
+
+#: includes/class-filters.php:394
+msgid "(remove filter)"
+msgstr ""
+
+#: includes/class-filters.php:410
+msgid "Minimum price"
+msgstr ""
+
+#: includes/class-filters.php:414
+msgid "Maximum price"
+msgstr ""
+
+#: includes/class-filters.php:420
+msgid "Category"
+msgstr ""
+
+#: includes/class-filters.php:421
+msgid "All categories"
+msgstr ""
+
+#: includes/class-filters.php:435
+msgid "Apply filters"
 msgstr ""
 
 #: includes/class-settings.php:42

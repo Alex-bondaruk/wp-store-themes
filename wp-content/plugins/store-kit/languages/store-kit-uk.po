@@ -178,3 +178,39 @@ msgstr "Характеристика"
 
 msgid "Remove %s from the comparison"
 msgstr "Видалити %s з порівняння"
+
+msgid "Filters"
+msgstr "Фільтри"
+
+msgid "Active filters"
+msgstr "Активні фільтри"
+
+msgid "(remove filter)"
+msgstr "(прибрати фільтр)"
+
+msgid "Clear all filters"
+msgstr "Очистити всі фільтри"
+
+msgid "Minimum price"
+msgstr "Мінімальна ціна"
+
+msgid "Maximum price"
+msgstr "Максимальна ціна"
+
+msgid "Category"
+msgstr "Категорія"
+
+msgid "All categories"
+msgstr "Усі категорії"
+
+msgid "Apply filters"
+msgstr "Застосувати фільтри"
+
+msgid "Price from %s"
+msgstr "Ціна від %s"
+
+msgid "Price up to %s"
+msgstr "Ціна до %s"
+
+msgid "No products match these filters."
+msgstr "Жоден товар не відповідає цим фільтрам."
