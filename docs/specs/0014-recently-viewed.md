@@ -1,6 +1,6 @@
 # Spec 0014: Recently viewed products
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-09
 - Approved: 2026-12-09 by the project owner (recommendations in the open questions accepted)
@@ -88,4 +88,5 @@ not empty. No layout shift: the section is hidden until it is filled. Lighthouse
 
 ## Change log
 - 2026-12-09: drafted.
+- 2026-12-09: implemented in three slices. On Frame the row is a shortcode block in `single-product.html`. The no-external-requests check found Gravatar avatars in product reviews on every theme, so the plugin now turns avatars off (`pre_option_show_avatars`); the owner can reverse this.
 - 2026-12-09: approved by the owner; the row gets a "Clear history" button (open question 1).
