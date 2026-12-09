@@ -1,17 +1,15 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
-const { prefix } = require( './theme' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
+const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0013-catalog-filters.md (S0013-AC1 to S0013-AC5, GET form, all six themes).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh (global attributes memory, screen size, colour).
 // Demo products 1 to 12: memory is 8, 16, 32 GB in turn; prices are 100 x the number (sale prices on every third).
 
-// The other themes opt in with their own slice of the spec; until then they have no filter panel.
+// Frame (block theme) joins in slice 3 of the spec; until then it has no filter panel.
 test.beforeEach( () => {
-	test.skip(
-		prefix !== 'pure',
-		'Only Pure has the filters so far (slice 1 of spec 0013)'
-	);
+	test.skip( isBlock, 'Frame joins in slice 3 of spec 0013' );
 } );
 
 const panel = '[data-storekit-filters]';
@@ -98,4 +96,70 @@ test( 'S0013-AC5: on a category page the category stays and the result stays ins
 	const after = await page.locator( products ).count();
 	expect( after ).toBeGreaterThan( 0 );
 	expect( after ).toBeLessThanOrEqual( inCategory );
+} );
+
+test( 'S0013-AC6: the shop with and without filters has no serious axe violations and 44px targets', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.setViewportSize( { width: 390, height: 900 } );
+	for ( const query of [
+		'',
+		'?max_price=500&filter_memory=16-gb&query_type_memory=or',
+	] ) {
+		await openShop( page, query );
+		const results = await new AxeBuilder( { page } ).analyze();
+		const serious = results.violations
+			.filter( ( v ) =>
+				[ 'serious', 'critical' ].includes( v.impact || '' )
+			)
+			.filter( ( v ) => JSON.stringify( v.nodes ).includes( 'storekit' ) )
+			.map( ( v ) => `${ v.id } (${ v.impact }) on /shop/${ query }` );
+		expect( serious ).toEqual( [] );
+		const small = await page.evaluate( () =>
+			Array.from(
+				document.querySelectorAll(
+					'.storekit-filters__summary, .storekit-filters__option, .storekit-filters__field input, .storekit-filters__apply, .storekit-filters__chip, .storekit-filters__clear'
+				)
+			)
+				.filter( ( el ) => {
+					const r = el.getBoundingClientRect();
+					return r.width > 0 && ( r.width < 44 || r.height < 44 );
+				} )
+				.map( ( el ) => el.className )
+		);
+		expect( small ).toEqual( [] );
+	}
+} );
+
+test( 'S0013-AC7: the shop with the filter panel expanded has no horizontal scroll at 390px', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 900 } );
+	await openShop(
+		page,
+		'?max_price=500&filter_memory=16-gb&query_type_memory=or'
+	);
+	await expect( page.locator( '.storekit-filters__apply' ) ).toBeVisible();
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth -
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBeLessThanOrEqual( 0 );
+} );
+
+test( 'S0013-AC10: a filtered address carries noindex and the plain list does not', async ( {
+	page,
+} ) => {
+	const robots = () =>
+		page.locator( 'meta[name="robots"]' ).getAttribute( 'content' );
+	await page.goto( '/shop/' );
+	expect(
+		( await page.locator( 'meta[name="robots"]' ).count() )
+			? await robots()
+			: ''
+	).not.toContain( 'noindex' );
+	await page.goto( '/shop/?max_price=300' );
+	expect( await robots() ).toContain( 'noindex' );
 } );
