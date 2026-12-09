@@ -79,3 +79,15 @@ if ( $first_id && ! get_comments( array( 'post_id' => $first_id, 'meta_key' => '
 		add_comment_meta( $review_id, '_storekit_demo_comment', '1' );
 	}
 }
+
+// A customer for the logged-in wishlist test (S0011-AC5). Development and CI only; the password is public on purpose.
+if ( ! get_user_by( 'login', 'demo-customer' ) ) {
+	wp_insert_user(
+		array(
+			'user_login' => 'demo-customer',
+			'user_email' => 'demo-customer@example.com',
+			'user_pass'  => 'demo-customer-pass',
+			'role'       => 'customer',
+		)
+	);
+}
