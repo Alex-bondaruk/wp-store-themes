@@ -1,6 +1,6 @@
 # Spec 0011: Wishlist
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-09
 - Approved: 2026-12-09 by the project owner (recommendations in the open questions accepted)
@@ -93,3 +93,4 @@ requests for guests. Gates: Lighthouse thresholds from `lighthouserc.json` stay 
 - 2026-12-09: drafted.
 - 2026-12-09: approved by the owner.
 - 2026-12-09: themes opt in with theme support, so the button never appears unstyled (slice 1).
+- 2026-12-09: implemented; CI green for 4d6dcc2 (all six E2E jobs).
