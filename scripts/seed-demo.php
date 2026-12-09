@@ -46,6 +46,23 @@ for ( $i = 1; $i <= 12; $i++ ) {
 	// Every third product is on sale; categories rotate. Set on every run so older demo products catch up.
 	$product->set_sale_price( 0 === $i % 3 ? (string) ( 80 * $i ) : '' );
 	$product->set_category_ids( array( $category_ids[ $i % 4 ] ) );
+	// Attributes give the comparison table content (spec 0012). Memory and screen size vary; colour repeats on purpose.
+	$specs = array(
+		'Memory'      => array( array( '8 GB', '16 GB', '32 GB' )[ $i % 3 ], 1 ),
+		'Screen size' => array( array( '13"', '15"', '17"' )[ $i % 3 ], 2 ),
+		'Colour'      => array( 'Black', 3 ),
+	);
+	$attributes = array();
+	foreach ( $specs as $label => $spec ) {
+		$attribute = new WC_Product_Attribute();
+		$attribute->set_name( $label );
+		$attribute->set_options( array( $spec[0] ) );
+		$attribute->set_position( $spec[1] );
+		$attribute->set_visible( true );
+		$attribute->set_variation( false );
+		$attributes[] = $attribute;
+	}
+	$product->set_attributes( $attributes );
 	$product->save();
 }
 echo "Demo products created: $created, total demo products: " . count( wc_get_products( array( 'limit' => -1, 'return' => 'ids', 'meta_key' => $meta, 'meta_value' => '1' ) ) ) . "\n"; // phpcs:ignore
