@@ -51,11 +51,12 @@ for ( $i = 1; $i <= 12; $i++ ) {
 		$product->set_name( "Demo product $i" );
 		$product->set_sku( $sku );
 		$product->set_regular_price( (string) ( 100 * $i ) );
-		$product->set_manage_stock( true );
-		$product->set_stock_quantity( 10 );
 		$product->set_status( 'publish' );
 		++$created;
 	}
+	// Stock is reset on every run: the checkout tests buy demo products and would otherwise sell them out.
+	$product->set_manage_stock( true );
+	$product->set_stock_quantity( 10 );
 	$product->update_meta_data( $meta, '1' );
 	// Every third product is on sale; categories rotate. Set on every run so older demo products catch up.
 	$product->set_sale_price( 0 === $i % 3 ? (string) ( 80 * $i ) : '' );
@@ -83,6 +84,44 @@ for ( $i = 1; $i <= 12; $i++ ) {
 	$product->set_attributes( $attributes );
 	$product->save();
 }
+// A variable product and a sold-out one for the sticky add-to-cart bar (spec 0016). Their names stay clear of
+// "Demo product N" so the search and catalog tests keep their counts.
+if ( ! wc_get_product_id_by_sku( 'DEMO-VAR' ) ) {
+	$variable = new WC_Product_Variable();
+	$variable->set_name( 'Sample variable laptop' );
+	$variable->set_sku( 'DEMO-VAR' );
+	$variable->set_status( 'publish' );
+	$variable->update_meta_data( $meta, '1' );
+	$option = new WC_Product_Attribute();
+	$option->set_name( 'Configuration' );
+	$option->set_options( array( 'Basic', 'Pro' ) );
+	$option->set_position( 0 );
+	$option->set_visible( true );
+	$option->set_variation( true );
+	$variable->set_attributes( array( $option ) );
+	$variable->save();
+	foreach ( array( 'Basic' => '3000', 'Pro' => '4500' ) as $value => $price ) {
+		$variation = new WC_Product_Variation();
+		$variation->set_parent_id( $variable->get_id() );
+		$variation->set_attributes( array( 'configuration' => $value ) );
+		$variation->set_regular_price( $price );
+		$variation->set_status( 'publish' );
+		$variation->save();
+	}
+	WC_Product_Variable::sync( $variable->get_id() );
+}
+if ( ! wc_get_product_id_by_sku( 'DEMO-SOLD' ) ) {
+	$sold = new WC_Product_Simple();
+	$sold->set_name( 'Sample sold-out laptop' );
+	$sold->set_sku( 'DEMO-SOLD' );
+	$sold->set_regular_price( '3500' );
+	$sold->set_manage_stock( false );
+	$sold->set_stock_status( 'outofstock' );
+	$sold->set_status( 'publish' );
+	$sold->update_meta_data( $meta, '1' );
+	$sold->save();
+}
+
 echo "Demo products created: $created, total demo products: " . count( wc_get_products( array( 'limit' => -1, 'return' => 'ids', 'meta_key' => $meta, 'meta_value' => '1' ) ) ) . "\n"; // phpcs:ignore
 
 // Cash on delivery as the test gateway, so an order can be placed on dev and CI stacks (S0001-AC3).
