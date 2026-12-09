@@ -18,6 +18,7 @@ const all = [
 	'/checkout/',
 	'/my-account/',
 	'/wishlist/',
+	'/compare/',
 	'/?s=demo',
 	'/no-such-page/',
 ];
