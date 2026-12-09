@@ -25,6 +25,7 @@ require_once __DIR__ . '/includes/class-wishlist.php';
 require_once __DIR__ . '/includes/class-compare.php';
 require_once __DIR__ . '/includes/class-filters.php';
 require_once __DIR__ . '/includes/class-recent.php';
+require_once __DIR__ . '/includes/class-suggest.php';
 
 Compat::init( __FILE__ );
 Settings::init();
@@ -34,6 +35,7 @@ Wishlist::init();
 Compare::init();
 Filters::init();
 Recent::init();
+Suggest::init();
 
 add_action(
 	'init',
