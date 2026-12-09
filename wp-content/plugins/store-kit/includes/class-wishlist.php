@@ -214,23 +214,37 @@ class Wishlist {
 	}
 
 	/**
-	 * Prints the heart button for the current product.
+	 * Prints the heart button for the current product (classic themes, through WooCommerce hooks).
 	 *
 	 * @return void
 	 */
 	public static function render_button(): void {
 		global $product;
-		if ( ! $product instanceof \WC_Product || ! current_theme_supports( self::THEME_SUPPORT ) ) {
-			return;
+		if ( $product instanceof \WC_Product ) {
+			echo self::button( $product ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in button().
+		}
+	}
+
+	/**
+	 * Returns the heart button markup for a product; empty when the theme has not opted in.
+	 *
+	 * @param \WC_Product $product Product.
+	 * @return string
+	 */
+	public static function button( \WC_Product $product ): string {
+		if ( ! current_theme_supports( self::THEME_SUPPORT ) ) {
+			return '';
 		}
 		self::enqueue();
 		$name = $product->get_name();
+		ob_start();
 		?>
 		<button type="button" class="storekit-wishlist-button" data-storekit-wishlist="<?php echo esc_attr( (string) $product->get_id() ); ?>" aria-pressed="false" aria-label="<?php /* translators: %s: product name. */ echo esc_attr( sprintf( __( 'Wishlist: %s', 'store-kit' ), $name ) ); ?>">
 			<svg class="storekit-wishlist-button__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.4-9.2C1.2 8.3 3.2 5 6.6 5c2 0 3.5 1.1 5.4 3.2C13.9 6.1 15.4 5 17.4 5c3.4 0 5.4 3.3 4 6.8C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
 			<span class="storekit-wishlist-button__text"><?php esc_html_e( 'Wishlist', 'store-kit' ); ?></span>
 		</button>
 		<?php
+		return (string) ob_get_clean();
 	}
 
 	/**
