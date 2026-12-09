@@ -199,3 +199,24 @@ test( 'S0011-AC9: the button label is Ukrainian', async ( { page } ) => {
 		/^Обране: /
 	);
 } );
+
+test( 'S0011-AC8: the wishlist script is deferred and makes no external requests', async ( {
+	page,
+} ) => {
+	await page.goto( '/product/demo-product-1/' );
+	const origin = new URL( page.url() ).origin;
+	const script = page.locator( 'script[src*="wishlist.js"]' );
+	await expect( script ).toHaveAttribute( 'defer', /.*/ );
+
+	const external = [];
+	page.on( 'request', ( request ) => {
+		const url = request.url();
+		if ( /wishlist|admin-ajax/.test( url ) && ! url.startsWith( origin ) ) {
+			external.push( url );
+		}
+	} );
+	await page.locator( button ).first().click();
+	await page.goto( '/wishlist/' );
+	await expect( page.locator( '.storekit-wishlist__item' ) ).toHaveCount( 1 );
+	expect( external ).toEqual( [] );
+} );
