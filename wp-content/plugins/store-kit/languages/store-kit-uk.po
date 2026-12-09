@@ -223,3 +223,21 @@ msgstr "Очистити історію"
 
 msgid "Recently viewed products"
 msgstr "Нещодавно переглянуті товари"
+
+msgid "Search products"
+msgstr "Пошук товарів"
+
+msgid "Search"
+msgstr "Пошук"
+
+msgid "See all results"
+msgstr "Усі результати"
+
+msgid "Products found: %s"
+msgstr "Знайдено товарів: %s"
+
+msgid "No products found."
+msgstr "Товарів не знайдено."
+
+msgid "Search suggestions"
+msgstr "Підказки пошуку"
