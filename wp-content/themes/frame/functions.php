@@ -15,6 +15,7 @@ defined( 'ABSPATH' ) || exit;
 function setup(): void {
 	load_theme_textdomain( 'frame', get_template_directory() . '/languages' );
 	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'storekit-wishlist' );
 	add_theme_support( 'woocommerce' );
 	add_theme_support( 'wc-product-gallery-slider' );
 	add_editor_style( 'assets/css/main.css' );
@@ -214,3 +215,36 @@ function inline_small_stylesheets( string $tag, string $handle, string $href ): 
 	return $tag;
 }
 add_filter( 'style_loader_tag', __NAMESPACE__ . '\inline_small_stylesheets', 10, 3 );
+
+/**
+ * Adds the wishlist counter in front of the mini cart in the header.
+ *
+ * @param string $content Mini cart block HTML.
+ * @return string
+ */
+function add_wishlist_counter( string $content ): string {
+	if ( ! class_exists( '\StoreKit\Wishlist' ) ) {
+		return $content;
+	}
+	return \StoreKit\Wishlist::counter( 'frame-wishlist' ) . $content;
+}
+add_filter( 'render_block_woocommerce/mini-cart', __NAMESPACE__ . '\add_wishlist_counter', 20 );
+
+/**
+ * Adds the wishlist button after the product button and after the add-to-cart form.
+ *
+ * @param string    $content  Block HTML.
+ * @param array     $block    Parsed block.
+ * @param \WP_Block $instance Block instance, which knows the product of the loop.
+ * @return string
+ */
+function add_wishlist_button( string $content, array $block, \WP_Block $instance ): string {
+	if ( ! class_exists( '\StoreKit\Wishlist' ) ) {
+		return $content;
+	}
+	$post_id = (int) ( $instance->context['postId'] ?? get_the_ID() );
+	$product = $post_id ? wc_get_product( $post_id ) : false;
+	return $product instanceof \WC_Product ? $content . \StoreKit\Wishlist::button( $product ) : $content;
+}
+add_filter( 'render_block_woocommerce/product-button', __NAMESPACE__ . '\add_wishlist_button', 20, 3 );
+add_filter( 'render_block_woocommerce/add-to-cart-form', __NAMESPACE__ . '\add_wishlist_button', 20, 3 );
