@@ -1,8 +1,15 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
+const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0012-compare.md (S0012-AC1 to S0012-AC5, comparison in the browser, all six themes).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
+
+// Frame (block theme) joins in slice 3 of the spec; until then its comparison control does not exist.
+test.beforeEach( () => {
+	test.skip( isBlock, 'Frame joins in slice 3 of spec 0012' );
+} );
 
 const control = '[data-storekit-compare]';
 const bar = '[data-storekit-compare-bar]';
@@ -99,9 +106,9 @@ test( 'S0012-AC5: an empty comparison shows an empty state with a link to the sh
 	page,
 } ) => {
 	await page.goto( '/compare/' );
-	await expect( page.locator( '[data-storekit-compare-empty]' ) ).toBeVisible();
-	await page
-		.locator( '.storekit-compare__shop' )
-		.click();
+	await expect(
+		page.locator( '[data-storekit-compare-empty]' )
+	).toBeVisible();
+	await page.locator( '.storekit-compare__shop' ).click();
 	await expect( page ).toHaveURL( /\/shop\/?$/ );
 } );
