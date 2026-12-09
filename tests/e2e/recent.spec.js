@@ -1,15 +1,9 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
-const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0014-recently-viewed.md (S0014-AC1 to S0014-AC5, history in the browser).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
-
-// Frame (block theme) joins in slice 3 of the spec; until then it has no row.
-test.beforeEach( () => {
-	test.skip( isBlock, 'Frame joins in slice 3 of spec 0014' );
-} );
 
 const section = '[data-storekit-recent]';
 const cards = '.storekit-recent__item';
@@ -158,4 +152,51 @@ test( 'S0014-AC7: the product page with eight cards has no horizontal scroll at 
 		return box ? box.scrollWidth - box.clientWidth : -1;
 	} );
 	expect( inner ).toBeGreaterThan( 0 );
+} );
+
+test( 'S0014-AC8: no cookie is set, nothing external is requested and the script is deferred', async ( {
+	page,
+	context,
+	baseURL,
+} ) => {
+	const external = [];
+	const origin = new URL( baseURL || 'http://localhost' ).origin;
+	page.on( 'request', ( request ) => {
+		const url = request.url();
+		if ( ! url.startsWith( origin ) && ! /^(data|blob):/.test( url ) ) {
+			external.push( url );
+		}
+	} );
+	await visit( page, 1 );
+	await visit( page, 2 );
+	await expect( page.locator( cards ) ).toHaveCount( 1 );
+	await expect( page.locator( 'script[src*="recent.js"]' ) ).toHaveAttribute(
+		'defer',
+		/.*/
+	);
+	await expect( page.locator( 'head script[src*="recent.js"]' ) ).toHaveCount(
+		0
+	);
+	const names = ( await context.cookies() ).map( ( cookie ) => cookie.name );
+	expect(
+		names.filter( ( name ) => /recent|storekit/i.test( name ) )
+	).toEqual( [] );
+	expect( external ).toEqual( [] );
+} );
+
+test( 'S0014-AC9: the heading and the clear button are Ukrainian in the Ukrainian locale', async ( {
+	page,
+} ) => {
+	await visit( page, 1 );
+	await visit( page, 2 );
+	await expect( page.locator( '.storekit-recent__title' ) ).toHaveText(
+		'Нещодавно переглянуті'
+	);
+	await expect( page.locator( '.storekit-recent__clear' ) ).toHaveText(
+		'Очистити історію'
+	);
+	await expect( page.locator( '.storekit-recent__scroll' ) ).toHaveAttribute(
+		'aria-label',
+		'Нещодавно переглянуті товари'
+	);
 } );
