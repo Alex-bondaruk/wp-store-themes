@@ -214,3 +214,12 @@ msgstr "Ціна до %s"
 
 msgid "No products match these filters."
 msgstr "Жоден товар не відповідає цим фільтрам."
+
+msgid "Recently viewed"
+msgstr "Нещодавно переглянуті"
+
+msgid "Clear history"
+msgstr "Очистити історію"
+
+msgid "Recently viewed products"
+msgstr "Нещодавно переглянуті товари"
