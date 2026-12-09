@@ -86,7 +86,7 @@ requests for guests. Gates: Lighthouse thresholds from `lighthouserc.json` stay 
 ## Slices
 1. Done: spec approved; plugin class, script, shortcode, page seed, tests for AC1 to AC4 on Pure.
 2. Done: logged-in storage, privacy exporter and eraser, AC5 (demo customer `demo-customer` in `scripts/seed-demo.php`).
-3. Styles and header counter for volt, folio, mart, norm; accessibility and layout tests (AC6, AC7).
+3. Done: styles and header counter for volt, folio, mart, norm; accessibility and layout tests (AC6, AC7).
 4. Frame (pattern, render filter), Ukrainian strings, performance check (AC8, AC9), gallery refresh.
 
 ## Change log
