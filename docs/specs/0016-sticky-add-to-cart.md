@@ -1,8 +1,9 @@
 # Spec 0016: Sticky add-to-cart bar
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-09
+- Approved: 2026-12-10 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0014 (recently viewed: same opt-in pattern), spec 0010 (Frame block theme), ADR 0004 (no external
   requests)
 
@@ -89,3 +90,4 @@ adds no layout shift. Lighthouse thresholds stay met.
 
 ## Change log
 - 2026-12-09: drafted.
+- 2026-12-10: approved by the owner with the three recommendations. Slice 1 also adds a variable and a sold-out demo product to the seed (names outside "Demo product N") and resets demo stock on every seed run.
