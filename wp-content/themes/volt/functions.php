@@ -18,6 +18,7 @@ function setup(): void {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'html5', array( 'search-form', 'comment-list', 'comment-form', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support( 'storekit-wishlist' );
+	add_theme_support( 'storekit-compare' );
 	add_theme_support( 'woocommerce' );
 	add_theme_support( 'wc-product-gallery-slider' );
 
