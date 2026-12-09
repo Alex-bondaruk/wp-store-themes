@@ -1203,3 +1203,121 @@ h4 {
 	align-items: center;
 	min-height: 44px;
 }
+
+/* Catalog filters (spec 0013): panel, groups, active filters */
+.storekit-filters {
+	margin-bottom: 24px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--medium);
+}
+
+.storekit-filters__summary {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 16px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.storekit-filters__form,
+.storekit-filters__active {
+	padding: 0 16px 16px;
+}
+
+.storekit-filters__form {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	align-items: start;
+}
+
+.storekit-filters__group {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.storekit-filters__group legend {
+	margin-bottom: 4px;
+	padding: 0;
+	font-weight: 600;
+}
+
+.storekit-filters__field {
+	display: grid;
+	gap: 4px;
+	margin-bottom: 8px;
+}
+
+.storekit-filters__field input {
+	min-height: 44px;
+	padding: 0 12px;
+	color: var(--wp--preset--color--ink);
+	font: inherit;
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.storekit-filters__option {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	min-height: 44px;
+}
+
+.storekit-filters__option input {
+	width: 20px;
+	height: 20px;
+	margin: 0;
+}
+
+.storekit-filters__apply {
+	min-height: 44px;
+	padding: 0 24px;
+	color: var(--wp--preset--color--base);
+	font: inherit;
+	background: var(--wp--preset--color--accent-dark);
+	border: 0;
+	border-radius: var(--wp--custom--radius--pill);
+	cursor: pointer;
+}
+
+.storekit-filters__active-title {
+	margin: 0 0 8px;
+	font-weight: 600;
+}
+
+.storekit-filters__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.storekit-filters__chip,
+.storekit-filters__clear {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--pill);
+	text-decoration: none;
+}
+
+.storekit-filters__clear {
+	border: 0;
+	text-decoration: underline;
+}
+
+.storekit-filters__none a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
