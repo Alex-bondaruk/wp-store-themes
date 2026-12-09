@@ -95,3 +95,35 @@ msgstr ""
 "Електронна пошта: %2$s\n"
 "\n"
 "%3$s"
+
+msgid "Wishlist"
+msgstr "Обране"
+
+msgid "Products"
+msgstr "Товари"
+
+msgid "Remove"
+msgstr "Видалити"
+
+msgid "Loading your wishlist…"
+msgstr "Завантаження обраного…"
+
+msgid "Your wishlist is empty."
+msgstr "Ваш список обраного порожній."
+
+msgid "Go to the shop"
+msgstr "Перейти до магазину"
+
+msgid "The wishlist needs JavaScript."
+msgstr "Для обраного потрібен JavaScript."
+
+msgid "The wishlist could not be loaded. Please try again."
+msgstr "Не вдалося завантажити обране. Спробуйте ще раз."
+
+#, php-format
+msgid "Remove %s from the wishlist"
+msgstr "Видалити %s з обраного"
+
+#, php-format
+msgid "Wishlist: %s"
+msgstr "Обране: %s"

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T14:34:00+00:00\n"
+"POT-Creation-Date: 2026-12-09T09:45:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: store-kit\n"
@@ -101,4 +101,54 @@ msgstr ""
 
 #: includes/class-settings.php:82
 msgid "Facebook URL"
+msgstr ""
+
+#: includes/class-wishlist.php:87
+#: includes/class-wishlist.php:101
+#: includes/class-wishlist.php:124
+#: includes/class-wishlist.php:244
+#: includes/class-wishlist.php:265
+msgid "Wishlist"
+msgstr ""
+
+#: includes/class-wishlist.php:128
+msgid "Products"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/class-wishlist.php:242
+#, php-format
+msgid "Wishlist: %s"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/class-wishlist.php:300
+#, php-format
+msgid "Remove %s from the wishlist"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/class-wishlist.php:301
+msgid "Remove"
+msgstr ""
+
+#: includes/class-wishlist.php:302
+#: includes/class-wishlist.php:304
+msgid "Loading your wishlist…"
+msgstr ""
+
+#: includes/class-wishlist.php:303
+msgid "The wishlist could not be loaded. Please try again."
+msgstr ""
+
+#: includes/class-wishlist.php:307
+msgid "Your wishlist is empty."
+msgstr ""
+
+#: includes/class-wishlist.php:308
+msgid "Go to the shop"
+msgstr ""
+
+#: includes/class-wishlist.php:310
+msgid "The wishlist needs JavaScript."
 msgstr ""
