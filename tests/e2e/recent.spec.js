@@ -1,16 +1,14 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
-const { prefix } = require( './theme' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
+const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0014-recently-viewed.md (S0014-AC1 to S0014-AC5, history in the browser).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
 
-// The other themes opt in with their own slice of the spec; until then they have no section.
+// Frame (block theme) joins in slice 3 of the spec; until then it has no row.
 test.beforeEach( () => {
-	test.skip(
-		prefix !== 'pure',
-		'Only Pure has the row so far (slice 1 of spec 0014)'
-	);
+	test.skip( isBlock, 'Frame joins in slice 3 of spec 0014' );
 } );
 
 const section = '[data-storekit-recent]';
@@ -106,4 +104,58 @@ test( 'S0014-AC1: "Clear history" empties the row and hides the section', async 
 	await page.locator( '[data-storekit-recent-clear]' ).click();
 	await expect( page.locator( section ) ).toBeHidden();
 	expect( await stored( page ) ).toHaveLength( 1 );
+} );
+
+async function fillHistory( page, count ) {
+	for ( let number = 1; number <= count; number++ ) {
+		await visit( page, number );
+	}
+}
+
+test( 'S0014-AC6: the product page with the row has no serious axe violations and 44px targets', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.setViewportSize( { width: 390, height: 900 } );
+	await fillHistory( page, 4 );
+	await expect( page.locator( cards ) ).toHaveCount( 3 );
+	const results = await new AxeBuilder( { page } ).analyze();
+	const serious = results.violations
+		.filter( ( v ) => [ 'serious', 'critical' ].includes( v.impact || '' ) )
+		.filter( ( v ) => JSON.stringify( v.nodes ).includes( 'storekit' ) )
+		.map( ( v ) => `${ v.id } (${ v.impact })` );
+	expect( serious ).toEqual( [] );
+	const small = await page.evaluate( () =>
+		Array.from(
+			document.querySelectorAll(
+				'.storekit-recent__link, .storekit-recent__clear'
+			)
+		)
+			.filter( ( el ) => {
+				const r = el.getBoundingClientRect();
+				return r.width > 0 && ( r.width < 44 || r.height < 44 );
+			} )
+			.map( ( el ) => el.className )
+	);
+	expect( small ).toEqual( [] );
+} );
+
+test( 'S0014-AC7: the product page with eight cards has no horizontal scroll at 390px', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 900 } );
+	await fillHistory( page, 9 );
+	await expect( page.locator( cards ) ).toHaveCount( 8 );
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth -
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBeLessThanOrEqual( 0 );
+	// The row scrolls inside its own container.
+	const inner = await page.evaluate( () => {
+		const box = document.querySelector( '.storekit-recent__scroll' );
+		return box ? box.scrollWidth - box.clientWidth : -1;
+	} );
+	expect( inner ).toBeGreaterThan( 0 );
 } );
