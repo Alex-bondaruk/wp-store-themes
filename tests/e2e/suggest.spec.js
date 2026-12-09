@@ -1,23 +1,31 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
-const { prefix } = require( './theme' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
+const { prefix, isBlock } = require( './theme' );
 
 // Spec: docs/specs/0015-search-suggestions.md (S0015-AC1 to S0015-AC5, ARIA combobox over the product search).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
 
-// The other themes get the field in their own slice of the spec.
+// Frame (block theme) joins in slice 3 of the spec; until then it has no suggestion field.
 test.beforeEach( () => {
-	test.skip(
-		prefix !== 'mart',
-		'Only Mart has the field so far (slice 1 of spec 0015)'
-	);
+	test.skip( isBlock, 'Frame joins in slice 3 of spec 0015' );
 } );
 
-const field = '.mart-header input[name="s"]';
-const options = '.mart-header [role="option"]';
+// Mart and Norm print the field in the header; Pure, Volt and Folio open it from the search icon.
+const hasPanel = [ 'pure', 'volt', 'folio' ].includes( prefix );
+const header = `.${ prefix }-header`;
+const field = `${ header } input[name="s"]`;
+const options = `${ header } [role="option"]`;
+
+async function openSearch( page ) {
+	await page.goto( '/' );
+	if ( hasPanel ) {
+		await page.locator( '[data-storekit-search-toggle]' ).click();
+	}
+}
 
 async function type( page, text ) {
-	await page.goto( '/' );
+	await openSearch( page );
 	await page.locator( field ).fill( '' );
 	await page.locator( field ).pressSequentially( text, { delay: 20 } );
 }
@@ -26,7 +34,7 @@ test( 'S0015-AC1: two characters show up to six products with image, name and pr
 	page,
 } ) => {
 	await type( page, 'dem' );
-	const products = page.locator( '.mart-header .storekit-suggest__product' );
+	const products = page.locator( `${ header } .storekit-suggest__product` );
 	await expect( products ).toHaveCount( 6 );
 	const first = products.first();
 	await expect( first.locator( 'img' ) ).toBeVisible();
@@ -53,7 +61,7 @@ test( 'S0015-AC2: one character sends no request and shows no list', async ( {
 	await page.waitForTimeout( 600 );
 	expect( requests ).toEqual( [] );
 	await expect(
-		page.locator( '.mart-header [data-storekit-suggest-panel]' )
+		page.locator( `${ header } [data-storekit-suggest-panel]` )
 	).toBeHidden();
 } );
 
@@ -84,12 +92,12 @@ test( 'S0015-AC4: a query that matches nothing shows a message and a link to all
 } ) => {
 	await type( page, 'zzzzqx' );
 	await expect(
-		page.locator( '.mart-header [data-storekit-suggest-none]' )
+		page.locator( `${ header } [data-storekit-suggest-none]` )
 	).toBeVisible();
 	await expect(
-		page.locator( '.mart-header .storekit-suggest__product' )
+		page.locator( `${ header } .storekit-suggest__product` )
 	).toHaveCount( 0 );
-	await page.locator( '.mart-header .storekit-suggest__all' ).click();
+	await page.locator( `${ header } .storekit-suggest__all` ).click();
 	await expect( page ).toHaveURL( /[?&]s=zzzzqx/ );
 } );
 
@@ -102,11 +110,71 @@ test( 'S0015-AC5: without JavaScript the form opens the normal results page', as
 		baseURL,
 	} );
 	const page = await context.newPage();
-	await page.goto( '/' );
-	await page.locator( field ).fill( 'demo' );
-	await page.locator( '.mart-header button[type="submit"]' ).click();
+	// The 404 page has the search form in its content, with or without JavaScript.
+	await page.goto( '/no-such-page/' );
+	await page.locator( 'main input[name="s"]' ).first().fill( 'demo' );
+	await page.locator( 'main button[type="submit"]' ).first().click();
 	await expect( page ).toHaveURL( /[?&]s=demo/ );
 	await expect( page ).toHaveURL( /post_type=product/ );
 	await expect( page.locator( 'body' ) ).toContainText( 'Demo product' );
+	if ( hasPanel ) {
+		// The header icon is still a plain link to the search page.
+		await page.goto( '/' );
+		await expect(
+			page.locator( '[data-storekit-search-toggle]' )
+		).toHaveAttribute( 'href', /s=/ );
+	}
 	await context.close();
+} );
+
+test( 'S0015-AC6: the open list has no serious axe violations, 44px targets and the combobox attributes', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.setViewportSize( { width: 390, height: 900 } );
+	await type( page, 'dem' );
+	await expect( page.locator( options ) ).toHaveCount( 7 );
+	const input = page.locator( field );
+	await expect( input ).toHaveAttribute( 'role', 'combobox' );
+	await expect( input ).toHaveAttribute( 'aria-expanded', 'true' );
+	await expect( input ).toHaveAttribute( 'aria-controls', /.+-list$/ );
+	await page.keyboard.press( 'ArrowDown' );
+	await expect( input ).toHaveAttribute( 'aria-activedescendant', /.+/ );
+	const results = await new AxeBuilder( { page } ).analyze();
+	const serious = results.violations
+		.filter( ( v ) => [ 'serious', 'critical' ].includes( v.impact || '' ) )
+		.filter( ( v ) => JSON.stringify( v.nodes ).includes( 'storekit' ) )
+		.map( ( v ) => `${ v.id } (${ v.impact })` );
+	expect( serious ).toEqual( [] );
+	const small = await page.evaluate(
+		( selector ) =>
+			Array.from( document.querySelectorAll( selector ) )
+				.filter( ( el ) => {
+					const r = el.getBoundingClientRect();
+					return r.width > 0 && ( r.width < 44 || r.height < 44 );
+				} )
+				.map( ( el ) => el.className ),
+		'.storekit-suggest__option, .storekit-suggest__field, .storekit-suggest__submit, [data-storekit-search-toggle]'
+	);
+	expect( small ).toEqual( [] );
+} );
+
+test( 'S0015-AC7: the open list stays inside the viewport at 390px with no horizontal scroll', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 900 } );
+	await type( page, 'dem' );
+	await expect( page.locator( options ) ).toHaveCount( 7 );
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth -
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBeLessThanOrEqual( 0 );
+	const box = await page
+		.locator( `${ header } [data-storekit-suggest-panel]` )
+		.boundingBox();
+	expect( box ).not.toBeNull();
+	expect( box ? box.x : 0 ).toBeGreaterThanOrEqual( 0 );
+	expect( box ? box.x + box.width : 0 ).toBeLessThanOrEqual( 390 );
 } );
