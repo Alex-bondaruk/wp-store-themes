@@ -242,13 +242,22 @@ class Filters {
 	}
 
 	/**
-	 * Tells the visitor that filters hide every product, with a way back.
+	 * Prints the no-results message where WooCommerce fires its classic hook.
 	 *
 	 * @return void
 	 */
 	public static function print_no_results(): void {
+		echo self::no_results(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in no_results().
+	}
+
+	/**
+	 * Tells the visitor that filters hide every product, with a way back; empty when no filter is set.
+	 *
+	 * @return string
+	 */
+	public static function no_results(): string {
 		if ( ! current_theme_supports( self::THEME_SUPPORT ) || ! self::is_filterable_page() || ! self::is_active( self::state() ) ) {
-			return;
+			return '';
 		}
 		$clear = self::url_for(
 			array(
@@ -258,10 +267,12 @@ class Filters {
 				'attrs' => array(),
 			)
 		);
+		ob_start();
 		?>
 		<p class="storekit-filters__none"><?php esc_html_e( 'No products match these filters.', 'store-kit' ); ?>
 			<a href="<?php echo esc_url( $clear ); ?>"><?php esc_html_e( 'Clear all filters', 'store-kit' ); ?></a></p>
 		<?php
+		return (string) ob_get_clean();
 	}
 
 	/**
