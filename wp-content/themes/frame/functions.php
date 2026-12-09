@@ -17,6 +17,7 @@ function setup(): void {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'storekit-wishlist' );
 	add_theme_support( 'storekit-compare' );
+	add_theme_support( 'storekit-filters' );
 	add_theme_support( 'woocommerce' );
 	add_theme_support( 'wc-product-gallery-slider' );
 	add_editor_style( 'assets/css/main.css' );
@@ -261,6 +262,9 @@ function drop_classic_control_hooks(): void {
 	remove_action( 'woocommerce_after_shop_loop_item', array( 'StoreKit\\Compare', 'render_button' ), 16 );
 	remove_action( 'woocommerce_single_product_summary', array( 'StoreKit\\Wishlist', 'render_button' ), 35 );
 	remove_action( 'woocommerce_single_product_summary', array( 'StoreKit\\Compare', 'render_button' ), 36 );
+	// The filter panel and its empty message are placed by the archive template and a block filter.
+	remove_action( 'woocommerce_before_shop_loop', array( 'StoreKit\\Filters', 'print_form' ), 5 );
+	remove_action( 'woocommerce_no_products_found', array( 'StoreKit\\Filters', 'print_no_results' ), 20 );
 }
 add_action( 'after_setup_theme', __NAMESPACE__ . '\drop_classic_control_hooks', 20 );
 
@@ -288,3 +292,14 @@ function add_compare_button( string $content, array $block, \WP_Block $instance 
 }
 add_filter( 'render_block_woocommerce/product-button', __NAMESPACE__ . '\add_compare_button', 21, 3 );
 add_filter( 'render_block_woocommerce/add-to-cart-form', __NAMESPACE__ . '\add_compare_button', 21, 3 );
+
+/**
+ * Adds the filters' "nothing matches" message to the product collection's empty state (spec 0013).
+ *
+ * @param string $content Block HTML.
+ * @return string
+ */
+function add_filters_no_results( string $content ): string {
+	return class_exists( '\StoreKit\Filters' ) ? $content . \StoreKit\Filters::no_results() : $content;
+}
+add_filter( 'render_block_woocommerce/product-collection-no-results', __NAMESPACE__ . '\add_filters_no_results' );
