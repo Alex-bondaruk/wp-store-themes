@@ -1,16 +1,10 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
-const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0013-catalog-filters.md (S0013-AC1 to S0013-AC5, GET form, all six themes).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh (global attributes memory, screen size, colour).
 // Demo products 1 to 12: memory is 8, 16, 32 GB in turn; prices are 100 x the number (sale prices on every third).
-
-// Frame (block theme) joins in slice 3 of the spec; until then it has no filter panel.
-test.beforeEach( () => {
-	test.skip( isBlock, 'Frame joins in slice 3 of spec 0013' );
-} );
 
 const panel = '[data-storekit-filters]';
 const products = 'ul.products > li, li.wc-block-product';
@@ -162,4 +156,69 @@ test( 'S0013-AC10: a filtered address carries noindex and the plain list does no
 	).not.toContain( 'noindex' );
 	await page.goto( '/shop/?max_price=300' );
 	expect( await robots() ).toContain( 'noindex' );
+} );
+
+test( 'S0013-AC8: the filter works without JavaScript, the script is deferred and nothing external is requested', async ( {
+	browser,
+	baseURL,
+} ) => {
+	const context = await browser.newContext( {
+		javaScriptEnabled: false,
+		baseURL,
+	} );
+	const plain = await context.newPage();
+	await plain.goto( '/shop/' );
+	await plain.locator( '.storekit-filters__summary' ).click();
+	await plain.locator( 'input[name="max_price"]' ).fill( '300' );
+	await plain.locator( '.storekit-filters__apply' ).click();
+	await expect( plain ).toHaveURL( /max_price=300/ );
+	await expect( plain.locator( '.storekit-filters__chip' ) ).toHaveCount( 1 );
+	await context.close();
+
+	const page = await ( await browser.newContext( { baseURL } ) ).newPage();
+	const external = [];
+	const origin = new URL( baseURL || 'http://localhost' ).origin;
+	page.on( 'request', ( request ) => {
+		const url = request.url();
+		if ( ! url.startsWith( origin ) && ! /^(data|blob):/.test( url ) ) {
+			external.push( url );
+		}
+	} );
+	await page.goto( '/shop/?max_price=500' );
+	await expect( page.locator( 'script[src*="filters.js"]' ) ).toHaveAttribute(
+		'defer',
+		/.*/
+	);
+	await expect(
+		page.locator( 'head script[src*="filters.js"]' )
+	).toHaveCount( 0 );
+	expect( external ).toEqual( [] );
+} );
+
+test( 'S0013-AC9: the filter labels and messages are Ukrainian in the Ukrainian locale', async ( {
+	page,
+} ) => {
+	await openShop(
+		page,
+		'?max_price=500&filter_memory=16-gb&query_type_memory=or'
+	);
+	await expect( page.locator( '.storekit-filters__summary' ) ).toHaveText(
+		'Фільтри'
+	);
+	await expect( page.locator( '.storekit-filters__apply' ) ).toHaveText(
+		'Застосувати фільтри'
+	);
+	await expect( page.locator( '.storekit-filters__clear' ) ).toHaveText(
+		'Очистити всі фільтри'
+	);
+	await expect(
+		page.locator( '.storekit-filters__form legend', { hasText: 'Ціна' } )
+	).toBeVisible();
+	await expect(
+		page.locator( '.storekit-filters__chip' ).first()
+	).toContainText( 'Ціна до' );
+	await page.goto( '/shop/?min_price=999999' );
+	await expect( page.locator( '.storekit-filters__none' ) ).toContainText(
+		'Жоден товар не відповідає цим фільтрам.'
+	);
 } );
