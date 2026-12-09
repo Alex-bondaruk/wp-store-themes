@@ -15,18 +15,7 @@
 		if ( config.loggedIn ) {
 			return ( config.ids || [] ).slice();
 		}
-		try {
-			const list = JSON.parse(
-				window.localStorage.getItem( KEY ) || '[]'
-			);
-			return Array.isArray( list )
-				? list.filter( function ( id ) {
-						return Number.isInteger( id ) && id > 0;
-					} )
-				: [];
-		} catch {
-			return [];
-		}
+		return window.storekitStore.read( KEY );
 	}
 
 	function write( list ) {
@@ -42,11 +31,7 @@
 			} );
 			return;
 		}
-		try {
-			window.localStorage.setItem( KEY, JSON.stringify( list ) );
-		} catch {
-			// Storage is blocked (private mode): the list lasts for this page only.
-		}
+		window.storekitStore.write( KEY, list );
 	}
 
 	let ids = read();

@@ -189,10 +189,20 @@ class Wishlist {
 	 */
 	private static function enqueue(): void {
 		static $configured = false;
+		wp_register_script(
+			'storekit-store',
+			plugins_url( 'assets/js/store.js', dirname( __DIR__ ) . '/store-kit.php' ),
+			array(),
+			VERSION,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 		wp_enqueue_script(
 			self::HANDLE,
 			plugins_url( 'assets/js/wishlist.js', dirname( __DIR__ ) . '/store-kit.php' ),
-			array(),
+			array( 'storekit-store' ),
 			VERSION,
 			array(
 				'strategy'  => 'defer',
