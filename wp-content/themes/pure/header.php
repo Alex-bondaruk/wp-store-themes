@@ -61,6 +61,10 @@ $pure_cart_count = cart_count();
 				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'pure' ); ?></span>
 			</a>
 
+			<?php if ( class_exists( '\StoreKit\Wishlist' ) ) : ?>
+				<?php echo \StoreKit\Wishlist::counter( 'pure-header__action pure-wishlist' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside the plugin. ?>
+			<?php endif; ?>
+
 			<?php if ( function_exists( 'WC' ) ) : ?>
 				<a class="pure-header__action pure-cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
 					<?php icon( 'bag' ); ?>
