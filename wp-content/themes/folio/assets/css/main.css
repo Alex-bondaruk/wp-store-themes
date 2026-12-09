@@ -1404,3 +1404,72 @@ h4 {
 	align-items: center;
 	min-height: 44px;
 }
+
+/* Recently viewed (spec 0014): row of cards under the product */
+.storekit-recent {
+	margin-top: 48px;
+}
+
+.storekit-recent[hidden] {
+	display: none;
+}
+
+.storekit-recent__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+.storekit-recent__title {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--large);
+}
+
+.storekit-recent__clear {
+	min-height: 44px;
+	padding: 0 12px;
+	color: var(--wp--preset--color--muted);
+	font: inherit;
+	background: transparent;
+	border: 0;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.storekit-recent__scroll {
+	position: relative; /* keeps absolutely positioned content inside the scroll box */
+	overflow-x: auto;
+}
+
+.storekit-recent__list {
+	display: flex;
+	gap: 16px;
+	margin: 0;
+	padding: 0 0 8px;
+	list-style: none;
+}
+
+.storekit-recent__item {
+	flex: 0 0 160px;
+}
+
+.storekit-recent__image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-bottom: 8px;
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.storekit-recent__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+
+.storekit-recent__price {
+	margin: 0;
+}
