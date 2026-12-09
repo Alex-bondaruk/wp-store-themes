@@ -8,7 +8,13 @@
 	const KEY = 'storekit_wishlist';
 	const MAX = 50;
 
+	// Logged-in customers keep the list on the server; guests keep it in the browser.
+	const config = window.storekitWishlist || {};
+
 	function read() {
+		if ( config.loggedIn ) {
+			return ( config.ids || [] ).slice();
+		}
 		try {
 			const list = JSON.parse(
 				window.localStorage.getItem( KEY ) || '[]'
@@ -24,6 +30,18 @@
 	}
 
 	function write( list ) {
+		if ( config.loggedIn ) {
+			const body = new window.FormData();
+			body.append( 'action', config.action );
+			body.append( 'nonce', config.nonce );
+			body.append( 'ids', list.join( ',' ) );
+			window.fetch( config.ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				body,
+			} );
+			return;
+		}
 		try {
 			window.localStorage.setItem( KEY, JSON.stringify( list ) );
 		} catch {

@@ -23,6 +23,10 @@ class Wishlist {
 	/** A theme opts in with add_theme_support( 'storekit-wishlist' ) once it styles the button and the page. */
 	public const THEME_SUPPORT = 'storekit-wishlist';
 
+	public const META_KEY    = 'storekit_wishlist';
+	public const AJAX_ACTION = 'storekit_wishlist_save';
+	public const NONCE       = 'storekit_wishlist';
+
 	/**
 	 * Registers the shortcode, the product button hooks and the REST route.
 	 *
@@ -33,6 +37,126 @@ class Wishlist {
 		add_action( 'woocommerce_after_shop_loop_item', array( self::class, 'render_button' ), 15 );
 		add_action( 'woocommerce_single_product_summary', array( self::class, 'render_button' ), 35 );
 		add_action( 'rest_api_init', array( self::class, 'register_route' ) );
+		add_action( 'wp_ajax_' . self::AJAX_ACTION, array( self::class, 'handle_save' ) );
+		add_filter( 'wp_privacy_personal_data_exporters', array( self::class, 'register_exporter' ) );
+		add_filter( 'wp_privacy_personal_data_erasers', array( self::class, 'register_eraser' ) );
+	}
+
+	/**
+	 * Product IDs saved for a customer.
+	 *
+	 * @param int $user_id User ID.
+	 * @return int[]
+	 */
+	public static function user_ids( int $user_id ): array {
+		$saved = get_user_meta( $user_id, self::META_KEY, true );
+		return self::parse_ids( is_array( $saved ) ? implode( ',', $saved ) : '' );
+	}
+
+	/**
+	 * Saves the list of the logged-in customer. Only IDs of published products are kept.
+	 *
+	 * @return void
+	 */
+	public static function handle_save(): void {
+		check_ajax_referer( self::NONCE, 'nonce' );
+		$user_id = get_current_user_id();
+		if ( ! $user_id ) {
+			wp_send_json_error( null, 403 );
+		}
+		// The nonce was checked above.
+		$raw = isset( $_POST['ids'] ) ? sanitize_text_field( wp_unslash( $_POST['ids'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$ids = array();
+		foreach ( self::parse_ids( $raw ) as $id ) {
+			if ( 'product' === get_post_type( $id ) && 'publish' === get_post_status( $id ) ) {
+				$ids[] = $id;
+			}
+		}
+		update_user_meta( $user_id, self::META_KEY, $ids );
+		wp_send_json_success( array( 'ids' => $ids ) );
+	}
+
+	/**
+	 * Adds the wishlist to the personal data export.
+	 *
+	 * @param array<string, mixed> $exporters Registered exporters.
+	 * @return array<string, mixed>
+	 */
+	public static function register_exporter( array $exporters ): array {
+		$exporters['store-kit-wishlist'] = array(
+			'exporter_friendly_name' => __( 'Wishlist', 'store-kit' ),
+			'callback'               => array( self::class, 'export_data' ),
+		);
+		return $exporters;
+	}
+
+	/**
+	 * Adds the wishlist to the personal data eraser.
+	 *
+	 * @param array<string, mixed> $erasers Registered erasers.
+	 * @return array<string, mixed>
+	 */
+	public static function register_eraser( array $erasers ): array {
+		$erasers['store-kit-wishlist'] = array(
+			'eraser_friendly_name' => __( 'Wishlist', 'store-kit' ),
+			'callback'             => array( self::class, 'erase_data' ),
+		);
+		return $erasers;
+	}
+
+	/**
+	 * Personal data export callback.
+	 *
+	 * @param string $email Customer email address.
+	 * @return array{data: array<int, array<string, mixed>>, done: bool}
+	 */
+	public static function export_data( string $email ): array {
+		$user = get_user_by( 'email', $email );
+		$data = array();
+		if ( $user ) {
+			$titles = array();
+			foreach ( self::user_ids( (int) $user->ID ) as $id ) {
+				$titles[] = get_the_title( $id );
+			}
+			if ( $titles ) {
+				$data[] = array(
+					'group_id'    => 'storekit-wishlist',
+					'group_label' => __( 'Wishlist', 'store-kit' ),
+					'item_id'     => 'storekit-wishlist-' . $user->ID,
+					'data'        => array(
+						array(
+							'name'  => __( 'Products', 'store-kit' ),
+							'value' => implode( ', ', $titles ),
+						),
+					),
+				);
+			}
+		}
+		return array(
+			'data' => $data,
+			'done' => true,
+		);
+	}
+
+	/**
+	 * Personal data eraser callback.
+	 *
+	 * @param string $email Customer email address.
+	 * @return array{items_removed: bool, items_retained: bool, messages: string[], done: bool}
+	 */
+	public static function erase_data( string $email ): array {
+		$user    = get_user_by( 'email', $email );
+		$removed = false;
+		if ( $user && self::user_ids( (int) $user->ID ) ) {
+			delete_user_meta( $user->ID, self::META_KEY );
+			$removed = true;
+		}
+		return array(
+			'items_removed'  => $removed,
+			'items_retained' => false,
+			'messages'       => array(),
+			'done'           => true,
+		);
 	}
 
 	/**
@@ -64,6 +188,7 @@ class Wishlist {
 	 * @return void
 	 */
 	private static function enqueue(): void {
+		static $configured = false;
 		wp_enqueue_script(
 			self::HANDLE,
 			plugins_url( 'assets/js/wishlist.js', dirname( __DIR__ ) . '/store-kit.php' ),
@@ -74,6 +199,18 @@ class Wishlist {
 				'in_footer' => true,
 			)
 		);
+		if ( $configured ) {
+			return;
+		}
+		$configured = true;
+		$config     = array( 'loggedIn' => is_user_logged_in() );
+		if ( $config['loggedIn'] ) {
+			$config['ids']     = self::user_ids( get_current_user_id() );
+			$config['ajaxUrl'] = admin_url( 'admin-ajax.php' );
+			$config['action']  = self::AJAX_ACTION;
+			$config['nonce']   = wp_create_nonce( self::NONCE );
+		}
+		wp_add_inline_script( self::HANDLE, 'window.storekitWishlist = ' . wp_json_encode( $config ) . ';', 'before' );
 	}
 
 	/**
