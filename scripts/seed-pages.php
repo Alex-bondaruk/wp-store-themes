@@ -44,6 +44,7 @@ $titles = array(
 	'privacy'  => array( 'en' => 'Privacy policy', 'uk' => 'Політика конфіденційності' ),
 	'terms'    => array( 'en' => 'Terms and conditions', 'uk' => 'Умови користування' ),
 	'blog'     => array( 'en' => 'Blog', 'uk' => 'Блог' ),
+	'wishlist' => array( 'en' => 'Wishlist', 'uk' => 'Обране' ),
 );
 $patterns = array(
 	'home'     => array( 'home-hero', 'home-picks', 'home-highlights' ),
@@ -55,10 +56,13 @@ $patterns = array(
 	'privacy'  => array( 'legal-privacy' ),
 	'terms'    => array( 'legal-terms' ),
 	'blog'     => array(),
+	'wishlist' => array(),
 );
+// Pages whose content is a plugin shortcode (spec 0011).
+$shortcodes = array( 'wishlist' => '[storekit_wishlist]' );
 $menus = array(
 	'primary'        => array( 'Main menu', array( array( 'Shop', 'Магазин', '/shop/' ), array( 'About', 'Про нас', 'about' ), array( 'Blog', 'Блог', 'blog' ), array( 'Contacts', 'Контакти', 'contacts' ) ) ),
-	'footer-shop'    => array( 'Footer: shop', array( array( 'All products', 'Усі товари', '/shop/' ), array( 'Cart', 'Кошик', '/cart/' ), array( 'My account', 'Мій обліковий запис', '/my-account/' ) ) ),
+	'footer-shop'    => array( 'Footer: shop', array( array( 'All products', 'Усі товари', '/shop/' ), array( 'Cart', 'Кошик', '/cart/' ), array( 'My account', 'Мій обліковий запис', '/my-account/' ), array( 'Wishlist', 'Обране', 'wishlist' ) ) ),
 	'footer-company' => array( 'Footer: company', array( array( 'About us', 'Про нас', 'about' ), array( 'Contacts', 'Контакти', 'contacts' ), array( 'Blog', 'Блог', 'blog' ) ) ),
 	'footer-help'    => array( 'Footer: help', array( array( 'Delivery and payment', 'Доставка й оплата', 'delivery' ), array( 'Returns', 'Повернення', 'returns' ), array( 'FAQ', 'Часті запитання', 'faq' ), array( 'Privacy policy', 'Політика конфіденційності', 'privacy' ), array( 'Terms and conditions', 'Умови користування', 'terms' ) ) ),
 );
@@ -142,6 +146,7 @@ foreach ( $langs as $lang => $locale ) {
 		foreach ( $patterns[ $key ] as $name ) {
 			$content .= seed_pattern( $registry, $theme, $name ) . "\n\n";
 		}
+		$content .= $shortcodes[ $key ] ?? '';
 		$ids[ $key ][ $lang ] = seed_item(
 			'page',
 			$key,
