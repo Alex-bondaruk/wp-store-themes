@@ -105,6 +105,7 @@ must be rechecked after WooCommerce updates.
 | Gallery scripts swap the main image | Late largest paint, layout shift | Disable slider, zoom, lightbox; print the image eagerly |
 | Classic WooCommerce stylesheets still load | Render-blocking CSS | Filter them out |
 | jQuery still required by WooCommerce | Render-blocking script | Defer `jquery-core` (the `jquery` alias cannot take a strategy) |
+| Plugin controls have no block hook, and the product template also fires the classic loop hooks | Wishlist and compare buttons appear twice on a card, or not at all on the block product page | Add the controls with `render_block` filters on the product button and add-to-cart form blocks, and remove the plugin's classic hooks (specs 0011 and 0012) |
 
 Not measured: how many of these patches the classic themes need. Pure passes the same gates, but its own workarounds were not compared line by line.
 

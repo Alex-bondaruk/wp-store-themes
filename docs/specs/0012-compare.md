@@ -1,6 +1,6 @@
 # Spec 0012: Product comparison
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-09
 - Approved: 2026-12-09 by the project owner (recommendations in the open questions accepted)
@@ -89,3 +89,4 @@ its table server-side from the IDs, so no extra data requests. Lighthouse thresh
 ## Change log
 - 2026-12-09: drafted.
 - 2026-12-09: approved by the owner.
+- 2026-12-09: implemented in three slices; the Ukrainian strings landed with slice 2. On Frame the controls come from `render_block` filters and the plugin's classic hooks are removed there, because the block product template fires them too (card got each control twice); recorded in `docs/comparison-classic-vs-block.md`.
