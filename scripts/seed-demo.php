@@ -28,6 +28,20 @@ foreach ( array( 'Новинки', 'Для дому', 'Аксесуари', 'П�
 	$category_ids[] = (int) ( is_array( $term ) ? $term['term_id'] : $term->term_id );
 }
 
+// Global product attributes. Taxonomies are registered by hand because WooCommerce reads them on `init`, which
+// has already run when this script starts.
+$attribute_taxonomies = array();
+foreach ( array( 'memory' => 'Memory', 'screen-size' => 'Screen size', 'colour' => 'Colour' ) as $slug => $label ) {
+	if ( ! wc_attribute_taxonomy_id_by_name( $slug ) ) {
+		wc_create_attribute( array( 'name' => $label, 'slug' => $slug, 'type' => 'select', 'order_by' => 'menu_order', 'has_archives' => false ) );
+	}
+	$taxonomy = wc_attribute_taxonomy_name( $slug );
+	if ( ! taxonomy_exists( $taxonomy ) ) {
+		register_taxonomy( $taxonomy, 'product', array( 'hierarchical' => false, 'show_ui' => false, 'query_var' => true, 'rewrite' => false ) );
+	}
+	$attribute_taxonomies[ $slug ] = $taxonomy;
+}
+
 $created = 0;
 for ( $i = 1; $i <= 12; $i++ ) {
 	$sku        = sprintf( 'DEMO-%03d', $i );
@@ -46,18 +60,22 @@ for ( $i = 1; $i <= 12; $i++ ) {
 	// Every third product is on sale; categories rotate. Set on every run so older demo products catch up.
 	$product->set_sale_price( 0 === $i % 3 ? (string) ( 80 * $i ) : '' );
 	$product->set_category_ids( array( $category_ids[ $i % 4 ] ) );
-	// Attributes give the comparison table content (spec 0012). Memory and screen size vary; colour repeats on purpose.
-	$specs = array(
-		'Memory'      => array( array( '8 GB', '16 GB', '32 GB' )[ $i % 3 ], 1 ),
-		'Screen size' => array( array( '13"', '15"', '17"' )[ $i % 3 ], 2 ),
-		'Colour'      => array( 'Black', 3 ),
+	// Global attributes (taxonomies pa_*): they give the comparison table content (spec 0012) and can be filtered
+	// (spec 0013). Memory and screen size vary; colour repeats on purpose.
+	$values = array(
+		'memory' => array( '8 GB', '16 GB', '32 GB' )[ $i % 3 ],
+		'screen-size' => array( '13"', '15"', '17"' )[ $i % 3 ],
+		'colour' => 'Black',
 	);
 	$attributes = array();
-	foreach ( $specs as $label => $spec ) {
+	$position   = 0;
+	foreach ( $attribute_taxonomies as $slug => $taxonomy ) {
+		$term = term_exists( $values[ $slug ], $taxonomy ) ? get_term_by( 'name', $values[ $slug ], $taxonomy ) : wp_insert_term( $values[ $slug ], $taxonomy );
 		$attribute = new WC_Product_Attribute();
-		$attribute->set_name( $label );
-		$attribute->set_options( array( $spec[0] ) );
-		$attribute->set_position( $spec[1] );
+		$attribute->set_id( wc_attribute_taxonomy_id_by_name( $taxonomy ) );
+		$attribute->set_name( $taxonomy );
+		$attribute->set_options( array( (int) ( is_array( $term ) ? $term['term_id'] : $term->term_id ) ) );
+		$attribute->set_position( $position++ );
 		$attribute->set_visible( true );
 		$attribute->set_variation( false );
 		$attributes[] = $attribute;
