@@ -1,15 +1,10 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
-const { prefix, isBlock } = require( './theme' );
+const { prefix } = require( './theme' );
 
 // Spec: docs/specs/0015-search-suggestions.md (S0015-AC1 to S0015-AC5, ARIA combobox over the product search).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
-
-// Frame (block theme) joins in slice 3 of the spec; until then it has no suggestion field.
-test.beforeEach( () => {
-	test.skip( isBlock, 'Frame joins in slice 3 of spec 0015' );
-} );
 
 // Mart and Norm print the field in the header; Pure, Volt and Folio open it from the search icon.
 const hasPanel = [ 'pure', 'volt', 'folio' ].includes( prefix );
@@ -110,10 +105,12 @@ test( 'S0015-AC5: without JavaScript the form opens the normal results page', as
 		baseURL,
 	} );
 	const page = await context.newPage();
-	// The 404 page has the search form in its content, with or without JavaScript.
-	await page.goto( '/no-such-page/' );
-	await page.locator( 'main input[name="s"]' ).first().fill( 'demo' );
-	await page.locator( 'main button[type="submit"]' ).first().click();
+	// Without JavaScript the header field is a plain form; the icon themes keep their panel closed, so they use
+	// the 404 page, whose search form is in the page content.
+	await page.goto( hasPanel ? '/no-such-page/' : '/' );
+	const scope = hasPanel ? 'main' : header;
+	await page.locator( `${ scope } input[name="s"]` ).first().fill( 'demo' );
+	await page.locator( `${ scope } button[type="submit"]` ).first().click();
 	await expect( page ).toHaveURL( /[?&]s=demo/ );
 	await expect( page ).toHaveURL( /post_type=product/ );
 	await expect( page.locator( 'body' ) ).toContainText( 'Demo product' );
@@ -177,4 +174,67 @@ test( 'S0015-AC7: the open list stays inside the viewport at 390px with no horiz
 	expect( box ).not.toBeNull();
 	expect( box ? box.x : 0 ).toBeGreaterThanOrEqual( 0 );
 	expect( box ? box.x + box.width : 0 ).toBeLessThanOrEqual( 390 );
+} );
+
+test( 'S0015-AC8: the only requests go to the site, earlier ones are cancelled and the script is deferred', async ( {
+	page,
+	baseURL,
+} ) => {
+	const origin = new URL( baseURL || 'http://localhost' ).origin;
+	const external = [];
+	const suggest = [];
+	let cancelled = 0;
+	page.on( 'request', ( request ) => {
+		const url = request.url();
+		if ( url.includes( 'search-suggestions' ) ) {
+			suggest.push( url );
+		}
+		if ( ! url.startsWith( origin ) && ! /^(data|blob):/.test( url ) ) {
+			external.push( url );
+		}
+	} );
+	page.on( 'requestfailed', ( request ) => {
+		if ( request.url().includes( 'search-suggestions' ) ) {
+			cancelled++;
+		}
+	} );
+	await page.route( '**/search-suggestions*', async ( route ) => {
+		await new Promise( ( resolve ) => setTimeout( resolve, 700 ) );
+		await route.continue().catch( () => {} );
+	} );
+	await openSearch( page );
+	await expect( page.locator( 'script[src*="suggest.js"]' ) ).toHaveAttribute(
+		'defer',
+		/.*/
+	);
+	await expect(
+		page.locator( 'head script[src*="suggest.js"]' )
+	).toHaveCount( 0 );
+	await page.locator( field ).pressSequentially( 'de', { delay: 20 } );
+	await page.waitForTimeout( 450 );
+	await page.locator( field ).pressSequentially( 'm', { delay: 20 } );
+	await expect( page.locator( options ) ).toHaveCount( 7, { timeout: 8000 } );
+	expect( suggest ).toHaveLength( 2 );
+	expect( cancelled ).toBe( 1 );
+	expect( external ).toEqual( [] );
+} );
+
+test( 'S0015-AC9: the labels and messages are Ukrainian in the Ukrainian locale', async ( {
+	page,
+} ) => {
+	await type( page, 'dem' );
+	await expect(
+		page.locator( `${ header } [role="listbox"]` )
+	).toHaveAttribute( 'aria-label', 'Підказки пошуку' );
+	await expect(
+		page.locator( `${ header } .storekit-suggest__all` )
+	).toHaveText( 'Усі результати' );
+	await expect(
+		page.locator( `${ header } [data-storekit-suggest-status]` )
+	).toHaveText( /Знайдено товарів: \d/ );
+	await page.locator( field ).fill( '' );
+	await page.locator( field ).pressSequentially( 'zzzzqx', { delay: 20 } );
+	await expect(
+		page.locator( `${ header } [data-storekit-suggest-none]` )
+	).toHaveText( 'Товарів не знайдено.' );
 } );
