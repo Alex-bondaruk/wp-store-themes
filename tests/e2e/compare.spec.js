@@ -1,15 +1,9 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
-const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0012-compare.md (S0012-AC1 to S0012-AC5, comparison in the browser, all six themes).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
-
-// Frame (block theme) joins in slice 3 of the spec; until then its comparison control does not exist.
-test.beforeEach( () => {
-	test.skip( isBlock, 'Frame joins in slice 3 of spec 0012' );
-} );
 
 const control = '[data-storekit-compare]';
 const bar = '[data-storekit-compare-bar]';
@@ -175,4 +169,68 @@ test( 'S0012-AC7: the Compare page with four products has no horizontal scroll a
 		return box ? box.scrollWidth - box.clientWidth : -1;
 	} );
 	expect( inner ).toBeGreaterThan( 0 );
+} );
+
+test( 'S0012-AC8: the compare script is deferred and makes no external requests', async ( {
+	page,
+} ) => {
+	await page.goto( '/shop/' );
+	const origin = new URL( page.url() ).origin;
+	const script = page.locator( 'script[src*="compare.js"]' );
+	await expect( script ).toHaveAttribute( 'defer', /.*/ );
+	// Nothing blocks rendering in the head (the script sits in the footer and is deferred).
+	await expect(
+		page.locator( 'head script[src*="compare.js"]' )
+	).toHaveCount( 0 );
+
+	const external = [];
+	page.on( 'request', ( request ) => {
+		if (
+			! request.url().startsWith( origin ) &&
+			! /^(data|blob):/.test( request.url() )
+		) {
+			external.push( request.url() );
+		}
+	} );
+	await addFromShop( page, 2 );
+	await page.locator( '[data-storekit-compare-link]' ).click();
+	await expect( page.locator( '.storekit-compare__table' ) ).toBeVisible();
+	expect( external ).toEqual( [] );
+} );
+
+test( 'S0012-AC9: the control, the bar and the Compare page speak Ukrainian in the Ukrainian locale', async ( {
+	page,
+} ) => {
+	// The empty state comes first: once a product is added, the page continues with the saved list.
+	await page.goto( '/compare/' );
+	await expect(
+		page.locator( '[data-storekit-compare-empty]' )
+	).toContainText( 'Ви ще не обрали товарів для порівняння.' );
+	await expect( page.locator( '.storekit-compare__shop' ) ).toHaveText(
+		'Перейти до магазину'
+	);
+	await page.goto( '/shop/' );
+	await expect( page.locator( control ).first() ).toHaveAttribute(
+		'aria-label',
+		/^Порівняти: /
+	);
+	await expect( page.locator( control ).first() ).toContainText(
+		'Порівняти'
+	);
+	await page.locator( control ).first().click();
+	await expect( page.locator( bar ) ).toContainText(
+		'Товарів для порівняння'
+	);
+	await page.goto( '/shop/' );
+	await page.locator( control ).nth( 1 ).click();
+	await page.goto( '/compare/' );
+	await expect(
+		page.locator( 'tbody th[scope="row"]', { hasText: 'Ціна' } )
+	).toBeVisible();
+	await expect(
+		page.locator( '[data-storekit-compare-diff]' )
+	).toBeVisible();
+	await expect( page.locator( '.storekit-compare__diff' ) ).toContainText(
+		'Показати лише відмінності'
+	);
 } );
