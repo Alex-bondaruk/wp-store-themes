@@ -27,6 +27,7 @@ class Filters {
 		add_action( 'template_redirect', array( self::class, 'clean_request' ) );
 		add_action( 'woocommerce_before_shop_loop', array( self::class, 'print_form' ), 5 );
 		add_action( 'woocommerce_no_products_found', array( self::class, 'print_no_results' ), 20 );
+		add_filter( 'wp_robots', array( self::class, 'robots' ) );
 	}
 
 	/**
@@ -214,6 +215,21 @@ class Filters {
 			wp_safe_redirect( self::url_for( $state ), 302 );
 			exit;
 		}
+	}
+
+	/**
+	 * Filtered lists are near-duplicates of the plain list: keep them out of search results.
+	 *
+	 * @param array<string, bool|string> $robots Robots directives.
+	 * @return array<string, bool|string>
+	 */
+	public static function robots( array $robots ): array {
+		if ( current_theme_supports( self::THEME_SUPPORT ) && self::is_filterable_page() && self::is_active( self::state() ) ) {
+			$robots['noindex'] = true;
+			$robots['follow']  = true;
+			unset( $robots['max-image-preview'] );
+		}
+		return $robots;
 	}
 
 	/**

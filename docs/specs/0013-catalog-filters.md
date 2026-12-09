@@ -48,6 +48,7 @@ a `noindex` hint.
 | S0013-AC7 | Given any theme at 390 px, when the shop is open with the filter panel expanded, then the page has no horizontal scroll | `tests/e2e/filters.spec.js` |
 | S0013-AC8 | Given a filtered address, when the page loads, then there are no external requests, no render-blocking script in the head, and the filter works with JavaScript disabled | `tests/e2e/filters.spec.js` |
 | S0013-AC9 | Given the Ukrainian locale, when the shop is open, then the filter labels and messages are Ukrainian | `tests/e2e/filters.spec.js` |
+| S0013-AC10 | Given a filtered address, when the page loads, then it carries a `noindex` robots hint, and the plain list does not | `tests/e2e/filters.spec.js` |
 
 ## Design and behaviour
 - The filter is a real `<form method="get">` inside a `<details>` panel with a visible summary "Filters"; it works
@@ -100,3 +101,4 @@ the catalog's last-modified time. No counts in the first version. Lighthouse thr
 ## Change log
 - 2026-12-09: drafted.
 - 2026-12-09: approved by the owner.
+- 2026-12-09: added S0013-AC10 (noindex on filtered results), which the approved risks section already asked for.
