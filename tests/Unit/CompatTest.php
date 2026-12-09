@@ -38,4 +38,10 @@ final class CompatTest extends TestCase {
 
 		$this->assertNotFalse( has_action( 'before_woocommerce_init' ) );
 	}
+
+	public function test_init_turns_avatars_off_so_no_request_goes_to_gravatar(): void {
+		Compat::init( '/plugin/store-kit.php' );
+
+		$this->assertNotFalse( has_filter( 'pre_option_show_avatars', '__return_zero' ) );
+	}
 }

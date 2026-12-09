@@ -21,6 +21,9 @@ class Compat {
 	 * @return void
 	 */
 	public static function init( string $plugin_file ): void {
+		// Review avatars come from Gravatar, a third-party service: every product page with a review would send the
+		// visitor's address to it. Avatars stay off in every theme (no external requests).
+		add_filter( 'pre_option_show_avatars', '__return_zero' );
 		add_action(
 			'before_woocommerce_init',
 			static function () use ( $plugin_file ): void {
