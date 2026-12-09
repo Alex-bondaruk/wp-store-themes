@@ -1,11 +1,9 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
-const { isBlock } = require( './theme' );
 
-// Spec: docs/specs/0011-wishlist.md (S0011-AC1 to S0011-AC4, first slice: classic themes, guest list in the browser).
-// Needs scripts/seed-pages.sh. The block theme joins in the last slice of the spec.
-test.skip( isBlock, 'Block theme joins in a later slice' );
+// Spec: docs/specs/0011-wishlist.md (S0011-AC1 to S0011-AC4, guest list in the browser, account list, all six themes).
+// Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
 
 const button = '.storekit-wishlist-button';
 const count = '[data-storekit-wishlist-count]';
@@ -179,4 +177,25 @@ test( 'S0011-AC7: the filled wishlist page has no horizontal scroll at 390px', a
 			document.documentElement.clientWidth
 	);
 	expect( overflow ).toBeLessThanOrEqual( 0 );
+} );
+
+test( 'S0011-AC9: the wishlist page speaks Ukrainian in the Ukrainian locale', async ( {
+	page,
+} ) => {
+	await page.goto( '/wishlist/' );
+	await expect( page.locator( 'html' ) ).toHaveAttribute( 'lang', 'uk' );
+	await expect(
+		page.locator( '[data-storekit-wishlist-empty]' )
+	).toContainText( 'Ваш список обраного порожній.' );
+	await expect( page.locator( '.storekit-wishlist__shop' ) ).toHaveText(
+		'Перейти до магазину'
+	);
+} );
+
+test( 'S0011-AC9: the button label is Ukrainian', async ( { page } ) => {
+	await page.goto( '/product/demo-product-1/' );
+	await expect( page.locator( button ).first() ).toHaveAttribute(
+		'aria-label',
+		/^Обране: /
+	);
 } );
