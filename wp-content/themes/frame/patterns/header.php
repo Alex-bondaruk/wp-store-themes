@@ -3,7 +3,7 @@
  * Title: Site header
  * Slug: frame/header
  * Inserter: no
- * Description: Logo, main menu, search and the mini cart.
+ * Description: Logo, main menu, the mini cart and a search row with product suggestions.
  *
  * @package Frame
  */
@@ -21,5 +21,9 @@
 <!-- /wp:navigation -->
 
 <!-- wp:woocommerce/mini-cart {"onCartClickBehaviour":"navigate_to_cart_page"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"frame-header__search","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide frame-header__search"></div>
 <!-- /wp:group --></header>
 <!-- /wp:group -->

@@ -19,6 +19,7 @@ function setup(): void {
 	add_theme_support( 'storekit-compare' );
 	add_theme_support( 'storekit-filters' );
 	add_theme_support( 'storekit-recent' );
+	add_theme_support( 'storekit-search' );
 	add_theme_support( 'woocommerce' );
 	add_theme_support( 'wc-product-gallery-slider' );
 	add_editor_style( 'assets/css/main.css' );
@@ -306,3 +307,20 @@ function add_filters_no_results( string $content ): string {
 	return class_exists( '\StoreKit\Filters' ) ? $content . \StoreKit\Filters::no_results() : $content;
 }
 add_filter( 'render_block_woocommerce/product-collection-no-results', __NAMESPACE__ . '\add_filters_no_results' );
+
+/**
+ * Fills the empty search row of the header pattern with the suggestion form (spec 0015). Template parts do not run
+ * shortcodes, so a block filter places the form instead.
+ *
+ * @param string $content Block HTML.
+ * @param array  $block   Parsed block.
+ * @return string
+ */
+function fill_header_search( string $content, array $block ): string {
+	if ( 'frame-header__search' !== ( $block['attrs']['className'] ?? '' ) || ! class_exists( '\StoreKit\Suggest' ) ) {
+		return $content;
+	}
+	$form = \StoreKit\Suggest::form();
+	return '' === $form ? $content : (string) preg_replace( '#</div>\s*$#', $form . '</div>', $content );
+}
+add_filter( 'render_block_core/group', __NAMESPACE__ . '\fill_header_search', 10, 2 );
