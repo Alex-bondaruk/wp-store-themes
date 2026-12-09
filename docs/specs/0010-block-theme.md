@@ -70,4 +70,5 @@ Block themes load per-block CSS only for used blocks; this is measured, not assu
 1. Done: spec approved; skeleton theme, `theme.json`, header/footer parts, home template, seed support.
 2. Done: catalog, product, cart and checkout templates with WooCommerce Blocks; test adaptation.
 3. Done: remaining pages as patterns, blog and comments with core blocks, Ukrainian strings, gallery entry, CI matrix.
-4. Comparison document with measured numbers (`docs/comparison-classic-vs-block.md`); then set the spec to Implemented.
+4. Done: comparison document with measured numbers (`docs/comparison-classic-vs-block.md`). The spec becomes Implemented
+   once the owner confirms a green CI run with the `frame` jobs (S0010-AC8) and the Site Editor checklist (S0010-AC6).
