@@ -112,3 +112,67 @@ test( 'S0012-AC5: an empty comparison shows an empty state with a link to the sh
 	await page.locator( '.storekit-compare__shop' ).click();
 	await expect( page ).toHaveURL( /\/shop\/?$/ );
 } );
+
+test( 'S0012-AC6: the shop, product and a filled Compare page have no serious axe violations and 44px targets', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.setViewportSize( { width: 390, height: 900 } );
+	await addFromShop( page, 4 );
+	const compareUrl = await page
+		.locator( '[data-storekit-compare-link]' )
+		.getAttribute( 'href' );
+	for ( const path of [
+		'/shop/',
+		'/product/demo-product-1/',
+		compareUrl || '/compare/',
+	] ) {
+		await page.goto( path );
+		const results = await new AxeBuilder( { page } ).analyze();
+		const serious = results.violations
+			.filter( ( v ) =>
+				[ 'serious', 'critical' ].includes( v.impact || '' )
+			)
+			.filter(
+				( v ) =>
+					path.includes( 'compare' ) ||
+					JSON.stringify( v.nodes ).includes( 'storekit' )
+			)
+			.map( ( v ) => `${ v.id } (${ v.impact }) on ${ path }` );
+		expect( serious ).toEqual( [] );
+		const small = await page.evaluate( () =>
+			Array.from(
+				document.querySelectorAll(
+					'.storekit-compare-button, .storekit-compare-bar__link, .storekit-compare__remove, .storekit-compare__diff, .storekit-compare__shop'
+				)
+			)
+				.filter( ( el ) => {
+					const r = el.getBoundingClientRect();
+					return r.width > 0 && ( r.width < 44 || r.height < 44 );
+				} )
+				.map( ( el ) => el.className )
+		);
+		expect( small ).toEqual( [] );
+	}
+} );
+
+test( 'S0012-AC7: the Compare page with four products has no horizontal scroll at 390px', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 900 } );
+	await addFromShop( page, 4 );
+	await page.locator( '[data-storekit-compare-link]' ).click();
+	await expect( page.locator( '.storekit-compare__table' ) ).toBeVisible();
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth -
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBeLessThanOrEqual( 0 );
+	// The table scrolls inside its own container.
+	const inner = await page.evaluate( () => {
+		const box = document.querySelector( '.storekit-compare__scroll' );
+		return box ? box.scrollWidth - box.clientWidth : -1;
+	} );
+	expect( inner ).toBeGreaterThan( 0 );
+} );
