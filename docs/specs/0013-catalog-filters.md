@@ -1,8 +1,9 @@
 # Spec 0013: Catalog filters
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-09
+- Approved: 2026-12-09 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0012 (compare, the demo attributes), spec 0010 (block theme), `docs/pages.md`, ADR 0004 (no
   external requests)
 
@@ -50,7 +51,8 @@ a `noindex` hint.
 
 ## Design and behaviour
 - The filter is a real `<form method="get">` inside a `<details>` panel with a visible summary "Filters"; it works
-  without JavaScript. At wide widths the panel is shown open by default.
+  without JavaScript. At wide widths a tiny deferred script opens the panel; without it the panel is a closed
+  `<details>` that still works.
 - Groups are `<fieldset>` with a `<legend>`: price (two number inputs), categories, one group per filterable
   attribute (checkboxes). Every control has a visible label and is at least 44 px.
 - Active filters are a list of links ("remove"), each with an accessible name that says what it removes.
@@ -97,3 +99,4 @@ the catalog's last-modified time. No counts in the first version. Lighthouse thr
 
 ## Change log
 - 2026-12-09: drafted.
+- 2026-12-09: approved by the owner.
