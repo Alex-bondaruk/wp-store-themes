@@ -7,7 +7,8 @@
 
 namespace Volt\Theme;
 
-$volt_cart_count = cart_count();
+$volt_cart_count       = cart_count();
+$volt_has_search_panel = class_exists( '\StoreKit\Suggest' ) && current_theme_supports( 'storekit-search' );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -56,7 +57,7 @@ $volt_cart_count = cart_count();
 				</ul>
 			<?php endif; ?>
 
-			<a class="volt-header__action" href="<?php echo esc_url( home_url( '/?s=&post_type=product' ) ); ?>">
+			<a class="volt-header__action" href="<?php echo esc_url( home_url( '/?s=&post_type=product' ) ); ?>"<?php echo $volt_has_search_panel ? ' data-storekit-search-toggle="volt-search-panel"' : ''; ?>>
 				<?php icon( 'search' ); ?>
 				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'volt' ); ?></span>
 			</a>
@@ -79,5 +80,10 @@ $volt_cart_count = cart_count();
 			</button>
 		</div>
 	</div>
+	<?php if ( $volt_has_search_panel ) : ?>
+		<div id="volt-search-panel" class="volt-container volt-header__search" data-storekit-search-panel hidden>
+			<?php get_search_form(); ?>
+		</div>
+	<?php endif; ?>
 </header>
 <div id="content">
