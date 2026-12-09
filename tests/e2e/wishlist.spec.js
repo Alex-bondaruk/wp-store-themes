@@ -1,5 +1,6 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
 const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0011-wishlist.md (S0011-AC1 to S0011-AC4, first slice: classic themes, guest list in the browser).
@@ -116,4 +117,66 @@ test( 'S0011-AC5: a logged-in customer keeps the list in the account across brow
 	await two.locator( button ).first().click();
 	await cleared;
 	await second.close();
+} );
+
+test( 'S0011-AC6: the shop, product and a filled wishlist page have no serious axe violations and 44px targets', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.setViewportSize( { width: 390, height: 900 } );
+	await page.goto( '/product/demo-product-1/' );
+	await page.locator( button ).first().click();
+	for ( const path of [
+		'/shop/',
+		'/product/demo-product-1/',
+		'/wishlist/',
+	] ) {
+		await page.goto( path );
+		if ( path === '/wishlist/' ) {
+			await expect(
+				page.locator( '.storekit-wishlist__item' )
+			).toHaveCount( 1 );
+		}
+		const results = await new AxeBuilder( { page } ).analyze();
+		const serious = results.violations
+			.filter( ( v ) =>
+				[ 'serious', 'critical' ].includes( v.impact || '' )
+			)
+			.filter(
+				( v ) =>
+					path === '/wishlist/' ||
+					JSON.stringify( v.nodes ).includes( 'storekit' )
+			)
+			.map( ( v ) => `${ v.id } (${ v.impact }) on ${ path }` );
+		expect( serious ).toEqual( [] );
+		const small = await page.evaluate( () =>
+			Array.from(
+				document.querySelectorAll(
+					'.storekit-wishlist-button, .storekit-wishlist-count, .storekit-wishlist__add, .storekit-wishlist__remove'
+				)
+			)
+				.filter( ( el ) => {
+					const r = el.getBoundingClientRect();
+					return r.width > 0 && ( r.width < 44 || r.height < 44 );
+				} )
+				.map( ( el ) => el.className )
+		);
+		expect( small ).toEqual( [] );
+	}
+} );
+
+test( 'S0011-AC7: the filled wishlist page has no horizontal scroll at 390px', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 900 } );
+	await page.goto( '/product/demo-product-1/' );
+	await page.locator( button ).first().click();
+	await page.goto( '/wishlist/' );
+	await expect( page.locator( '.storekit-wishlist__item' ) ).toHaveCount( 1 );
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth -
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBeLessThanOrEqual( 0 );
 } );

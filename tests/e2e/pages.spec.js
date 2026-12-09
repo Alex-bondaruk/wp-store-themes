@@ -17,6 +17,7 @@ const pages = [
 	[ '/lorem-post-1/', `.${ prefix }-post` ],
 	[ '/cart/', `.${ prefix }-page__title, .woocommerce-cart` ],
 	[ '/my-account/', '.woocommerce-form-login' ],
+	[ '/wishlist/', '[data-storekit-wishlist-page]' ],
 ];
 
 for ( const [ path, marker ] of pages ) {
