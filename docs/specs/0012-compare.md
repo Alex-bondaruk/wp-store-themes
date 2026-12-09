@@ -1,8 +1,9 @@
 # Spec 0012: Product comparison
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-09
+- Approved: 2026-12-09 by the project owner (recommendations in the open questions accepted)
 - Related: `docs/pages.md` (compare listed as "later phase"), spec 0011 (wishlist, same plugin and the same storage
   approach), ADR 0004 (no external requests)
 
@@ -87,3 +88,4 @@ its table server-side from the IDs, so no extra data requests. Lighthouse thresh
 
 ## Change log
 - 2026-12-09: drafted.
+- 2026-12-09: approved by the owner.

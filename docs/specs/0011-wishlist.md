@@ -1,8 +1,9 @@
 # Spec 0011: Wishlist
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-09
+- Approved: 2026-12-09 by the project owner (recommendations in the open questions accepted)
 - Related: `docs/pages.md` (wishlist listed as "later phase"), spec 0012 (compare), ADR 0004 (no external requests),
   the `store-kit` plugin
 
@@ -88,3 +89,4 @@ requests for guests. Gates: Lighthouse thresholds from `lighthouserc.json` stay 
 
 ## Change log
 - 2026-12-09: drafted.
+- 2026-12-09: approved by the owner.
