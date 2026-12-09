@@ -61,6 +61,10 @@ $folio_cart_count = cart_count();
 				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'folio' ); ?></span>
 			</a>
 
+			<?php if ( class_exists( '\StoreKit\Wishlist' ) ) : ?>
+				<?php echo \StoreKit\Wishlist::counter( 'folio-header__action folio-wishlist' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside the plugin. ?>
+			<?php endif; ?>
+
 			<?php if ( function_exists( 'WC' ) ) : ?>
 				<a class="folio-header__action folio-cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
 					<?php icon( 'bag' ); ?>

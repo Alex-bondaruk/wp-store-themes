@@ -53,6 +53,10 @@ $mart_cart_count = cart_count();
 		<?php get_search_form(); ?>
 
 		<div class="mart-header__tools">
+			<?php if ( class_exists( '\StoreKit\Wishlist' ) ) : ?>
+				<?php echo \StoreKit\Wishlist::counter( 'mart-header__action mart-wishlist' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside the plugin. ?>
+			<?php endif; ?>
+
 			<?php if ( function_exists( 'WC' ) ) : ?>
 				<a class="mart-header__action" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">
 					<?php icon( 'user' ); ?>

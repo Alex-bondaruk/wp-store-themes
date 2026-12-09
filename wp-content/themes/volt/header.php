@@ -61,6 +61,10 @@ $volt_cart_count = cart_count();
 				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'volt' ); ?></span>
 			</a>
 
+			<?php if ( class_exists( '\StoreKit\Wishlist' ) ) : ?>
+				<?php echo \StoreKit\Wishlist::counter( 'volt-header__action volt-wishlist' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside the plugin. ?>
+			<?php endif; ?>
+
 			<?php if ( function_exists( 'WC' ) ) : ?>
 				<a class="volt-header__action volt-cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
 					<?php icon( 'bag' ); ?>

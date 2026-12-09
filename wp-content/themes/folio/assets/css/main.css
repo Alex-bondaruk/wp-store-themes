@@ -1058,3 +1058,108 @@ h4 {
 		padding-left: 8px;
 	}
 }
+
+/* Wishlist (spec 0011): header counter, product button, wishlist page */
+.folio-wishlist {
+	position: relative;
+}
+
+.storekit-wishlist-count__num {
+	position: absolute;
+	top: 4px;
+	right: 2px;
+	min-width: 18px;
+	padding: 0 5px;
+	color: var(--wp--preset--color--base);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 18px;
+	text-align: center;
+	background: var(--wp--preset--color--accent);
+	border-radius: var(--wp--custom--radius--pill);
+}
+
+.storekit-wishlist-count__num[data-count="0"] {
+	display: none;
+}
+
+.storekit-wishlist-button {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 16px;
+	color: var(--wp--preset--color--ink);
+	font: inherit;
+	font-size: var(--wp--preset--font-size--small);
+	background: transparent;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--pill);
+	cursor: pointer;
+}
+
+.storekit-wishlist-button:hover {
+	border-color: var(--wp--preset--color--accent);
+}
+
+.storekit-wishlist-button[aria-pressed="true"] {
+	color: var(--wp--preset--color--accent-dark);
+	border-color: var(--wp--preset--color--accent-dark);
+}
+
+.storekit-wishlist-button[aria-pressed="true"] svg path {
+	fill: currentcolor;
+}
+
+.storekit-wishlist__list {
+	display: grid;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.storekit-wishlist__item {
+	display: grid;
+	grid-template-columns: 96px 1fr;
+	gap: 16px;
+	padding: 16px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--medium);
+}
+
+.storekit-wishlist__image img {
+	display: block;
+	width: 96px;
+	height: auto;
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.storekit-wishlist__title {
+	margin: 0 0 4px;
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+.storekit-wishlist__price {
+	margin: 0 0 12px;
+}
+
+.storekit-wishlist__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+}
+
+.storekit-wishlist__remove {
+	min-height: 44px;
+	padding: 0 16px;
+	color: var(--wp--preset--color--muted);
+	font: inherit;
+	background: transparent;
+	border: 0;
+	text-decoration: underline;
+	cursor: pointer;
+}

@@ -66,6 +66,10 @@ $norm_cart_count = cart_count();
 		</nav>
 
 		<div class="norm-header__tools">
+			<?php if ( class_exists( '\StoreKit\Wishlist' ) ) : ?>
+				<?php echo \StoreKit\Wishlist::counter( 'norm-header__action norm-wishlist' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside the plugin. ?>
+			<?php endif; ?>
+
 			<?php if ( function_exists( 'WC' ) ) : ?>
 				<a class="norm-header__action" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">
 					<?php icon( 'user' ); ?>
