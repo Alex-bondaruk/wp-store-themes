@@ -1,8 +1,9 @@
 # Spec 0014: Recently viewed products
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-09
+- Approved: 2026-12-09 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0011 (wishlist: same storage module and the same product-data route), spec 0012 (compare), ADR 0004
   (no external requests)
 
@@ -47,6 +48,7 @@ dedicated page, showing the list on the cart page or the home page.
 - The row is a real list; cards are links. No carousel script: a horizontal scroll container on narrow screens
   that is focusable and has an accessible name, or a wrapping grid.
 - The current product is recorded on every product page view and excluded from its own row.
+- A "Clear history" button in the section empties the list and hides the row.
 - States: no history (nothing shown), loading (nothing shown, then the row), error (nothing shown).
 
 ## Data, hooks and interfaces
@@ -86,3 +88,4 @@ not empty. No layout shift: the section is hidden until it is filled. Lighthouse
 
 ## Change log
 - 2026-12-09: drafted.
+- 2026-12-09: approved by the owner; the row gets a "Clear history" button (open question 1).
