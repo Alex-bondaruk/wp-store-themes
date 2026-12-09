@@ -16,6 +16,7 @@ function setup(): void {
 	load_theme_textdomain( 'frame', get_template_directory() . '/languages' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'storekit-wishlist' );
+	add_theme_support( 'storekit-compare' );
 	add_theme_support( 'woocommerce' );
 	add_theme_support( 'wc-product-gallery-slider' );
 	add_editor_style( 'assets/css/main.css' );
@@ -248,3 +249,42 @@ function add_wishlist_button( string $content, array $block, \WP_Block $instance
 }
 add_filter( 'render_block_woocommerce/product-button', __NAMESPACE__ . '\add_wishlist_button', 20, 3 );
 add_filter( 'render_block_woocommerce/add-to-cart-form', __NAMESPACE__ . '\add_wishlist_button', 20, 3 );
+
+/**
+ * The block product template also fires the classic hooks the plugin uses, so a card would get each control
+ * twice. Frame places the card controls through the block filters instead; the add-to-cart form block covers the product page.
+ *
+ * @return void
+ */
+function drop_classic_control_hooks(): void {
+	remove_action( 'woocommerce_after_shop_loop_item', array( 'StoreKit\\Wishlist', 'render_button' ), 15 );
+	remove_action( 'woocommerce_after_shop_loop_item', array( 'StoreKit\\Compare', 'render_button' ), 16 );
+	remove_action( 'woocommerce_single_product_summary', array( 'StoreKit\\Wishlist', 'render_button' ), 35 );
+	remove_action( 'woocommerce_single_product_summary', array( 'StoreKit\\Compare', 'render_button' ), 36 );
+}
+add_action( 'after_setup_theme', __NAMESPACE__ . '\drop_classic_control_hooks', 20 );
+
+/**
+ * Adds the compare control after the wishlist button, on the same two blocks (spec 0012).
+ *
+ * @param string    $content  Block HTML.
+ * @param array     $block    Parsed block.
+ * @param \WP_Block $instance Block instance, which knows the product of the loop.
+ * @return string
+ */
+function add_compare_button( string $content, array $block, \WP_Block $instance ): string {
+	if ( ! class_exists( '\StoreKit\Compare' ) ) {
+		return $content;
+	}
+	static $done = array();
+	$post_id     = (int) ( $instance->context['postId'] ?? get_the_ID() );
+	$product     = $post_id ? wc_get_product( $post_id ) : false;
+	// Both blocks can render for one product (a card has a button and a form); one control is enough.
+	if ( ! $product instanceof \WC_Product || isset( $done[ $post_id ] ) ) {
+		return $content;
+	}
+	$done[ $post_id ] = true;
+	return $content . \StoreKit\Compare::button( $product );
+}
+add_filter( 'render_block_woocommerce/product-button', __NAMESPACE__ . '\add_compare_button', 21, 3 );
+add_filter( 'render_block_woocommerce/add-to-cart-form', __NAMESPACE__ . '\add_compare_button', 21, 3 );
