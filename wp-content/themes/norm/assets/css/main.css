@@ -1269,3 +1269,126 @@ h4 {
 	text-decoration: underline;
 	cursor: pointer;
 }
+
+/* Compare (spec 0012): product control, bar and table */
+.storekit-compare-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 16px;
+	color: var(--wp--preset--color--ink);
+	font: inherit;
+	font-size: var(--wp--preset--font-size--small);
+	background: transparent;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--pill);
+	cursor: pointer;
+}
+
+.storekit-compare-button:hover {
+	border-color: var(--wp--preset--color--accent);
+}
+
+.storekit-compare-button[aria-pressed="true"] {
+	color: var(--wp--preset--color--accent-dark);
+	border-color: var(--wp--preset--color--accent-dark);
+	font-weight: 600;
+}
+
+.storekit-compare-bar {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 50;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 16px;
+	background: var(--wp--preset--color--base);
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.storekit-compare-bar[hidden] {
+	display: none;
+}
+
+.storekit-compare-bar p {
+	margin: 0;
+}
+
+.storekit-compare-bar__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 20px;
+	color: var(--wp--preset--color--base);
+	background: var(--wp--preset--color--accent-dark);
+	border-radius: var(--wp--custom--radius--pill);
+	text-decoration: none;
+}
+
+.storekit-compare__diff {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	min-height: 44px;
+	margin-bottom: 8px;
+}
+
+.storekit-compare__scroll {
+	position: relative; /* contains the visually hidden table caption so it cannot widen the page */
+	overflow-x: auto;
+}
+
+.storekit-compare__table {
+	width: 100%;
+	min-width: 560px;
+	border-collapse: collapse;
+}
+
+.storekit-compare__table th,
+.storekit-compare__table td {
+	padding: 12px;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.storekit-compare__product {
+	min-width: 160px;
+}
+
+.storekit-compare__image img {
+	display: block;
+	width: 120px;
+	height: auto;
+	margin-bottom: 8px;
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.storekit-compare__title {
+	display: block;
+	margin-bottom: 8px;
+}
+
+.storekit-compare__remove {
+	min-height: 44px;
+	padding: 0 8px;
+	color: var(--wp--preset--color--muted);
+	font: inherit;
+	background: transparent;
+	border: 0;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.storekit-compare__shop {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
