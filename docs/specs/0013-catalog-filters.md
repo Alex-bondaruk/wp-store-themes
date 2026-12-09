@@ -1,6 +1,6 @@
 # Spec 0013: Catalog filters
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-09
 - Approved: 2026-12-09 by the project owner (recommendations in the open questions accepted)
@@ -101,4 +101,5 @@ the catalog's last-modified time. No counts in the first version. Lighthouse thr
 ## Change log
 - 2026-12-09: drafted.
 - 2026-12-09: approved by the owner.
+- 2026-12-09: implemented in three slices. On Frame the form is a shortcode block in `archive-product.html` (a Site Editor copy of the template needs the same block); recorded in `docs/comparison-classic-vs-block.md`.
 - 2026-12-09: added S0013-AC10 (noindex on filtered results), which the approved risks section already asked for.

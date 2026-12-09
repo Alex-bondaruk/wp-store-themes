@@ -106,6 +106,7 @@ must be rechecked after WooCommerce updates.
 | Classic WooCommerce stylesheets still load | Render-blocking CSS | Filter them out |
 | jQuery still required by WooCommerce | Render-blocking script | Defer `jquery-core` (the `jquery` alias cannot take a strategy) |
 | Plugin controls have no block hook, and the product template also fires the classic loop hooks | Wishlist and compare buttons appear twice on a card, or not at all on the block product page | Add the controls with `render_block` filters on the product button and add-to-cart form blocks, and remove the plugin's classic hooks (specs 0011 and 0012) |
+| A plugin form has no place in the block shop template | The classic `woocommerce_before_shop_loop` hook does not position it | Put a `[storekit_filters]` shortcode block into `archive-product.html`, drop the classic hooks and add the empty message with a block filter (spec 0013); a Site Editor copy of the template would need the same block |
 
 Not measured: how many of these patches the classic themes need. Pure passes the same gates, but its own workarounds were not compared line by line.
 
