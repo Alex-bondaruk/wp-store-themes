@@ -56,6 +56,8 @@ block theme uses it inside a pattern).
 - Guests: the list of product IDs in the browser (`localStorage`), a small deferred script, no cookie.
 - Logged in: user meta `storekit_wishlist` (array of product IDs), updated through an authenticated AJAX action.
 - Seed: `scripts/seed-pages.php` creates the Wishlist page (slug `wishlist`) and adds it to the footer menu.
+- A theme opts in with `add_theme_support( 'storekit-wishlist' )` once it styles the button and the page; until then
+  the plugin prints no button and no counter, so unfinished themes keep passing their gates.
 - Theme side: CSS only; Frame adds the pattern and the header counter in `patterns/header.php`.
 
 ## Security and privacy
@@ -90,3 +92,4 @@ requests for guests. Gates: Lighthouse thresholds from `lighthouserc.json` stay 
 ## Change log
 - 2026-12-09: drafted.
 - 2026-12-09: approved by the owner.
+- 2026-12-09: themes opt in with theme support, so the button never appears unstyled (slice 1).
