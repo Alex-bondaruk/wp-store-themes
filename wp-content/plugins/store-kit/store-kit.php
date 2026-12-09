@@ -23,6 +23,7 @@ require_once __DIR__ . '/includes/class-contactform.php';
 require_once __DIR__ . '/includes/class-mailer.php';
 require_once __DIR__ . '/includes/class-wishlist.php';
 require_once __DIR__ . '/includes/class-compare.php';
+require_once __DIR__ . '/includes/class-filters.php';
 
 Compat::init( __FILE__ );
 Settings::init();
@@ -30,6 +31,7 @@ ContactForm::init();
 Mailer::init();
 Wishlist::init();
 Compare::init();
+Filters::init();
 
 add_action(
 	'init',
