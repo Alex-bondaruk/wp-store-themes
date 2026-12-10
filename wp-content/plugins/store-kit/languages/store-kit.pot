@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T16:28:15+00:00\n"
+"POT-Creation-Date: 2026-12-10T15:55:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: store-kit\n"
@@ -256,6 +256,18 @@ msgstr ""
 
 #: includes/class-settings.php:82
 msgid "Facebook URL"
+msgstr ""
+
+#: includes/class-stickycart.php:75
+msgid "Quick purchase"
+msgstr ""
+
+#: includes/class-stickycart.php:80
+msgid "Choose options"
+msgstr ""
+
+#: includes/class-stickycart.php:80
+msgid "Add to cart"
 msgstr ""
 
 #: includes/class-suggest.php:75
