@@ -122,6 +122,28 @@ if ( ! wc_get_product_id_by_sku( 'DEMO-SOLD' ) ) {
 	$sold->save();
 }
 
+// Stock states for the stock notice (spec 0017): low stock, and a product that does not count its stock.
+foreach ( array( 'DEMO-LOW' => array( 'Sample low-stock laptop', true, 2 ), 'DEMO-UNCOUNTED' => array( 'Sample uncounted laptop', false, 0 ) ) as $stock_sku => $stock_row ) {
+	$stock_id = wc_get_product_id_by_sku( $stock_sku );
+	$stocked  = $stock_id ? wc_get_product( $stock_id ) : new WC_Product_Simple();
+	if ( ! $stock_id ) {
+		$stocked->set_name( $stock_row[0] );
+		$stocked->set_sku( $stock_sku );
+		$stocked->set_regular_price( '2500' );
+		$stocked->set_status( 'publish' );
+	}
+	$stocked->update_meta_data( $meta, '1' );
+	$stocked->set_manage_stock( $stock_row[1] );
+	if ( $stock_row[1] ) {
+		$stocked->set_stock_quantity( $stock_row[2] );
+		$stocked->set_low_stock_amount( 3 );
+	} else {
+		$stocked->set_stock_status( 'instock' );
+	}
+	$stocked->save();
+	wp_set_object_terms( $stocked->get_id(), $category_ids[0], 'product_cat' );
+}
+
 // Keep them out of "Uncategorized", which would otherwise show up as the first category in the filters.
 foreach ( array( 'DEMO-VAR', 'DEMO-SOLD' ) as $extra_sku ) {
 	$extra_id = wc_get_product_id_by_sku( $extra_sku );
