@@ -1647,3 +1647,75 @@ h4 {
 	font-weight: 600;
 	border-top: 1px solid var(--wp--preset--color--line);
 }
+
+/* Sticky add-to-cart bar (spec 0016) */
+.storekit-sticky {
+	position: fixed;
+	right: 0;
+	bottom: var(--storekit-sticky-offset, 0);
+	left: 0;
+	z-index: 40;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	padding: 10px 16px;
+	background: var(--wp--preset--color--base);
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.storekit-sticky[hidden] {
+	display: none;
+}
+
+.storekit-sticky__name {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.storekit-sticky__price {
+	flex: none;
+	color: var(--wp--preset--color--ink);
+}
+
+.storekit-sticky__button {
+	flex: none;
+	min-height: 44px;
+	padding: 0 24px;
+	color: var(--wp--preset--color--base);
+	font: inherit;
+	font-weight: 600;
+	background: var(--wp--preset--color--accent);
+	border: 0;
+	border-radius: var(--wp--custom--radius--pill);
+	cursor: pointer;
+}
+
+.storekit-sticky__button:disabled {
+	opacity: 0.6;
+}
+
+body.storekit-sticky-on {
+	padding-bottom: 72px;
+}
+
+html {
+	scroll-padding-bottom: 88px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.storekit-sticky:not([hidden]) {
+		animation: storekit-sticky-in 0.2s ease-out;
+	}
+}
+
+@keyframes storekit-sticky-in {
+
+	from {
+		transform: translateY(100%);
+	}
+}
