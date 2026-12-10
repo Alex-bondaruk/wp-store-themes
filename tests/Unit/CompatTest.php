@@ -44,4 +44,18 @@ final class CompatTest extends TestCase {
 
 		$this->assertNotFalse( has_filter( 'pre_option_show_avatars', '__return_zero' ) );
 	}
+
+	public function test_label_in_name_starts_the_label_with_the_visible_text(): void {
+		$product = \Mockery::mock( 'WC_Product' );
+		$product->shouldReceive( 'add_to_cart_text' )->andReturn( 'Оберіть опції' );
+		$product->shouldReceive( 'get_name' )->andReturn( 'Laptop' );
+
+		$this->assertSame( 'Оберіть опції: Laptop', Compat::label_in_name( 'Виберіть опції для Laptop', $product ) );
+	}
+
+	public function test_init_hooks_the_label_filter(): void {
+		Compat::init( '/plugin/store-kit.php' );
+
+		$this->assertNotFalse( has_filter( 'woocommerce_product_add_to_cart_description', array( Compat::class, 'label_in_name' ) ) );
+	}
 }

@@ -24,6 +24,7 @@ class Compat {
 		// Review avatars come from Gravatar, a third-party service: every product page with a review would send the
 		// visitor's address to it. Avatars stay off in every theme (no external requests).
 		add_filter( 'pre_option_show_avatars', '__return_zero' );
+		add_filter( 'woocommerce_product_add_to_cart_description', array( self::class, 'label_in_name' ), 10, 2 );
 		add_action(
 			'before_woocommerce_init',
 			static function () use ( $plugin_file ): void {
@@ -47,5 +48,19 @@ class Compat {
 		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', $plugin_file, true );
 
 		return true;
+	}
+
+	/**
+	 * Makes the accessible name of a catalog button start with its visible text (WCAG 2.5.3 Label in Name).
+	 * WooCommerce builds the label and the text from separate strings, and some translations drift apart
+	 * ("Select options for ..." against "Choose options"), which a screen-reader user hears as a different button.
+	 * The description feeds the classic loop, the product button block and the Store API alike.
+	 *
+	 * @param string      $description Description WooCommerce built.
+	 * @param \WC_Product $product     Product.
+	 * @return string
+	 */
+	public static function label_in_name( string $description, $product ): string {
+		return sprintf( '%1$s: %2$s', $product->add_to_cart_text(), $product->get_name() );
 	}
 }
