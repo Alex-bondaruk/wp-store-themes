@@ -25,13 +25,18 @@
 		document.body.classList.toggle( 'storekit-sticky-on', visible );
 	}
 
-	new window.IntersectionObserver( ( entries ) => {
-		const entry = entries[ entries.length - 1 ];
-		// Visible only after the real button went above the viewport, not while it is still below the fold.
-		setVisible(
-			! entry.isIntersecting && entry.boundingClientRect.top < 0
-		);
-	} ).observe( target );
+	// The root reaches far below the viewport, so the button counts as "intersecting" while it is in view or still
+	// further down, and the observer fires exactly when it leaves through the top. Without the extra margin a fast
+	// scroll from below the fold to past the button would never change the state, and no callback would run.
+	new window.IntersectionObserver(
+		( entries ) => {
+			const entry = entries[ entries.length - 1 ];
+			setVisible(
+				! entry.isIntersecting && entry.boundingClientRect.top < 0
+			);
+		},
+		{ rootMargin: '0px 0px 100000px 0px' }
+	).observe( target );
 
 	button.addEventListener( 'click', () => {
 		if ( variable ) {
