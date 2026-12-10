@@ -1,15 +1,10 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
-const { isBlock, selectors } = require( './theme' );
+const { selectors } = require( './theme' );
 
-// Spec: docs/specs/0016-sticky-add-to-cart.md (S0016-AC1 to S0016-AC7, the bar on simple and variable products).
+// Spec: docs/specs/0016-sticky-add-to-cart.md (S0016-AC1 to S0016-AC9, the bar on simple and variable products).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
-
-// Frame (block theme) joins in slice 3 of the spec.
-test.beforeEach( () => {
-	test.skip( isBlock, 'Frame joins in slice 3 of spec 0016' );
-} );
 
 const bar = '[data-storekit-sticky]';
 const simple = '/product/demo-product-1/';
@@ -128,4 +123,55 @@ test( 'S0016-AC7: at 390px the bar causes no horizontal scroll and a long name t
 	expect( overflow ).toBeLessThanOrEqual( 0 );
 	const box = await page.locator( bar ).boundingBox();
 	expect( box ? box.height : 999 ).toBeLessThanOrEqual( 80 );
+} );
+
+test( 'S0016-AC8: the script is deferred and local, there are no external requests or cookies, and reduced motion removes the animation', async ( {
+	page,
+	baseURL,
+} ) => {
+	const origin = new URL( baseURL || 'http://localhost' ).origin;
+	const external = [];
+	page.on( 'request', ( request ) => {
+		const url = request.url();
+		if ( ! url.startsWith( origin ) && ! /^(data|blob):/.test( url ) ) {
+			external.push( url );
+		}
+	} );
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.goto( simple );
+	const script = page.locator( 'script[src*="sticky-cart.js"]' );
+	await expect( script ).toHaveAttribute( 'defer', /.*/ );
+	await expect(
+		page.locator( 'head script[src*="sticky-cart.js"]' )
+	).toHaveCount( 0 );
+	await scrollToEnd( page );
+	await expect( page.locator( bar ) ).toBeVisible();
+	const animation = await page
+		.locator( bar )
+		.evaluate( ( el ) => getComputedStyle( el ).animationName );
+	expect( animation ).toBe( 'none' );
+	expect( external ).toEqual( [] );
+	const cookies = ( await page.context().cookies() ).filter( ( cookie ) =>
+		cookie.name.startsWith( 'storekit' )
+	);
+	expect( cookies ).toEqual( [] );
+} );
+
+test( 'S0016-AC9: the labels are Ukrainian in the Ukrainian locale', async ( {
+	page,
+} ) => {
+	await page.goto( simple );
+	await scrollToEnd( page );
+	await expect( page.locator( bar ) ).toHaveAttribute(
+		'aria-label',
+		'Швидка покупка'
+	);
+	await expect( page.locator( `${ bar } button` ) ).toHaveText(
+		'Додати в кошик'
+	);
+	await page.goto( variable );
+	await scrollToEnd( page );
+	await expect( page.locator( `${ bar } button` ) ).toHaveText(
+		'Обрати параметри'
+	);
 } );
