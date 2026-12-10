@@ -11,11 +11,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			2981
+			3082
 		],
 		"catalog-mobile": [
 			390,
-			4138
+			4238
 		],
 		"checkout-desktop": [
 			1440,
@@ -47,7 +47,7 @@ window.GALLERY_IMAGES = {
 		],
 		"product-mobile": [
 			390,
-			2820
+			2892
 		]
 	},
 	"frame": {
@@ -61,11 +61,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			3099
+			3619
 		],
 		"catalog-mobile": [
 			390,
-			4163
+			4633
 		],
 		"checkout-desktop": [
 			1440,
@@ -97,7 +97,7 @@ window.GALLERY_IMAGES = {
 		],
 		"product-mobile": [
 			390,
-			3108
+			3155
 		]
 	},
 	"mart": {
@@ -111,11 +111,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			2907
+			3416
 		],
 		"catalog-mobile": [
 			390,
-			4224
+			4680
 		],
 		"checkout-desktop": [
 			1440,
@@ -139,7 +139,7 @@ window.GALLERY_IMAGES = {
 		],
 		"home-mobile": [
 			390,
-			4691
+			4714
 		],
 		"product-desktop": [
 			1440,
@@ -147,7 +147,7 @@ window.GALLERY_IMAGES = {
 		],
 		"product-mobile": [
 			390,
-			2825
+			2897
 		]
 	},
 	"norm": {
@@ -161,11 +161,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			3056
+			3158
 		],
 		"catalog-mobile": [
 			390,
-			4279
+			4379
 		],
 		"checkout-desktop": [
 			1440,
@@ -197,7 +197,7 @@ window.GALLERY_IMAGES = {
 		],
 		"product-mobile": [
 			390,
-			2948
+			3020
 		]
 	},
 	"pure": {
@@ -211,11 +211,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			2769
+			2871
 		],
 		"catalog-mobile": [
 			390,
-			3893
+			3994
 		],
 		"checkout-desktop": [
 			1440,
@@ -247,7 +247,7 @@ window.GALLERY_IMAGES = {
 		],
 		"product-mobile": [
 			390,
-			2694
+			2766
 		]
 	},
 	"volt": {
@@ -261,11 +261,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			2769
+			2871
 		],
 		"catalog-mobile": [
 			390,
-			3893
+			3994
 		],
 		"checkout-desktop": [
 			1440,
@@ -297,7 +297,7 @@ window.GALLERY_IMAGES = {
 		],
 		"product-mobile": [
 			390,
-			2694
+			2766
 		]
 	}
 };
