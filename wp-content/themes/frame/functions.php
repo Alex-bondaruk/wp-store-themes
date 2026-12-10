@@ -20,6 +20,7 @@ function setup(): void {
 	add_theme_support( 'storekit-filters' );
 	add_theme_support( 'storekit-recent' );
 	add_theme_support( 'storekit-search' );
+	add_theme_support( 'storekit-sticky-cart' );
 	add_theme_support( 'woocommerce' );
 	add_theme_support( 'wc-product-gallery-slider' );
 	add_editor_style( 'assets/css/main.css' );
@@ -266,6 +267,8 @@ function drop_classic_control_hooks(): void {
 	remove_action( 'woocommerce_single_product_summary', array( 'StoreKit\\Compare', 'render_button' ), 36 );
 	// The recently viewed row is placed by the single product template.
 	remove_action( 'woocommerce_after_single_product_summary', array( 'StoreKit\\Recent', 'print_section' ), 25 );
+	// The sticky bar is placed by the single product template.
+	remove_action( 'woocommerce_after_single_product', array( 'StoreKit\\StickyCart', 'print_bar' ) );
 	// The filter panel and its empty message are placed by the archive template and a block filter.
 	remove_action( 'woocommerce_before_shop_loop', array( 'StoreKit\\Filters', 'print_form' ), 5 );
 	remove_action( 'woocommerce_no_products_found', array( 'StoreKit\\Filters', 'print_no_results' ), 20 );
