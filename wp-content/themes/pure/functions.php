@@ -22,6 +22,7 @@ function setup(): void {
 	add_theme_support( 'storekit-recent' );
 	add_theme_support( 'storekit-search' );
 	add_theme_support( 'storekit-sticky-cart' );
+	add_theme_support( 'storekit-stock' );
 	add_theme_support( 'html5', array( 'search-form', 'comment-list', 'comment-form', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support( 'woocommerce' );
 	add_theme_support( 'wc-product-gallery-slider' );
