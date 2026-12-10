@@ -1,16 +1,14 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
-const { prefix, selectors } = require( './theme' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
+const { isBlock, selectors } = require( './theme' );
 
-// Spec: docs/specs/0016-sticky-add-to-cart.md (S0016-AC1 to S0016-AC5, the bar on simple and variable products).
+// Spec: docs/specs/0016-sticky-add-to-cart.md (S0016-AC1 to S0016-AC7, the bar on simple and variable products).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
 
-// Themes join slice by slice; the rest are skipped until their slice lands.
+// Frame (block theme) joins in slice 3 of the spec.
 test.beforeEach( () => {
-	test.skip(
-		! [ 'pure' ].includes( prefix ),
-		'This theme joins in a later slice of spec 0016'
-	);
+	test.skip( isBlock, 'Frame joins in slice 3 of spec 0016' );
 } );
 
 const bar = '[data-storekit-sticky]';
@@ -81,4 +79,53 @@ test( 'S0016-AC4: on a variable product the bar button scrolls to the options an
 test( 'S0016-AC5: a sold-out product has no bar', async ( { page } ) => {
 	await page.goto( soldOut );
 	await expect( page.locator( bar ) ).toHaveCount( 0 );
+} );
+
+test( 'S0016-AC6: the visible bar has no serious axe violations, a 44px button and does not hide the focused element', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 800 } );
+	await page.goto( simple );
+	await scrollToEnd( page );
+	await expect( page.locator( bar ) ).toBeVisible();
+	const results = await new AxeBuilder( { page } ).analyze();
+	const serious = results.violations
+		.filter( ( v ) => [ 'serious', 'critical' ].includes( v.impact || '' ) )
+		.filter( ( v ) =>
+			JSON.stringify( v.nodes ).includes( 'storekit-sticky' )
+		)
+		.map( ( v ) => `${ v.id } (${ v.impact })` );
+	expect( serious ).toEqual( [] );
+	const box = await page.locator( `${ bar } button` ).boundingBox();
+	expect( box ? box.height : 0 ).toBeGreaterThanOrEqual( 44 );
+	expect( box ? box.width : 0 ).toBeGreaterThanOrEqual( 44 );
+	// Tabbing to the last focusable element on the page must scroll it above the bar.
+	const barTop = ( await page.locator( bar ).boundingBox() )?.y ?? 0;
+	await page.locator( 'footer a' ).last().focus();
+	const link = await page.locator( 'footer a' ).last().boundingBox();
+	expect( ( link ? link.y + link.height : 0 ) <= barTop + 1 ).toBe( true );
+} );
+
+test( 'S0016-AC7: at 390px the bar causes no horizontal scroll and a long name truncates', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 800 } );
+	await page.goto( simple );
+	await page.evaluate( () => {
+		const name = document.querySelector( '.storekit-sticky__name' );
+		if ( name ) {
+			name.textContent =
+				'A very long product name that would wrap the bar if it were allowed to wrap at all';
+		}
+	} );
+	await scrollToEnd( page );
+	await expect( page.locator( bar ) ).toBeVisible();
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth -
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBeLessThanOrEqual( 0 );
+	const box = await page.locator( bar ).boundingBox();
+	expect( box ? box.height : 999 ).toBeLessThanOrEqual( 80 );
 } );
