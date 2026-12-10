@@ -122,6 +122,14 @@ if ( ! wc_get_product_id_by_sku( 'DEMO-SOLD' ) ) {
 	$sold->save();
 }
 
+// Keep them out of "Uncategorized", which would otherwise show up as the first category in the filters.
+foreach ( array( 'DEMO-VAR', 'DEMO-SOLD' ) as $extra_sku ) {
+	$extra_id = wc_get_product_id_by_sku( $extra_sku );
+	if ( $extra_id ) {
+		wp_set_object_terms( $extra_id, $category_ids[0], 'product_cat' );
+	}
+}
+
 echo "Demo products created: $created, total demo products: " . count( wc_get_products( array( 'limit' => -1, 'return' => 'ids', 'meta_key' => $meta, 'meta_value' => '1' ) ) ) . "\n"; // phpcs:ignore
 
 // Cash on delivery as the test gateway, so an order can be placed on dev and CI stacks (S0001-AC3).
