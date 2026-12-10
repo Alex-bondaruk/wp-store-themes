@@ -109,6 +109,7 @@ must be rechecked after WooCommerce updates.
 | A plugin form has no place in the block shop template | The classic `woocommerce_before_shop_loop` hook does not position it | Put a `[storekit_filters]` shortcode block into `archive-product.html`, drop the classic hooks and add the empty message with a block filter (spec 0013); a Site Editor copy of the template would need the same block |
 | Plugin sections have no block hook on the product page | The classic `woocommerce_after_single_product_summary` hook does not position them | Put a `[storekit_recent]` shortcode block after the related products in `single-product.html` and drop the classic hook (spec 0014) |
 | Template parts do not run shortcodes | A `[storekit_search]` shortcode block in the header pattern prints as plain text | Leave an empty group with a class in the pattern and fill it with a `render_block_core/group` filter (spec 0015) |
+| WooCommerce fires `woocommerce_after_single_product` inside the block product template too | The sticky bar would print twice | Remove the classic hook in `drop_classic_control_hooks` and place a `[storekit_sticky_cart]` shortcode block at the end of `single-product.html` (spec 0016) |
 
 Not measured: how many of these patches the classic themes need. Pure passes the same gates, but its own workarounds were not compared line by line.
 

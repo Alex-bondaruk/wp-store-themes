@@ -1,6 +1,6 @@
 # Spec 0016: Sticky add-to-cart bar
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-09
 - Approved: 2026-12-10 by the project owner (recommendations in the open questions accepted)
@@ -91,3 +91,4 @@ adds no layout shift. Lighthouse thresholds stay met.
 ## Change log
 - 2026-12-09: drafted.
 - 2026-12-10: approved by the owner with the three recommendations. Slice 1 also adds a variable and a sold-out demo product to the seed (names outside "Demo product N") and resets demo stock on every seed run.
+- 2026-12-10: implemented in three slices. A fast scroll from below the fold to past the button needed an observer root extended downwards (`rootMargin`), found by the 390 px test on Norm. On Frame the bar is a shortcode block at the end of the product template. The seed keeps the two extra demo products out of "Uncategorized" so the catalog filter tests keep their first category.
