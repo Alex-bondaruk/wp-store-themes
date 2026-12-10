@@ -1,8 +1,9 @@
 # Spec 0017: Stock notice
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-10
+- Approved: 2026-12-11 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0016 (sticky bar: same opt-in pattern and Frame workarounds), spec 0014 (recently viewed)
 
 ## Context
@@ -82,3 +83,4 @@ Server-rendered, no script, no request. One product object that WooCommerce has 
 
 ## Change log
 - 2026-12-10: drafted.
+- 2026-12-11: approved by the owner with the three recommendations. Slice 1 adds two demo products to the seed (low stock, uncounted stock).
