@@ -1167,3 +1167,15 @@ html {
 .storekit-stock--out {
 	color: #b3261e;
 }
+
+/* Product collection pagination: 44px targets (the demo catalog has two pages). */
+.wp-block-query-pagination a,
+.wp-block-query-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 8px;
+}
+

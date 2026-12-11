@@ -13,6 +13,7 @@ use StoreKit\SaleBadge;
 
 require_once dirname( __DIR__, 2 ) . '/wp-content/plugins/store-kit/includes/class-salebadge.php';
 
+// Spec: docs/specs/0018-sale-percentage.md (S0018-AC5: the percentage is an integer from 1 to 99, or 0 for no badge text).
 final class SaleBadgeTest extends TestCase {
 
 	/**
