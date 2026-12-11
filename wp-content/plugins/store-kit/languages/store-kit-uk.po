@@ -259,3 +259,9 @@ msgid_plural "Only %d left"
 msgstr[0] "Залишився %d"
 msgstr[1] "Залишилось %d"
 msgstr[2] "Залишилось %d"
+
+msgid "Sale"
+msgstr "Знижка"
+
+msgid "Up to %s"
+msgstr "До %s"
