@@ -144,6 +144,34 @@ foreach ( array( 'DEMO-LOW' => array( 'Sample low-stock laptop', true, 2 ), 'DEM
 	wp_set_object_terms( $stocked->get_id(), $category_ids[0], 'product_cat' );
 }
 
+// Sale kinds for the percentage badge (spec 0018): the Pro variation of the variable product is 35% off, and a
+// product with a negligible discount keeps the plain "Sale" text. Every third demo product is 20% off already.
+$variable_id = wc_get_product_id_by_sku( 'DEMO-VAR' );
+if ( $variable_id ) {
+	foreach ( wc_get_product( $variable_id )->get_children() as $variation_id ) {
+		$variation = wc_get_product( $variation_id );
+		if ( '4500' === $variation->get_regular_price() ) {
+			$variation->set_sale_price( '2925' );
+			$variation->save();
+		}
+	}
+	WC_Product_Variable::sync( $variable_id );
+}
+$tiny_id = wc_get_product_id_by_sku( 'DEMO-TINY' );
+$tiny    = $tiny_id ? wc_get_product( $tiny_id ) : new WC_Product_Simple();
+if ( ! $tiny_id ) {
+	$tiny->set_name( 'Sample tiny-sale laptop' );
+	$tiny->set_sku( 'DEMO-TINY' );
+	$tiny->set_status( 'publish' );
+}
+$tiny->update_meta_data( $meta, '1' );
+$tiny->set_manage_stock( false );
+$tiny->set_stock_status( 'instock' );
+$tiny->set_regular_price( '1000' );
+$tiny->set_sale_price( '999.5' );
+$tiny->save();
+wp_set_object_terms( $tiny->get_id(), $category_ids[0], 'product_cat' );
+
 // Keep them out of "Uncategorized", which would otherwise show up as the first category in the filters.
 foreach ( array( 'DEMO-VAR', 'DEMO-SOLD' ) as $extra_sku ) {
 	$extra_id = wc_get_product_id_by_sku( $extra_sku );
