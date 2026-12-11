@@ -52,12 +52,21 @@ test( 'S0010-AC2: cart block -> checkout block -> order received', async ( {
 	await page.waitForURL( /checkout/ );
 
 	await page.fill( '#email', 'test@example.com' );
-	await page.fill( '#billing-first_name', 'Test' );
-	await page.fill( '#billing-last_name', 'User' );
-	await page.fill( '#billing-address_1', 'Street 1' );
-	await page.fill( '#billing-city', 'Kyiv' );
-	await page.selectOption( '#billing-state', { index: 1 } );
-	await page.fill( '#billing-postcode', '01001' );
+	// With shipping methods configured the block asks for a shipping address (billing is "same as shipping");
+	// without them it asks for the billing address directly.
+	const address = await page
+		.locator( '#shipping-first_name' )
+		.waitFor( { timeout: 5000 } )
+		.then(
+			() => 'shipping',
+			() => 'billing'
+		);
+	await page.fill( `#${ address }-first_name`, 'Test' );
+	await page.fill( `#${ address }-last_name`, 'User' );
+	await page.fill( `#${ address }-address_1`, 'Street 1' );
+	await page.fill( `#${ address }-city`, 'Kyiv' );
+	await page.selectOption( `#${ address }-state`, { index: 1 } );
+	await page.fill( `#${ address }-postcode`, '01001' );
 	// The checkout block recalculates totals after each address change; place the order when that has settled.
 	await page.waitForLoadState( 'networkidle' );
 	await page
