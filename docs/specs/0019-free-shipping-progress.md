@@ -1,8 +1,9 @@
 # Spec 0019: Free shipping progress
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-11
+- Approved: 2026-12-11 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0017 (stock notice: same opt-in and Frame workaround pattern), spec 0016
 
 ## Context
@@ -85,3 +86,4 @@ request, cached in the request. No new assets beyond a few CSS lines per theme.
 
 ## Change log
 - 2026-12-11: drafted.
+- 2026-12-11: approved by the owner with the three recommendations.
