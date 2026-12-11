@@ -1,8 +1,9 @@
 # Spec 0018: Sale percentage badge
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-11
+- Approved: 2026-12-11 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0017 (stock notice: same opt-in and Frame workaround pattern), spec 0016
 
 ## Context
@@ -78,3 +79,4 @@ Server-rendered; for variable products WooCommerce's cached variation prices are
 
 ## Change log
 - 2026-12-11: drafted.
+- 2026-12-11: approved by the owner with the three recommendations. Slice 1 adds a 35% variation to the variable demo product and a tiny-sale demo product to the seed.
