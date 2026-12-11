@@ -1,17 +1,14 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
-const { prefix } = require( './theme' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
+const { isBlock } = require( './theme' );
 
-// Spec: docs/specs/0017-stock-notice.md (S0017-AC1 to S0017-AC5, the notice states).
+// Spec: docs/specs/0017-stock-notice.md (S0017-AC1 to S0017-AC7, the notice states).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
 
-// Themes join slice by slice; the rest are skipped until their slice lands.
-const ready = [ 'pure' ];
+// Frame (block theme) joins in slice 3 of the spec.
 test.beforeEach( () => {
-	test.skip(
-		! ready.includes( prefix ),
-		'This theme joins in a later slice of spec 0017'
-	);
+	test.skip( isBlock, 'Frame joins in slice 3 of spec 0017' );
 } );
 
 const notice = '.storekit-stock';
@@ -75,4 +72,53 @@ test( 'S0017-AC5: a variable product follows its own status and shows no number,
 	await expect(
 		page.locator( '.stock, .woocommerce-variation-availability' )
 	).toHaveCount( 0 );
+} );
+
+const pagesToScan = [
+	'/product/demo-product-1/',
+	'/product/sample-low-stock-laptop/',
+	'/product/sample-sold-out-laptop/',
+];
+
+test( 'S0017-AC6: every state has no serious axe violations, shows an icon with the text and has 4.5:1 contrast', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	for ( const path of pagesToScan ) {
+		await page.goto( path );
+		await expect( page.locator( notice ) ).toBeVisible();
+		await expect(
+			page.locator( `${ notice } svg[aria-hidden="true"]` )
+		).toHaveCount( 1 );
+		const results = await new AxeBuilder( { page } )
+			.include( notice )
+			.analyze();
+		const serious = results.violations
+			.filter( ( v ) =>
+				[ 'serious', 'critical' ].includes( v.impact || '' )
+			)
+			.map( ( v ) => `${ path }: ${ v.id } (${ v.impact })` );
+		expect( serious ).toEqual( [] );
+	}
+} );
+
+test( 'S0017-AC7: at 390px the notice causes no horizontal scroll and its text wraps', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 800 } );
+	await page.goto( '/product/sample-low-stock-laptop/' );
+	await page
+		.locator( `${ notice } .storekit-stock__text` )
+		.evaluate( ( el ) => {
+			el.textContent =
+				'Only 2 left, please order soon because this is the last of the batch and it will not return';
+		} );
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth -
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBeLessThanOrEqual( 0 );
+	const box = await page.locator( notice ).boundingBox();
+	expect( ( box ? box.x + box.width : 999 ) <= 390 ).toBe( true );
 } );
