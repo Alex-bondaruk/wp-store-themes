@@ -47,7 +47,7 @@ window.GALLERY_IMAGES = {
 		],
 		"product-mobile": [
 			390,
-			2892
+			2908
 		]
 	},
 	"frame": {
@@ -65,7 +65,7 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-mobile": [
 			390,
-			4633
+			5103
 		],
 		"checkout-desktop": [
 			1440,
@@ -97,7 +97,7 @@ window.GALLERY_IMAGES = {
 		],
 		"product-mobile": [
 			390,
-			3155
+			3157
 		]
 	},
 	"mart": {
@@ -115,7 +115,7 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-mobile": [
 			390,
-			4680
+			5128
 		],
 		"checkout-desktop": [
 			1440,
@@ -139,7 +139,7 @@ window.GALLERY_IMAGES = {
 		],
 		"home-mobile": [
 			390,
-			4714
+			4729
 		],
 		"product-desktop": [
 			1440,
@@ -147,7 +147,7 @@ window.GALLERY_IMAGES = {
 		],
 		"product-mobile": [
 			390,
-			2897
+			2913
 		]
 	},
 	"norm": {
@@ -189,7 +189,7 @@ window.GALLERY_IMAGES = {
 		],
 		"home-mobile": [
 			390,
-			4332
+			4351
 		],
 		"product-desktop": [
 			1440,
@@ -197,7 +197,7 @@ window.GALLERY_IMAGES = {
 		],
 		"product-mobile": [
 			390,
-			3020
+			3036
 		]
 	},
 	"pure": {
@@ -247,7 +247,7 @@ window.GALLERY_IMAGES = {
 		],
 		"product-mobile": [
 			390,
-			2766
+			2782
 		]
 	},
 	"volt": {
@@ -297,7 +297,7 @@ window.GALLERY_IMAGES = {
 		],
 		"product-mobile": [
 			390,
-			2766
+			2782
 		]
 	}
 };
