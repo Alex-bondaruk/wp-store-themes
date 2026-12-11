@@ -250,3 +250,12 @@ msgstr "Обрати параметри"
 
 msgid "Add to cart"
 msgstr "Додати в кошик"
+
+msgid "Available on backorder"
+msgstr "Доступно під замовлення"
+
+msgid "Only %d left"
+msgid_plural "Only %d left"
+msgstr[0] "Залишився %d"
+msgstr[1] "Залишилось %d"
+msgstr[2] "Залишилось %d"
