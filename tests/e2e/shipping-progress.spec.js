@@ -1,13 +1,14 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
 
 // Spec: docs/specs/0019-free-shipping-progress.md (S0019-AC1 to S0019-AC10, the cart notice).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh (free shipping from 1000 in the catch-all zone).
-// Slice 1 covers Pure; the other themes join in later slices.
+// The classic themes are covered; Frame (block cart) joins in the last slice.
 
 const notice = '.storekit-shipping';
 const bar = `${ notice } [role="progressbar"]`;
-const slice = [ 'pure' ];
+const slice = [ 'pure', 'volt', 'folio', 'mart', 'norm' ];
 
 test.skip(
 	! slice.includes( process.env.THEME_SLUG || 'pure' ),
@@ -93,4 +94,44 @@ test( 'S0019-AC5: a quantity change refreshes the notice to the new subtotal', a
 		'aria-valuenow',
 		'100'
 	);
+} );
+
+test( 'S0019-AC7: the notice has no serious or critical axe violations, a named progress bar and readable text', async ( {
+	page,
+} ) => {
+	await add( page, 'demo-product-7' );
+	await page.goto( '/cart/' );
+	await expect( page.locator( bar ) ).toHaveAttribute( 'aria-valuemin', '0' );
+	await expect( page.locator( bar ) ).toHaveAttribute(
+		'aria-valuemax',
+		'100'
+	);
+	await expect( page.locator( bar ) ).toHaveAccessibleName( /\S/ );
+	const results = await new AxeBuilder( { page } )
+		.include( notice )
+		.analyze();
+	const bad = results.violations.filter( ( v ) =>
+		[ 'serious', 'critical' ].includes( v.impact || '' )
+	);
+	expect( bad.map( ( v ) => v.id ) ).toEqual( [] );
+} );
+
+test( 'S0019-AC8: at 390 px the notice does not overflow the page or overlap the totals', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 800 } );
+	await add( page, 'demo-product-7' );
+	await page.goto( '/cart/' );
+	await expect( page.locator( notice ) ).toBeVisible();
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth >
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBe( false );
+	const box = await page.locator( notice ).boundingBox();
+	const totals = await page.locator( '.cart_totals' ).boundingBox();
+	expect( box ).not.toBeNull();
+	expect( totals ).not.toBeNull();
+	expect( box.y + box.height ).toBeLessThanOrEqual( totals.y );
 } );
