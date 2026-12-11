@@ -1739,3 +1739,32 @@ html {
 .cart_totals td {
 	overflow-wrap: anywhere;
 }
+
+/* Free shipping progress (spec 0019) */
+.storekit-shipping {
+	margin: 0 0 24px;
+}
+
+.storekit-shipping__text {
+	margin: 0 0 8px;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+}
+
+.storekit-shipping__bar {
+	height: 8px;
+	overflow: hidden;
+	background: var(--wp--preset--color--line);
+	border-radius: 999px;
+}
+
+.storekit-shipping__fill {
+	display: block;
+	height: 100%;
+	background: var(--wp--preset--color--accent);
+	border-radius: inherit;
+}
+
+.storekit-shipping--reached .storekit-shipping__fill {
+	background: #1b6e3a;
+}
