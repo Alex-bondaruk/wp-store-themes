@@ -17,13 +17,13 @@ class ShippingProgress {
 	public const THEME_SUPPORT = 'storekit-shipping-progress';
 
 	/**
-	 * Registers the shortcode and the classic hook.
+	 * Registers the shortcode and the classic hook (inside the cart form, which WooCommerce refreshes after an update).
 	 *
 	 * @return void
 	 */
 	public static function init(): void {
 		add_shortcode( 'storekit_shipping_progress', array( self::class, 'render' ) );
-		add_action( 'woocommerce_before_cart', array( self::class, 'print_notice' ) );
+		add_action( 'woocommerce_before_cart_table', array( self::class, 'print_notice' ) );
 	}
 
 	/**
