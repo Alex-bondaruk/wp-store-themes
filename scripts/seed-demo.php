@@ -224,15 +224,14 @@ if ( ! get_user_by( 'login', 'demo-customer' ) ) {
 	);
 }
 
-// Free delivery from 1000 in the catch-all shipping zone (spec 0019); development and CI only.
+// Flat rate plus free delivery from 1000 in the catch-all shipping zone (spec 0019); development and CI only.
+// Without the flat rate a cart under the threshold would have no shipping option and checkout would stop.
 $zone = new WC_Shipping_Zone( 0 );
-$has  = false;
-foreach ( $zone->get_shipping_methods() as $method ) {
-	if ( 'free_shipping' === $method->id ) {
-		$has = true;
-	}
+$ids  = wp_list_pluck( $zone->get_shipping_methods(), 'id' );
+if ( ! in_array( 'flat_rate', $ids, true ) ) {
+	$zone->add_shipping_method( 'flat_rate' );
 }
-if ( ! $has ) {
+if ( ! in_array( 'free_shipping', $ids, true ) ) {
 	$instance = $zone->add_shipping_method( 'free_shipping' );
 	update_option(
 		'woocommerce_free_shipping_' . $instance . '_settings',
