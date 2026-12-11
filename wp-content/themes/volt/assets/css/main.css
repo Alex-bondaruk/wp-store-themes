@@ -1666,3 +1666,14 @@ html {
 .storekit-stock--out {
 	color: #ff8a80;
 }
+
+/* Cart totals: shipping rows must not widen the page at 390px. */
+.cart_totals table {
+	width: 100%;
+	table-layout: fixed;
+}
+
+.cart_totals th,
+.cart_totals td {
+	overflow-wrap: anywhere;
+}
