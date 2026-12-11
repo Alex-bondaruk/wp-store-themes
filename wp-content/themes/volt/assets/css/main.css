@@ -1639,3 +1639,30 @@ html {
 		transform: translateY(100%);
 	}
 }
+
+/* Stock notice (spec 0017) */
+.storekit-stock {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	margin: 0 0 16px;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+}
+
+.storekit-stock__icon {
+	flex: none;
+}
+
+.storekit-stock--in-stock {
+	color: #5fd38a;
+}
+
+.storekit-stock--low,
+.storekit-stock--backorder {
+	color: #ffb454;
+}
+
+.storekit-stock--out {
+	color: #ff8a80;
+}
