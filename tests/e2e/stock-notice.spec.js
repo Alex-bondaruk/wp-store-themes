@@ -1,15 +1,9 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
-const { isBlock } = require( './theme' );
 
-// Spec: docs/specs/0017-stock-notice.md (S0017-AC1 to S0017-AC7, the notice states).
+// Spec: docs/specs/0017-stock-notice.md (S0017-AC1 to S0017-AC9, the notice states).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
-
-// Frame (block theme) joins in slice 3 of the spec.
-test.beforeEach( () => {
-	test.skip( isBlock, 'Frame joins in slice 3 of spec 0017' );
-} );
 
 const notice = '.storekit-stock';
 
@@ -121,4 +115,37 @@ test( 'S0017-AC7: at 390px the notice causes no horizontal scroll and its text w
 	expect( overflow ).toBeLessThanOrEqual( 0 );
 	const box = await page.locator( notice ).boundingBox();
 	expect( ( box ? box.x + box.width : 999 ) <= 390 ).toBe( true );
+} );
+
+test( 'S0017-AC8: the notice adds no script, no external request and no cookie', async ( {
+	page,
+	baseURL,
+} ) => {
+	const origin = new URL( baseURL || 'http://localhost' ).origin;
+	const external = [];
+	page.on( 'request', ( request ) => {
+		const url = request.url();
+		if ( ! url.startsWith( origin ) && ! /^(data|blob):/.test( url ) ) {
+			external.push( url );
+		}
+	} );
+	await page.goto( '/product/sample-low-stock-laptop/' );
+	await expect( page.locator( notice ) ).toBeVisible();
+	await expect( page.locator( 'script[src*="stock"]' ) ).toHaveCount( 0 );
+	expect( external ).toEqual( [] );
+	const cookies = ( await page.context().cookies() ).filter( ( cookie ) =>
+		cookie.name.startsWith( 'storekit' )
+	);
+	expect( cookies ).toEqual( [] );
+} );
+
+test( 'S0017-AC9: the wording is Ukrainian in the Ukrainian locale, with the right plural', async ( {
+	page,
+} ) => {
+	await page.goto( '/product/demo-product-1/' );
+	await expect( page.locator( notice ) ).toHaveText( 'В наявності' );
+	await page.goto( '/product/sample-low-stock-laptop/' );
+	await expect( page.locator( notice ) ).toHaveText( 'Залишилось 2' );
+	await page.goto( '/product/sample-sold-out-laptop/' );
+	await expect( page.locator( notice ) ).toHaveText( 'Немає в наявності' );
 } );
