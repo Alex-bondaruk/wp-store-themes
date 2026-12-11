@@ -61,11 +61,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			3619
+			3668
 		],
 		"catalog-mobile": [
 			390,
-			5103
+			5149
 		],
 		"checkout-desktop": [
 			1440,
@@ -111,11 +111,11 @@ window.GALLERY_IMAGES = {
 		],
 		"catalog-desktop": [
 			1440,
-			3416
+			3502
 		],
 		"catalog-mobile": [
 			390,
-			5128
+			5205
 		],
 		"checkout-desktop": [
 			1440,
@@ -139,7 +139,7 @@ window.GALLERY_IMAGES = {
 		],
 		"home-mobile": [
 			390,
-			4729
+			5190
 		],
 		"product-desktop": [
 			1440,
@@ -189,7 +189,7 @@ window.GALLERY_IMAGES = {
 		],
 		"home-mobile": [
 			390,
-			4351
+			4369
 		],
 		"product-desktop": [
 			1440,
