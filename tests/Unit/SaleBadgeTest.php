@@ -7,6 +7,7 @@
 
 namespace StoreKit\Tests\Unit;
 
+use Brain\Monkey\Functions;
 use PHPUnit\Framework\Attributes\DataProvider;
 use StoreKit\SaleBadge;
 
@@ -42,4 +43,20 @@ final class SaleBadgeTest extends TestCase {
 		$this->assertGreaterThanOrEqual( 0, $percent );
 		$this->assertLessThanOrEqual( 99, $percent );
 	}
+
+	public function test_swap_block_text_replaces_visible_and_screen_reader_text(): void {
+		Functions\stubs( array( 'esc_html' ) );
+		$html = '<div class="wc-block-components-product-sale-badge"><span class="wc-block-components-product-sale-badge__text" aria-hidden="true">Sale</span><span class="screen-reader-text">Product on sale: Sale</span></div>';
+
+		$this->assertSame(
+			'<div class="wc-block-components-product-sale-badge"><span class="wc-block-components-product-sale-badge__text" aria-hidden="true">−20%</span><span class="screen-reader-text">Product on sale: −20%</span></div>',
+			SaleBadge::swap_block_text( $html, '−20%' )
+		);
+	}
+
+	public function test_swap_block_text_leaves_other_markup_alone(): void {
+		Functions\stubs( array( 'esc_html' ) );
+		$this->assertSame( '<p>Hello</p>', SaleBadge::swap_block_text( '<p>Hello</p>', '−20%' ) );
+	}
 }
+

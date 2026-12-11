@@ -23,6 +23,8 @@ class SaleBadge {
 	 */
 	public static function init(): void {
 		add_filter( 'woocommerce_sale_flash', array( self::class, 'filter_badge' ), 10, 3 );
+		// The block themes print the badge with a block that does not use the filter above.
+		add_filter( 'render_block_woocommerce/product-sale-badge', array( self::class, 'filter_block' ), 10, 3 );
 	}
 
 	/**
@@ -93,5 +95,42 @@ class SaleBadge {
 			return (string) $html;
 		}
 		return '<span class="onsale">' . esc_html( self::label( $product ) ) . '</span>';
+	}
+
+	/**
+	 * Puts the label into the markup of the product sale badge block (visible text and screen-reader text).
+	 *
+	 * @param string $html  Block HTML.
+	 * @param string $label New label.
+	 * @return string
+	 */
+	public static function swap_block_text( string $html, string $label ): string {
+		$escaped = esc_html( $label );
+		$html    = (string) preg_replace_callback(
+			'#(<span class="wc-block-components-product-sale-badge__text"[^>]*>)[^<]*(</span>)#',
+			static fn( array $m ): string => $m[1] . $escaped . $m[2],
+			$html
+		);
+		return (string) preg_replace_callback(
+			'#(<span class="screen-reader-text">[^<]*?: )[^<]*(</span>)#',
+			static fn( array $m ): string => $m[1] . $escaped . $m[2],
+			$html
+		);
+	}
+
+	/**
+	 * Block render filter: swaps the text for the product of the block's post.
+	 *
+	 * @param string         $html     Block HTML.
+	 * @param array          $block    Parsed block (unused).
+	 * @param \WP_Block|null $instance Block instance; its context carries the product ID.
+	 * @return string
+	 */
+	public static function filter_block( $html, $block = array(), $instance = null ): string {
+		if ( ! current_theme_supports( self::THEME_SUPPORT ) || ! $instance instanceof \WP_Block ) {
+			return (string) $html;
+		}
+		$product = wc_get_product( (int) ( $instance->context['postId'] ?? 0 ) );
+		return $product ? self::swap_block_text( (string) $html, self::label( $product ) ) : (string) $html;
 	}
 }
