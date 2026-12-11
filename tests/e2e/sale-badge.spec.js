@@ -1,17 +1,16 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
-const { isBlock } = require( './theme' );
+const { isBlock, selectors } = require( './theme' );
 
-// Spec: docs/specs/0018-sale-percentage.md (S0018-AC1 to S0018-AC7, the badge text and look; AC5 is a unit test).
+// Spec: docs/specs/0018-sale-percentage.md (S0018-AC1 to S0018-AC9, the badge text and look; AC5 is a unit test).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
 
-// Frame (block theme) joins in slice 3 of the spec.
-test.beforeEach( () => {
-	test.skip( isBlock, 'Frame joins in slice 3 of spec 0018' );
-} );
-
 const badge = '.onsale';
+// On a block theme the cards carry the product sale badge block instead of the classic span.
+const cardBadge = isBlock
+	? '.wc-block-components-product-sale-badge__text'
+	: '.onsale';
 // The product's own badge; related products below may carry badges of their own.
 const ownBadge =
 	'.onsale:not(.related .onsale):not(.up-sells .onsale):not(.storekit-recent .onsale)';
@@ -22,8 +21,10 @@ test( 'S0018-AC1: a simple product 20% off reads "−20%" on its page and on its
 	await page.goto( '/product/demo-product-3/' );
 	await expect( page.locator( ownBadge ) ).toHaveText( '−20%' );
 	await page.goto( '/shop/' );
-	const card = page.locator( 'li.product', { hasText: 'Demo product 3' } );
-	await expect( card.locator( badge ) ).toHaveText( '−20%' );
+	const card = page.locator( selectors.productCard, {
+		hasText: 'Demo product 3',
+	} );
+	await expect( card.locator( cardBadge ) ).toHaveText( '−20%' );
 } );
 
 test( 'S0018-AC2: a variable product reads "Up to −N%" with the largest discount', async ( {
@@ -70,9 +71,10 @@ test( 'S0018-AC6: cards and a product page with the badge have no serious axe vi
 		'/product/sample-variable-laptop/',
 	] ) {
 		await page.goto( path );
-		await expect( page.locator( badge ).first() ).toBeVisible();
+		const target = path === '/shop/' ? cardBadge : badge;
+		await expect( page.locator( target ).first() ).toBeVisible();
 		const results = await new AxeBuilder( { page } )
-			.include( badge )
+			.include( target )
 			.analyze();
 		const serious = results.violations
 			.filter( ( v ) =>
@@ -88,15 +90,17 @@ test( 'S0018-AC7: at 390px the badge on a card stays on the screen, off the titl
 } ) => {
 	await page.setViewportSize( { width: 390, height: 800 } );
 	await page.goto( '/shop/' );
-	const card = page.locator( 'li.product:has(.onsale)' ).first();
-	await expect( card.locator( badge ) ).toBeVisible();
+	const card = page
+		.locator( `${ selectors.productCard }:has(${ cardBadge })` )
+		.first();
+	await expect( card.locator( cardBadge ) ).toBeVisible();
 	const overflow = await page.evaluate(
 		() =>
 			document.documentElement.scrollWidth -
 			document.documentElement.clientWidth
 	);
 	expect( overflow ).toBeLessThanOrEqual( 0 );
-	const badgeBox = await card.locator( badge ).boundingBox();
+	const badgeBox = await card.locator( cardBadge ).boundingBox();
 	// WooCommerce lets the badge overhang the card corner by a few pixels; it must stay on the screen.
 	expect( badgeBox ).toBeTruthy();
 	if ( badgeBox ) {
@@ -104,10 +108,39 @@ test( 'S0018-AC7: at 390px the badge on a card stays on the screen, off the titl
 		expect( badgeBox.x + badgeBox.width ).toBeLessThanOrEqual( 390 );
 	}
 	// The badge sits over the image, not over the title.
-	const title = await card
-		.locator( '.woocommerce-loop-product__title' )
-		.boundingBox();
+	const title = await card.locator( selectors.productTitle ).boundingBox();
 	if ( title && badgeBox ) {
 		expect( badgeBox.y + badgeBox.height <= title.y + 1 ).toBe( true );
 	}
+} );
+
+test( 'S0018-AC8: the badge adds no script, no external request and no cookie', async ( {
+	page,
+	baseURL,
+} ) => {
+	const origin = new URL( baseURL || 'http://localhost' ).origin;
+	const external = [];
+	page.on( 'request', ( request ) => {
+		const url = request.url();
+		if ( ! url.startsWith( origin ) && ! /^(data|blob):/.test( url ) ) {
+			external.push( url );
+		}
+	} );
+	await page.goto( '/product/demo-product-3/' );
+	await expect( page.locator( ownBadge ) ).toBeVisible();
+	await expect( page.locator( 'script[src*="sale"]' ) ).toHaveCount( 0 );
+	expect( external ).toEqual( [] );
+	const cookies = ( await page.context().cookies() ).filter( ( cookie ) =>
+		cookie.name.startsWith( 'storekit' )
+	);
+	expect( cookies ).toEqual( [] );
+} );
+
+test( 'S0018-AC9: the badge wording is Ukrainian in the Ukrainian locale', async ( {
+	page,
+} ) => {
+	await page.goto( '/product/sample-variable-laptop/' );
+	await expect( page.locator( ownBadge ) ).toHaveText( 'До \u221235%' );
+	await page.goto( '/product/sample-tiny-sale-laptop/' );
+	await expect( page.locator( ownBadge ) ).toHaveText( 'Знижка' );
 } );
