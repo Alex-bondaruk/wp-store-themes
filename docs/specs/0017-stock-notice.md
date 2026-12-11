@@ -1,6 +1,6 @@
 # Spec 0017: Stock notice
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-10
 - Approved: 2026-12-11 by the project owner (recommendations in the open questions accepted)
@@ -84,3 +84,4 @@ Server-rendered, no script, no request. One product object that WooCommerce has 
 ## Change log
 - 2026-12-10: drafted.
 - 2026-12-11: approved by the owner with the three recommendations. Slice 1 adds two demo products to the seed (low stock, uncounted stock).
+- 2026-12-11: implemented in three slices. Volt is a dark theme, so its notice uses lighter colours to keep 4.5:1 contrast. Ukrainian plural forms (1, 2 to 4, 5+) were checked against the compiled `.mo`; the e2e test covers the 2-unit form because the seed has no one-unit product.
