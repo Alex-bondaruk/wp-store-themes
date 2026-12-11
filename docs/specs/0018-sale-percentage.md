@@ -1,6 +1,6 @@
 # Spec 0018: Sale percentage badge
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-11
 - Approved: 2026-12-11 by the project owner (recommendations in the open questions accepted)
@@ -80,3 +80,4 @@ Server-rendered; for variable products WooCommerce's cached variation prices are
 ## Change log
 - 2026-12-11: drafted.
 - 2026-12-11: approved by the owner with the three recommendations. Slice 1 adds a 35% variation to the variable demo product and a tiny-sale demo product to the seed.
+- 2026-12-11: implemented in three slices. Open question 3 answered: the block badge ignores `woocommerce_sale_flash`, so a block render filter swaps its text. The two extra demo products pushed the catalog to a second page, which showed that Frame's block pagination had targets under 44 px; fixed in the theme CSS.

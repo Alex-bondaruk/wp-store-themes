@@ -111,6 +111,7 @@ must be rechecked after WooCommerce updates.
 | Template parts do not run shortcodes | A `[storekit_search]` shortcode block in the header pattern prints as plain text | Leave an empty group with a class in the pattern and fill it with a `render_block_core/group` filter (spec 0015) |
 | WooCommerce fires `woocommerce_after_single_product` inside the block product template too | The sticky bar would print twice | Remove the classic hook in `drop_classic_control_hooks` and place a `[storekit_sticky_cart]` shortcode block at the end of `single-product.html` (spec 0016) |
 | WooCommerce prints its stock line inside the add-to-cart template of the block product page | A second stock statement next to the plugin's notice | One filter (`woocommerce_get_stock_html`) hides it for every theme with `storekit-stock`; Frame also drops the classic hook and places a `[storekit_stock]` shortcode block after the price block (spec 0017) |
+| The sale badge block does not use `woocommerce_sale_flash` | Cards would keep "Sale" while the product page shows the percentage | A `render_block_woocommerce/product-sale-badge` filter swaps the visible and the screen-reader text (spec 0018) |
 
 Not measured: how many of these patches the classic themes need. Pure passes the same gates, but its own workarounds were not compared line by line.
 
