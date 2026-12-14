@@ -1,6 +1,6 @@
 # Spec 0020: Quantity stepper
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-14
 - Approved: 2026-12-14 by the project owner (recommendations in the open questions accepted)
@@ -85,3 +85,4 @@ About 1 KB of script, deferred, only where a quantity field exists.
 ## Change log
 - 2026-12-14: drafted.
 - 2026-12-14: approved by the owner with the three recommendations.
+- 2026-12-14: implemented in three slices. Open question 3 answered: the Frame product page renders the classic `input.qty`, so the same script and styling apply; its block cart keeps WooCommerce's own stepper and the script skips it (AC4 is skipped there).
