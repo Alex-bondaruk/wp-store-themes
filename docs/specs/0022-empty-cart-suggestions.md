@@ -1,8 +1,9 @@
 # Spec 0022: Empty cart suggestions
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-14
+- Approved: 2026-12-14 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0014 (recently viewed: same storage module and card route), spec 0011 (wishlist), spec 0019 (shipping
   progress: the cart page already carries store-kit blocks)
 
@@ -84,3 +85,4 @@ Frame is checked with Lighthouse before the slice is pushed (lesson of spec 0019
 
 ## Change log
 - 2026-12-14: drafted.
+- 2026-12-14: approved by the owner with the three recommendations.
