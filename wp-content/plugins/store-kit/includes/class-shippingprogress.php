@@ -24,6 +24,47 @@ class ShippingProgress {
 	public static function init(): void {
 		add_shortcode( 'storekit_shipping_progress', array( self::class, 'render' ) );
 		add_action( 'woocommerce_before_cart_table', array( self::class, 'print_notice' ) );
+		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue_block_script' ) );
+	}
+
+	/**
+	 * Block themes only: the block cart and mini cart update in the browser, so a small script keeps the notice in
+	 * step with the cart data (classic themes refresh the whole cart form and need no script).
+	 *
+	 * @return void
+	 */
+	public static function enqueue_block_script(): void {
+		if ( ! current_theme_supports( self::THEME_SUPPORT ) || ! wp_is_block_theme() ) {
+			return;
+		}
+		$rule = self::lookup();
+		if ( ! $rule ) {
+			return;
+		}
+		wp_enqueue_script(
+			'storekit-shipping-progress',
+			plugins_url( 'assets/js/shipping-progress.js', dirname( __DIR__ ) . '/store-kit.php' ),
+			array( 'wp-data', 'wc-blocks-data-store' ),
+			VERSION,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+		wp_add_inline_script(
+			'storekit-shipping-progress',
+			'window.storekitShipping = ' . wp_json_encode(
+				array(
+					'threshold'       => $rule['threshold'],
+					'ignoreDiscounts' => $rule['ignore_discounts'],
+					'inclTax'         => (bool) self::cart()?->display_prices_including_tax(),
+					/* translators: %s: formatted amount still missing. */
+					'add'             => __( 'Add %s more for free delivery', 'store-kit' ),
+					'reached'         => __( 'Free delivery is included', 'store-kit' ),
+				)
+			) . ';',
+			'before'
+		);
 	}
 
 	/**
