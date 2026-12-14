@@ -66,7 +66,7 @@ test( 'S0021-AC4: a failed add shows no confirmation', async ( { page } ) => {
 			contentType: 'application/json',
 			body: JSON.stringify( {
 				error: true,
-				product_url: 'http://localhost:8103/shop/',
+				product_url: '/shop/',
 			} ),
 		} )
 	);
