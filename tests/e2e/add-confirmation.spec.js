@@ -1,14 +1,15 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
+const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0021-add-to-cart-confirmation.md (S0021-AC1 to S0021-AC10, the catalog confirmation).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
-// The classic themes are covered; Frame joins in the last slice.
 
 const region = '[data-storekit-add]';
-const card = ( n ) => `li.product:has(a[href*="/demo-product-${ n }/"])`;
-const addButton = ( n ) => `${ card( n ) } a.add_to_cart_button`;
+const cardRoot = isBlock ? '.wc-block-product' : 'li.product';
+const card = ( n ) => `${ cardRoot }:has(a[href*="/demo-product-${ n }/"])`;
+const addButton = ( n ) => `${ card( n ) } .add_to_cart_button`;
 
 test( 'S0021-AC1: a successful add names the product and offers a link to the cart', async ( {
 	page,
@@ -61,15 +62,25 @@ test( 'S0021-AC3: the message goes away after five seconds or on Escape, and foc
 } );
 
 test( 'S0021-AC4: a failed add shows no confirmation', async ( { page } ) => {
-	await page.route( '**/?wc-ajax=add_to_cart', ( route ) =>
-		route.fulfill( {
-			contentType: 'application/json',
-			body: JSON.stringify( {
-				error: true,
-				product_url: '/shop/',
-			} ),
-		} )
-	);
+	if ( isBlock ) {
+		await page.route( '**/wc/store/v1/batch**', ( route ) =>
+			route.fulfill( {
+				status: 500,
+				contentType: 'application/json',
+				body: JSON.stringify( { code: 'failed', message: 'Failed' } ),
+			} )
+		);
+	} else {
+		await page.route( '**/?wc-ajax=add_to_cart', ( route ) =>
+			route.fulfill( {
+				contentType: 'application/json',
+				body: JSON.stringify( {
+					error: true,
+					product_url: '/shop/',
+				} ),
+			} )
+		);
+	}
 	await page.goto( '/shop/' );
 	await page.locator( addButton( 1 ) ).click();
 	await page.waitForTimeout( 1000 );
@@ -88,9 +99,11 @@ test( 'S0021-AC5: the sticky bar add shows WooCommerce notice once and no second
 		window.scrollTo( 0, document.body.scrollHeight )
 	);
 	await page.locator( '[data-storekit-sticky] button' ).click();
-	await expect( page.locator( '.woocommerce-message' ) ).toContainText(
-		'Demo product 1'
-	);
+	await expect(
+		page.locator(
+			'.woocommerce-message, .wc-block-components-notice-banner'
+		)
+	).toContainText( 'Demo product 1' );
 	await expect( page.locator( region ) ).not.toHaveAttribute(
 		'data-open',
 		''
@@ -155,5 +168,47 @@ test( 'S0021-AC8: with reduced motion the message does not animate', async ( {
 	await expect( page.locator( region ) ).toHaveCSS(
 		'animation-name',
 		'none'
+	);
+} );
+
+test( 'S0021-AC9: the script is local and deferred, and adds no external request or cookie', async ( {
+	page,
+	baseURL,
+} ) => {
+	const external = [];
+	page.on( 'request', ( r ) => {
+		if (
+			! /^(data|blob|about):/.test( r.url() ) &&
+			! r.url().startsWith( baseURL || '' )
+		) {
+			external.push( r.url() );
+		}
+	} );
+	await page.goto( '/shop/' );
+	const script = page.locator( 'script[src*="add-confirmation.js"]' );
+	await expect( script ).toHaveCount( 1 );
+	await expect( script ).toHaveAttribute( 'defer', /.*/ );
+	await page.locator( addButton( 1 ) ).click();
+	await expect( page.locator( region ) ).toHaveAttribute( 'data-open', '' );
+	expect( external ).toEqual( [] );
+	const names = ( await page.context().cookies() ).map( ( c ) => c.name );
+	expect( names.filter( ( n ) => /storekit/i.test( n ) ) ).toEqual( [] );
+} );
+
+test( 'S0021-AC10: in the Ukrainian locale the message is Ukrainian', async ( {
+	page,
+} ) => {
+	await page.goto( '/shop/' );
+	const lang = await page.locator( 'html' ).getAttribute( 'lang' );
+	test.skip(
+		! /^uk/.test( lang || '' ),
+		'The site runs in another language'
+	);
+	await page.locator( addButton( 1 ) ).click();
+	await expect( page.locator( region ) ).toContainText(
+		'Додано в кошик: Demo product 1'
+	);
+	await expect( page.locator( `${ region } a` ) ).toHaveText(
+		'Переглянути кошик'
 	);
 } );
