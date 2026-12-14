@@ -27,6 +27,7 @@ require_once __DIR__ . '/includes/class-filters.php';
 require_once __DIR__ . '/includes/class-recent.php';
 require_once __DIR__ . '/includes/class-stickycart.php';
 require_once __DIR__ . '/includes/class-salebadge.php';
+require_once __DIR__ . '/includes/class-quantitystepper.php';
 require_once __DIR__ . '/includes/class-shippingprogress.php';
 require_once __DIR__ . '/includes/class-stock.php';
 require_once __DIR__ . '/includes/class-suggest.php';
@@ -43,6 +44,7 @@ StickyCart::init();
 Stock::init();
 SaleBadge::init();
 ShippingProgress::init();
+QuantityStepper::init();
 Suggest::init();
 
 add_action(
