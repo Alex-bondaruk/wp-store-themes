@@ -1,8 +1,9 @@
 # Spec 0021: Add-to-cart confirmation
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-14
+- Approved: 2026-12-14 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0016 (sticky bar adds by clicking the real button), spec 0020 (quantity stepper), spec 0019 (shipping
   progress)
 
@@ -83,3 +84,4 @@ is checked with Lighthouse before the slice is pushed (lesson of spec 0019).
 
 ## Change log
 - 2026-12-14: drafted.
+- 2026-12-14: approved by the owner with the three recommendations.
