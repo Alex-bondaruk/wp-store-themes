@@ -39,7 +39,7 @@ on the product page (it stays; this spec covers the ajax adds).
 | S0021-AC2 | Given a message is shown, when a second product is added, then there is still one message and it names the second product | `tests/e2e/add-confirmation.spec.js` |
 | S0021-AC3 | Given a message is shown, when five seconds pass or Escape is pressed, then it disappears; keyboard focus does not move | `tests/e2e/add-confirmation.spec.js` |
 | S0021-AC4 | Given an add that fails (out of stock, error), when the response returns, then no confirmation appears | `tests/e2e/add-confirmation.spec.js` |
-| S0021-AC5 | Given the sticky bar adds a product (spec 0016), when it succeeds, then the same confirmation appears | `tests/e2e/add-confirmation.spec.js` |
+| S0021-AC5 | Given the sticky bar adds a product (spec 0016), when it succeeds, then the reloaded page shows WooCommerce's own notice naming the product, and no second confirmation appears | `tests/e2e/add-confirmation.spec.js` |
 | S0021-AC6 | Given the message, when assistive technology is used, then it sits in a polite live region that exists before the add and is announced once | `tests/e2e/add-confirmation.spec.js` |
 | S0021-AC7 | Given any theme, when the message is shown, then axe reports no serious or critical violations, the text has 4.5:1 contrast, the link target is at least 44 px and the message does not cover the sticky bar or cause horizontal scroll at 390 px | `tests/e2e/add-confirmation.spec.js` |
 | S0021-AC8 | Given reduced motion is requested, when the message appears, then it does not animate | `tests/e2e/add-confirmation.spec.js` |
@@ -85,3 +85,4 @@ is checked with Lighthouse before the slice is pushed (lesson of spec 0019).
 ## Change log
 - 2026-12-14: drafted.
 - 2026-12-14: approved by the owner with the three recommendations.
+- 2026-12-14: AC5 corrected during slice 2. The sticky bar submits the product form, which reloads the page and prints WooCommerce's own notice (already announced as an alert), so the ajax confirmation has nothing to add there; the criterion now checks that exactly one message appears. This also resolves the conflict with open question 3.
