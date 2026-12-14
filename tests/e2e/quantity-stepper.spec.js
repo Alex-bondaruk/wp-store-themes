@@ -1,16 +1,10 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const { isBlock } = require( './theme' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
 
 // Spec: docs/specs/0020-quantity-stepper.md (S0020-AC1 to S0020-AC10, the quantity buttons).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh (Demo product 1 has stock 10, the low-stock laptop has 2).
-// The classic themes are covered; Frame joins in the last slice.
-
-const slice = [ 'pure', 'volt', 'folio', 'mart', 'norm' ];
-test.skip(
-	! slice.includes( process.env.THEME_SLUG || 'pure' ),
-	'this theme joins in a later slice'
-);
 
 const product = '/product/demo-product-1/';
 const lowStock = '/product/sample-low-stock-laptop/';
@@ -63,6 +57,7 @@ test( 'S0020-AC3: at the stock limit "+" is disabled and the value never exceeds
 test( 'S0020-AC4: in the cart the buttons change a line and the update applies it', async ( {
 	page,
 } ) => {
+	test.skip( isBlock, 'The block cart has its own stepper' );
 	await page.goto( product );
 	await page.locator( 'button[name="add-to-cart"]' ).click();
 	await page.waitForLoadState( 'networkidle' );
@@ -94,7 +89,11 @@ test( 'S0020-AC5: the sticky bar adds the chosen quantity', async ( {
 	await page.waitForLoadState( 'networkidle' );
 	await page.goto( '/cart/' );
 	await expect(
-		page.locator( '.woocommerce-cart-form input.qty' )
+		page.locator(
+			isBlock
+				? '.wc-block-components-quantity-selector__input'
+				: '.woocommerce-cart-form input.qty'
+		)
 	).toHaveValue( '3' );
 } );
 
@@ -141,4 +140,62 @@ test( 'S0020-AC7: each button is at least 44px, also at 390px without horizontal
 			document.documentElement.clientWidth
 	);
 	expect( overflow ).toBe( false );
+} );
+
+test( 'S0020-AC8: with JavaScript off the number field is plain and works', async ( {
+	browser,
+	baseURL,
+} ) => {
+	const context = await browser.newContext( {
+		javaScriptEnabled: false,
+		baseURL,
+	} );
+	const page = await context.newPage();
+	await page.goto( product );
+	await expect( page.locator( 'form.cart input.qty' ) ).toBeVisible();
+	await expect( page.locator( '[data-storekit-qty-step]' ) ).toHaveCount( 0 );
+	await page.locator( 'form.cart input.qty' ).fill( '3' );
+	await expect( page.locator( 'form.cart input.qty' ) ).toHaveValue( '3' );
+	await context.close();
+} );
+
+test( 'S0020-AC9: the script is local and deferred, and adds no external request or cookie', async ( {
+	page,
+	baseURL,
+} ) => {
+	const external = [];
+	page.on( 'request', ( r ) => {
+		if (
+			! /^(data|blob|about):/.test( r.url() ) &&
+			! r.url().startsWith( baseURL || '' )
+		) {
+			external.push( r.url() );
+		}
+	} );
+	await page.goto( product );
+	const script = page.locator( 'script[src*="quantity-stepper.js"]' );
+	await expect( script ).toHaveCount( 1 );
+	await expect( script ).toHaveAttribute( 'defer', /.*/ );
+	expect( external ).toEqual( [] );
+	const names = ( await page.context().cookies() ).map( ( c ) => c.name );
+	expect( names.filter( ( n ) => /storekit/i.test( n ) ) ).toEqual( [] );
+} );
+
+test( 'S0020-AC10: in the Ukrainian locale the button names are Ukrainian', async ( {
+	page,
+} ) => {
+	await page.goto( product );
+	const lang = await page.locator( 'html' ).getAttribute( 'lang' );
+	test.skip(
+		! /^uk/.test( lang || '' ),
+		'The site runs in another language'
+	);
+	await expect( page.locator( `form.cart ${ minus }` ) ).toHaveAttribute(
+		'aria-label',
+		'Зменшити кількість'
+	);
+	await expect( page.locator( `form.cart ${ plus }` ) ).toHaveAttribute(
+		'aria-label',
+		'Збільшити кількість'
+	);
 } );
