@@ -28,13 +28,13 @@ class ShippingProgress {
 	}
 
 	/**
-	 * Block themes only: the block cart and mini cart update in the browser, so a small script keeps the notice in
+	 * Block themes, cart page only: the block cart updates in the browser, so a small script keeps the notice in
 	 * step with the cart data (classic themes refresh the whole cart form and need no script).
 	 *
 	 * @return void
 	 */
 	public static function enqueue_block_script(): void {
-		if ( ! current_theme_supports( self::THEME_SUPPORT ) || ! wp_is_block_theme() ) {
+		if ( ! current_theme_supports( self::THEME_SUPPORT ) || ! wp_is_block_theme() || ! function_exists( 'is_cart' ) || ! is_cart() ) {
 			return;
 		}
 		$rule = self::lookup();
