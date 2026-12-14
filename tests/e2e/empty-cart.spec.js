@@ -1,8 +1,12 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0022-empty-cart-suggestions.md (S0022-AC1 to S0022-AC9, suggestions under the empty cart).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh. The history is the one from spec 0014 (localStorage).
+
+// Frame opts in with slice 3 of the spec; until then its suite skips these tests.
+test.skip( isBlock, 'Frame opts in with slice 3 (spec 0022)' );
 
 const section = '[data-storekit-empty-cart]';
 const cards = `${ section } .storekit-recent__item`;
