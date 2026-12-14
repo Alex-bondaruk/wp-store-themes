@@ -9,7 +9,7 @@ Each template implements the same pages so that clients can compare directions p
 | Company | About us, contacts, delivery and payment, returns, FAQ |
 | Content | Blog index, blog post |
 | Legal and system | Privacy policy, terms, 404 |
-| Later phase | Wishlist, compare (planned, skipped in the first version) |
+| Shopper tools | Wishlist, compare (specs 0011 and 0012; both are pages in every theme) |
 
 Default content: lorem ipsum text, gradient placeholders for images, and demo products. Real copy, photos and legal
 texts come from the client; they are never invented.
