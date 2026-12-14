@@ -265,3 +265,9 @@ msgstr "Знижка"
 
 msgid "Up to %s"
 msgstr "До %s"
+
+msgid "Add %s more for free delivery"
+msgstr "Додайте ще %s до безкоштовної доставки"
+
+msgid "Free delivery is included"
+msgstr "Доставка безкоштовна"
