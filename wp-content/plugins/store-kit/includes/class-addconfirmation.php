@@ -34,7 +34,7 @@ class AddConfirmation {
 	 * @return bool
 	 */
 	public static function applies(): bool {
-		if ( ! current_theme_supports( self::THEME_SUPPORT ) || wp_is_block_theme() || ! function_exists( 'is_cart' ) ) {
+		if ( ! current_theme_supports( self::THEME_SUPPORT ) || ! function_exists( 'is_cart' ) ) {
 			return false;
 		}
 		return ! ( is_cart() || is_checkout() || is_account_page() );
@@ -52,7 +52,7 @@ class AddConfirmation {
 		wp_enqueue_script(
 			self::HANDLE,
 			plugins_url( 'assets/js/add-confirmation.js', dirname( __DIR__ ) . '/store-kit.php' ),
-			array( 'jquery' ),
+			wp_is_block_theme() ? array() : array( 'jquery' ),
 			VERSION,
 			array(
 				'strategy'  => 'defer',

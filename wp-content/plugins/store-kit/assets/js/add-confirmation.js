@@ -9,7 +9,7 @@
 	const config = window.storekitAdd;
 	const region = document.querySelector( '[data-storekit-add]' );
 	const $ = window.jQuery;
-	if ( ! config || ! region || ! $ ) {
+	if ( ! config || ! region ) {
 		return;
 	}
 	const text = region.querySelector( '[data-storekit-add-text]' );
@@ -33,19 +33,42 @@
 	function nameOf( button ) {
 		const card = button.closest( 'li.product, .product' );
 		const title =
-			card && card.querySelector( '.woocommerce-loop-product__title' );
+			card &&
+			card.querySelector(
+				'.woocommerce-loop-product__title, .wp-block-post-title'
+			);
 		return title ? title.textContent.trim() : '';
 	}
 
-	$( document.body ).on(
-		'added_to_cart',
-		function ( event, fragments, hash, $button ) {
-			const button = $button && $button[ 0 ];
-			if ( button ) {
-				show( nameOf( button ) );
+	// Classic themes: WooCommerce's ajax add fires a jQuery event that carries the clicked button.
+	if ( $ ) {
+		$( document.body ).on(
+			'added_to_cart',
+			function ( event, fragments, hash, $button ) {
+				const button = $button && $button[ 0 ];
+				if ( button ) {
+					show( nameOf( button ) );
+				}
 			}
+		);
+	}
+
+	// Block themes: the product button block announces a successful add with a DOM event but no product, so the
+	// name comes from the last card button the visitor pressed.
+	let lastCard = null;
+	document.addEventListener( 'click', ( event ) => {
+		const target = event.target.closest
+			? event.target.closest(
+					'.wp-block-button__link.add_to_cart_button'
+				)
+			: null;
+		lastCard = target;
+	} );
+	document.body.addEventListener( 'wc-blocks_added_to_cart', () => {
+		if ( lastCard ) {
+			show( nameOf( lastCard ) );
 		}
-	);
+	} );
 
 	document.addEventListener( 'keydown', ( event ) => {
 		if ( 'Escape' === event.key && region.hasAttribute( 'data-open' ) ) {
