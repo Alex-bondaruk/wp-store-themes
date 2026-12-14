@@ -1,8 +1,9 @@
 # Spec 0020: Quantity stepper
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-14
+- Approved: 2026-12-14 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0016 (sticky bar: reads the same quantity field), spec 0019 (shipping progress: a quantity change refreshes
   the cart form)
 
@@ -83,3 +84,4 @@ About 1 KB of script, deferred, only where a quantity field exists.
 
 ## Change log
 - 2026-12-14: drafted.
+- 2026-12-14: approved by the owner with the three recommendations.
