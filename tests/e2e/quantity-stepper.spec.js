@@ -1,11 +1,12 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
 
 // Spec: docs/specs/0020-quantity-stepper.md (S0020-AC1 to S0020-AC10, the quantity buttons).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh (Demo product 1 has stock 10, the low-stock laptop has 2).
-// Slice 1 covers Pure; the other themes join in later slices.
+// The classic themes are covered; Frame joins in the last slice.
 
-const slice = [ 'pure' ];
+const slice = [ 'pure', 'volt', 'folio', 'mart', 'norm' ];
 test.skip(
 	! slice.includes( process.env.THEME_SLUG || 'pure' ),
 	'this theme joins in a later slice'
@@ -95,4 +96,49 @@ test( 'S0020-AC5: the sticky bar adds the chosen quantity', async ( {
 	await expect(
 		page.locator( '.woocommerce-cart-form input.qty' )
 	).toHaveValue( '3' );
+} );
+
+test( 'S0020-AC6: the controls have names, a labelled group and no serious axe violations', async ( {
+	page,
+} ) => {
+	await page.goto( product );
+	await expect( page.locator( `form.cart ${ minus }` ) ).toHaveAccessibleName(
+		/\S/
+	);
+	await expect( page.locator( `form.cart ${ plus }` ) ).toHaveAccessibleName(
+		/\S/
+	);
+	await expect( page.locator( 'form.cart .quantity' ) ).toHaveAttribute(
+		'role',
+		'group'
+	);
+	await expect( page.locator( 'form.cart .quantity' ) ).toHaveAttribute(
+		'aria-label',
+		/\S/
+	);
+	const results = await new AxeBuilder( { page } )
+		.include( 'form.cart .quantity' )
+		.analyze();
+	const bad = results.violations.filter( ( v ) =>
+		[ 'serious', 'critical' ].includes( v.impact || '' )
+	);
+	expect( bad.map( ( v ) => v.id ) ).toEqual( [] );
+} );
+
+test( 'S0020-AC7: each button is at least 44px, also at 390px without horizontal scroll', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 800 } );
+	await page.goto( product );
+	for ( const sel of [ minus, plus ] ) {
+		const box = await page.locator( `form.cart ${ sel }` ).boundingBox();
+		expect( box.width ).toBeGreaterThanOrEqual( 44 );
+		expect( box.height ).toBeGreaterThanOrEqual( 44 );
+	}
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth >
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBe( false );
 } );
