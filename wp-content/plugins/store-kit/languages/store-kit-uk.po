@@ -280,3 +280,9 @@ msgstr "Збільшити кількість"
 
 msgid "Quantity"
 msgstr "Кількість"
+
+msgid "Added to cart: %s"
+msgstr "Додано в кошик: %s"
+
+msgid "View cart"
+msgstr "Переглянути кошик"
