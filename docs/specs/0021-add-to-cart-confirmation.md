@@ -1,6 +1,6 @@
 # Spec 0021: Add-to-cart confirmation
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-14
 - Approved: 2026-12-14 by the project owner (recommendations in the open questions accepted)
@@ -86,3 +86,4 @@ is checked with Lighthouse before the slice is pushed (lesson of spec 0019).
 - 2026-12-14: drafted.
 - 2026-12-14: approved by the owner with the three recommendations.
 - 2026-12-14: AC5 corrected during slice 2. The sticky bar submits the product form, which reloads the page and prints WooCommerce's own notice (already announced as an alert), so the ajax confirmation has nothing to add there; the criterion now checks that exactly one message appears. This also resolves the conflict with open question 3.
+- 2026-12-14: implemented in three slices. Open question 1 answered: the Frame product button block fires a `wc-blocks_added_to_cart` DOM event on `document.body` after a successful Store API add, with no product in it, so the script remembers the last pressed card button and takes the name from its card. This needs no `wp-data`, so Frame pages load no extra dependency. A failed Store API answer fires no event, so nothing shows.
