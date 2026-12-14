@@ -28,6 +28,7 @@ function setup(): void {
 	add_theme_support( 'storekit-shipping-progress' );
 	add_theme_support( 'storekit-quantity' );
 	add_theme_support( 'storekit-add-confirmation' );
+	add_theme_support( 'storekit-empty-cart' );
 	add_theme_support( 'woocommerce' );
 	add_theme_support( 'wc-product-gallery-slider' );
 
