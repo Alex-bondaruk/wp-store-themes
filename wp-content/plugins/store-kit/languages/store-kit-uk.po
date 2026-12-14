@@ -271,3 +271,12 @@ msgstr "Додайте ще %s до безкоштовної доставки"
 
 msgid "Free delivery is included"
 msgstr "Доставка безкоштовна"
+
+msgid "Decrease quantity"
+msgstr "Зменшити кількість"
+
+msgid "Increase quantity"
+msgstr "Збільшити кількість"
+
+msgid "Quantity"
+msgstr "Кількість"

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T21:11:36+00:00\n"
+"POT-Creation-Date: 2026-12-14T11:24:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: store-kit\n"
@@ -220,6 +220,18 @@ msgstr ""
 
 #: includes/class-filters.php:435
 msgid "Apply filters"
+msgstr ""
+
+#: includes/class-quantitystepper.php:70
+msgid "Decrease quantity"
+msgstr ""
+
+#: includes/class-quantitystepper.php:71
+msgid "Increase quantity"
+msgstr ""
+
+#: includes/class-quantitystepper.php:72
+msgid "Quantity"
 msgstr ""
 
 #: includes/class-recent.php:74
