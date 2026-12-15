@@ -1,5 +1,6 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
 const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0023-product-image-lightbox.md (S0023-AC1 to S0023-AC10, WooCommerce's lightbox).
@@ -75,18 +76,84 @@ test( 'S0023-AC4: the next control and the right arrow key show the next image',
 	await expect( counter ).toHaveText( /2\s*\/\s*2/ );
 } );
 
-test( 'S0023-AC5: a product without images has no lightbox trigger and no error', async ( {
+test( 'S0023-AC5: a product without images has no image link to open and no error', async ( {
 	page,
 } ) => {
 	const errors = [];
 	page.on( 'pageerror', ( error ) => errors.push( error.message ) );
 	await page.goto( '/product/demo-product-1/' );
 	await page.waitForLoadState( 'networkidle' );
-	await expect(
-		page.locator( '.woocommerce-product-gallery__trigger' )
-	).toHaveCount( 0 );
+	// The image link is the trigger; the placeholder has none, so there is nothing to open.
+	await expect( page.locator( mainLink ) ).toHaveCount( 0 );
+	await expect( page.locator( '.pswp' ) ).not.toHaveClass( /pswp--open/ );
 	await expect( page.locator( '.woocommerce-product-gallery' ) ).toHaveClass(
 		/woocommerce-product-gallery--without-images/
 	);
 	expect( errors ).toEqual( [] );
+} );
+
+test( 'S0023-AC6: the open lightbox has no serious axe violations and 44px controls', async ( {
+	page,
+} ) => {
+	await openLightbox( page );
+	await page.waitForTimeout( 600 );
+	const results = await new AxeBuilder( { page } )
+		.include( '.pswp' )
+		.analyze();
+	const serious = results.violations
+		.filter( ( v ) => [ 'serious', 'critical' ].includes( v.impact || '' ) )
+		.map( ( v ) => `${ v.id } (${ v.impact })` );
+	expect( serious ).toEqual( [] );
+	const small = await page.evaluate( () =>
+		Array.from(
+			document.querySelectorAll(
+				'.pswp__button--close, .pswp__button--arrow--left, .pswp__button--arrow--right'
+			)
+		)
+			.filter( ( el ) => {
+				const r = el.getBoundingClientRect();
+				return r.width > 0 && ( r.width < 44 || r.height < 44 );
+			} )
+			.map( ( el ) => el.className )
+	);
+	expect( small ).toEqual( [] );
+} );
+
+test( 'S0023-AC7: at 390px the page has no horizontal scroll and the image fits the screen', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 800 } );
+	await openLightbox( page );
+	await page.waitForTimeout( 600 );
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth >
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBe( false );
+	const box = await page
+		.locator( `${ dialog } .pswp__img[src*="demo-gallery"]` )
+		.first()
+		.boundingBox();
+	expect( box ).not.toBeNull();
+	expect( box.width ).toBeLessThanOrEqual( 390 );
+} );
+
+test( 'S0023-AC8: with reduced motion the lightbox does not animate', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await openLightbox( page );
+	const durations = await page.evaluate( () =>
+		Array.from(
+			document.querySelectorAll( '.pswp, .pswp__bg, .pswp__scroll-wrap' )
+		).map( ( el ) => {
+			const style = window.getComputedStyle( el );
+			return [ style.transitionDuration, style.animationDuration ]
+				.join( ',' )
+				.split( ',' )
+				.map( ( value ) => parseFloat( value ) || 0 );
+		} )
+	);
+	expect( durations.flat().every( ( value ) => value === 0 ) ).toBe( true );
 } );
