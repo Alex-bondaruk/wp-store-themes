@@ -172,6 +172,56 @@ $tiny->set_sale_price( '999.5' );
 $tiny->save();
 wp_set_object_terms( $tiny->get_id(), $category_ids[0], 'product_cat' );
 
+// A product with two generated images for the lightbox (spec 0023). Hidden from the catalog, search and filters so
+// their counts stay as they are; it is reached by its address, /product/demo-lightbox/. Idempotent.
+$gallery_id = wc_get_product_id_by_sku( 'DEMO-GALLERY' );
+$gallery    = $gallery_id ? wc_get_product( $gallery_id ) : new WC_Product_Simple();
+if ( ! $gallery_id ) {
+	$gallery->set_name( 'Sample gallery laptop' );
+	$gallery->set_slug( 'demo-lightbox' );
+	$gallery->set_sku( 'DEMO-GALLERY' );
+	$gallery->set_regular_price( '2800' );
+	$gallery->set_status( 'publish' );
+	$gallery->set_catalog_visibility( 'hidden' );
+}
+$gallery->update_meta_data( $meta, '1' );
+$gallery->set_manage_stock( false );
+$gallery->set_stock_status( 'instock' );
+if ( ! $gallery->get_image_id() && function_exists( 'imagecreatetruecolor' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$attachment_ids = array();
+	foreach ( array( array( 40, 90, 160 ), array( 160, 90, 40 ) ) as $index => $rgb ) {
+		$canvas = imagecreatetruecolor( 1600, 1200 );
+		imagefill( $canvas, 0, 0, imagecolorallocate( $canvas, $rgb[0], $rgb[1], $rgb[2] ) );
+		imagestring( $canvas, 5, 20, 20, 'Gallery image ' . ( $index + 1 ), imagecolorallocate( $canvas, 255, 255, 255 ) );
+		ob_start();
+		imagejpeg( $canvas, null, 85 );
+		$bytes  = (string) ob_get_clean();
+		$upload = wp_upload_bits( 'demo-gallery-' . ( $index + 1 ) . '.jpg', null, $bytes );
+		if ( ! empty( $upload['error'] ) ) {
+			continue;
+		}
+		$attachment_id = wp_insert_attachment(
+			array(
+				'post_mime_type' => 'image/jpeg',
+				'post_title'     => 'Gallery image ' . ( $index + 1 ),
+				'post_status'    => 'inherit',
+			),
+			$upload['file'],
+			$gallery->get_id()
+		);
+		wp_update_attachment_metadata( $attachment_id, wp_generate_attachment_metadata( $attachment_id, $upload['file'] ) );
+		update_post_meta( $attachment_id, '_wp_attachment_image_alt', 'Gallery image ' . ( $index + 1 ) );
+		$attachment_ids[] = $attachment_id;
+	}
+	if ( $attachment_ids ) {
+		$gallery->set_image_id( array_shift( $attachment_ids ) );
+		$gallery->set_gallery_image_ids( $attachment_ids );
+	}
+}
+$gallery->save();
+wp_set_object_terms( $gallery->get_id(), $category_ids[0], 'product_cat' );
+
 // Keep them out of "Uncategorized", which would otherwise show up as the first category in the filters.
 foreach ( array( 'DEMO-VAR', 'DEMO-SOLD' ) as $extra_sku ) {
 	$extra_id = wc_get_product_id_by_sku( $extra_sku );
