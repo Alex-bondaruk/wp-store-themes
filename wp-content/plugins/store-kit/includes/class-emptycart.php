@@ -24,6 +24,7 @@ class EmptyCart {
 	 * @return void
 	 */
 	public static function init(): void {
+		add_shortcode( 'storekit_empty_cart', array( self::class, 'render' ) );
 		add_action( 'woocommerce_cart_is_empty', array( self::class, 'print_section' ), 30 );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ) );
 	}
@@ -51,7 +52,8 @@ class EmptyCart {
 		wp_enqueue_script(
 			self::HANDLE,
 			plugins_url( 'assets/js/empty-cart.js', dirname( __DIR__ ) . '/store-kit.php' ),
-			array( 'storekit-store', 'jquery' ),
+			// The block cart has no jQuery events; its script follows the cart store instead.
+			wp_is_block_theme() ? array( 'storekit-store', 'wp-data' ) : array( 'storekit-store', 'jquery' ),
 			VERSION,
 			array(
 				'strategy'  => 'defer',
@@ -80,7 +82,7 @@ class EmptyCart {
 		}
 		ob_start();
 		?>
-		<section class="storekit-recent storekit-recent--cart" aria-labelledby="storekit-empty-cart-title" hidden data-storekit-empty-cart
+		<section class="storekit-recent storekit-recent--cart" aria-labelledby="storekit-empty-cart-title" hidden data-storekit-empty-cart<?php echo wp_is_block_theme() ? ' data-block' : ''; ?>
 			data-endpoint="<?php echo esc_url( rest_url( Wishlist::REST_NS . Wishlist::REST_PATH ) ); ?>" data-max="<?php echo esc_attr( (string) self::MAX_ITEMS ); ?>">
 			<div class="storekit-recent__head">
 				<h2 id="storekit-empty-cart-title" class="storekit-recent__title"><?php esc_html_e( 'Recently viewed', 'store-kit' ); ?></h2>

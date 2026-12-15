@@ -73,9 +73,53 @@
 			.forEach( init );
 	}
 
-	scan();
-	// WooCommerce swaps the cart markup after an ajax update; the empty cart arrives with a new section.
-	if ( window.jQuery ) {
-		window.jQuery( document.body ).on( 'updated_wc_div', scan );
+	/**
+	 * The block cart (Frame) never reloads: its section is always in the page and follows the cart store.
+	 * Only a change between empty and filled does anything, so the store's many updates stay cheap.
+	 *
+	 * @param {HTMLElement} section The suggestions section.
+	 */
+	function followBlockCart( section ) {
+		let wasEmpty = null;
+		function check() {
+			let cart;
+			try {
+				cart = window.wp.data.select( 'wc/store/cart' );
+			} catch {
+				return;
+			}
+			if ( ! cart || ! cart.hasFinishedResolution( 'getCartData' ) ) {
+				return;
+			}
+			const empty = cart.getCartData().items.length === 0;
+			if ( empty === wasEmpty ) {
+				return;
+			}
+			wasEmpty = empty;
+			section.hidden = true;
+			section.querySelector(
+				'[data-storekit-empty-cart-list]'
+			).textContent = '';
+			if ( empty ) {
+				init( section );
+			}
+		}
+		window.wp.data.subscribe( check );
+		check();
+	}
+
+	const blockSection = document.querySelector(
+		'[data-storekit-empty-cart][data-block]'
+	);
+	if ( blockSection ) {
+		if ( window.wp && window.wp.data ) {
+			followBlockCart( blockSection );
+		}
+	} else {
+		scan();
+		// WooCommerce swaps the cart markup after an ajax update; the empty cart arrives with a new section.
+		if ( window.jQuery ) {
+			window.jQuery( document.body ).on( 'updated_wc_div', scan );
+		}
 	}
 } )();
