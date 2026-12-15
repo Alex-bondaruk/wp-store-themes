@@ -1,8 +1,9 @@
 # Spec 0023: Product image lightbox
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-15
+- Approved: 2026-12-15 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0010 (Frame block theme), spec 0016 (sticky add-to-cart), ADR 0004 (no external requests)
 
 ## Context
@@ -50,13 +51,15 @@ lightbox on the catalog cards, changing the gallery layout or the thumbnail stri
 - Theme CSS only restyles what is ours: the trigger icon position and size (44 px target), the colours of the
   backdrop and controls from each theme's tokens, and a reduced-motion rule that removes the open and close
   transitions.
-- Gallery images need a large source: the seed creates demo images wider than the displayed size so the lightbox has
-  more to show.
+- Gallery images need a large source: the seed generates 1600 px images so the lightbox has more to show than the
+  displayed size.
 
 ## Data, hooks and interfaces
 - Theme `functions.php` of all six themes: `add_theme_support( 'wc-product-gallery-lightbox' )`. No plugin class is
   needed unless slice 1 shows a gap PhotoSwipe cannot cover (see open question 1).
-- `scripts/seed-demo.php`: attaches a generated image (and a second one on one product) to demo products.
+- `scripts/seed-demo.php`: one extra demo product, "Sample gallery laptop" (`demo-lightbox`), hidden from the catalog,
+  with two generated images. It stays out of the shop, search and filters so their counts do not change; the plain
+  demo products keep no image and cover the placeholder case (AC5).
 
 ## Security and privacy
 No data stored or sent. PhotoSwipe is WooCommerce's own bundled copy; nothing is fetched from a CDN.
@@ -84,3 +87,4 @@ is pushed (lesson of specs 0019 and 0021). Large demo images must not break the 
 
 ## Change log
 - 2026-12-15: drafted.
+- 2026-12-15: approved by the owner with the three recommendations.
