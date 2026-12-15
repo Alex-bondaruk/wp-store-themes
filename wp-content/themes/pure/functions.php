@@ -30,6 +30,7 @@ function setup(): void {
 	add_theme_support( 'storekit-empty-cart' );
 	add_theme_support( 'html5', array( 'search-form', 'comment-list', 'comment-form', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support( 'woocommerce' );
+	add_theme_support( 'wc-product-gallery-lightbox' );
 	add_theme_support( 'wc-product-gallery-slider' );
 
 	register_nav_menus(
