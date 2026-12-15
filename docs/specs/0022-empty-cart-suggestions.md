@@ -1,6 +1,6 @@
 # Spec 0022: Empty cart suggestions
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-14
 - Approved: 2026-12-14 by the project owner (recommendations in the open questions accepted)
@@ -86,3 +86,8 @@ Frame is checked with Lighthouse before the slice is pushed (lesson of spec 0019
 ## Change log
 - 2026-12-14: drafted.
 - 2026-12-14: approved by the owner with the three recommendations.
+- 2026-12-14: implemented in three slices. Open question 1 answered: the Frame cart template carries a
+  `[storekit_empty_cart]` shortcode block after the cart content; the section is always in the page and the script
+  follows the `wc/store/cart` store (loaded with the `wp-data` dependency on the cart page only), showing the
+  suggestions when the store reports no items and hiding them again when an item is added. Classic themes print the
+  section from `woocommerce_cart_is_empty` and rescan after WooCommerce's `updated_wc_div` event.
