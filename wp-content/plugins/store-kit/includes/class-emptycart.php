@@ -25,6 +25,39 @@ class EmptyCart {
 	 */
 	public static function init(): void {
 		add_action( 'woocommerce_cart_is_empty', array( self::class, 'print_section' ), 30 );
+		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ) );
+	}
+
+	/**
+	 * Loads the script on the classic cart page, also while the cart still has items: removing the last one
+	 * swaps in the empty cart without a reload, and the script then fills the new section.
+	 *
+	 * @return void
+	 */
+	public static function enqueue(): void {
+		if ( ! current_theme_supports( self::THEME_SUPPORT ) || ! function_exists( 'is_cart' ) || ! is_cart() ) {
+			return;
+		}
+		wp_register_script(
+			'storekit-store',
+			plugins_url( 'assets/js/store.js', dirname( __DIR__ ) . '/store-kit.php' ),
+			array(),
+			VERSION,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+		wp_enqueue_script(
+			self::HANDLE,
+			plugins_url( 'assets/js/empty-cart.js', dirname( __DIR__ ) . '/store-kit.php' ),
+			array( 'storekit-store', 'jquery' ),
+			VERSION,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 	}
 
 	/**
@@ -45,26 +78,6 @@ class EmptyCart {
 		if ( ! current_theme_supports( self::THEME_SUPPORT ) || ! function_exists( 'is_cart' ) || ! is_cart() ) {
 			return '';
 		}
-		wp_register_script(
-			'storekit-store',
-			plugins_url( 'assets/js/store.js', dirname( __DIR__ ) . '/store-kit.php' ),
-			array(),
-			VERSION,
-			array(
-				'strategy'  => 'defer',
-				'in_footer' => true,
-			)
-		);
-		wp_enqueue_script(
-			self::HANDLE,
-			plugins_url( 'assets/js/empty-cart.js', dirname( __DIR__ ) . '/store-kit.php' ),
-			array( 'storekit-store' ),
-			VERSION,
-			array(
-				'strategy'  => 'defer',
-				'in_footer' => true,
-			)
-		);
 		ob_start();
 		?>
 		<section class="storekit-recent storekit-recent--cart" aria-labelledby="storekit-empty-cart-title" hidden data-storekit-empty-cart

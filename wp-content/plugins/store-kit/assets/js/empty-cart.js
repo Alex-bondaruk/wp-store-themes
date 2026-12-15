@@ -36,12 +36,15 @@
 	}
 
 	function init( section ) {
+		const list = section.querySelector( '[data-storekit-empty-cart-list]' );
+		if ( list.children.length ) {
+			return;
+		}
 		const max = parseInt( section.dataset.max, 10 ) || 4;
 		const ids = store.read( KEY ).slice( 0, max );
 		if ( ! ids.length ) {
 			return;
 		}
-		const list = section.querySelector( '[data-storekit-empty-cart-list]' );
 		window
 			.fetch( section.dataset.endpoint + '?ids=' + ids.join( ',' ) )
 			.then( function ( response ) {
@@ -64,5 +67,15 @@
 			} );
 	}
 
-	document.querySelectorAll( '[data-storekit-empty-cart]' ).forEach( init );
+	function scan() {
+		document
+			.querySelectorAll( '[data-storekit-empty-cart]' )
+			.forEach( init );
+	}
+
+	scan();
+	// WooCommerce swaps the cart markup after an ajax update; the empty cart arrives with a new section.
+	if ( window.jQuery ) {
+		window.jQuery( document.body ).on( 'updated_wc_div', scan );
+	}
 } )();
