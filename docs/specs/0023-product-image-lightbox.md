@@ -38,7 +38,7 @@ lightbox on the catalog cards, changing the gallery layout or the thumbnail stri
 | S0023-AC2 | Given the lightbox is open, when Escape is pressed or the close button is used, then it closes and focus returns to the image link | `tests/e2e/lightbox.spec.js` |
 | S0023-AC3 | Given the lightbox is open, when Tab is pressed repeatedly, then focus stays inside the dialog | `tests/e2e/lightbox.spec.js` |
 | S0023-AC4 | Given a product with several images, when the next control or the right arrow key is used, then the next image shows | `tests/e2e/lightbox.spec.js` |
-| S0023-AC5 | Given a product without images, when the page loads, then there is no lightbox trigger and no error | `tests/e2e/lightbox.spec.js` |
+| S0023-AC5 | Given a product without images, when the page loads, then there is no image link to open and no error | `tests/e2e/lightbox.spec.js` |
 | S0023-AC6 | Given the open lightbox on any theme, when scanned with axe, then there are no serious or critical violations, and the close and arrow controls are at least 44 px | `tests/e2e/lightbox.spec.js` |
 | S0023-AC7 | Given a viewport of 390 px, when the lightbox is open, then the page has no horizontal scroll and the image fits the screen | `tests/e2e/lightbox.spec.js` |
 | S0023-AC8 | Given reduced motion is requested, when the lightbox opens or closes, then it does not animate | `tests/e2e/lightbox.spec.js` |
@@ -46,11 +46,11 @@ lightbox on the catalog cards, changing the gallery layout or the thumbnail stri
 | S0023-AC10 | Given the Ukrainian locale, when the lightbox opens, then its control labels are Ukrainian | `tests/e2e/lightbox.spec.js` |
 
 ## Design and behaviour
-- No new script: the themes declare `wc-product-gallery-lightbox`, WooCommerce loads its bundled PhotoSwipe only on
-  product pages and the trigger icon is part of its gallery markup. Hover zoom stays off.
-- Theme CSS only restyles what is ours: the trigger icon position and size (44 px target), the colours of the
-  backdrop and controls from each theme's tokens, and a reduced-motion rule that removes the open and close
-  transitions.
+- No new script: the themes declare `wc-product-gallery-lightbox` and WooCommerce loads its bundled PhotoSwipe only
+  on product pages. Hover zoom stays off. The image link itself opens the lightbox (no magnifier icon is rendered in
+  this setup), so its click target is the whole image.
+- No theme CSS was needed: slice 2 measured the PhotoSwipe controls (44 px or larger), axe, 390 px and reduced motion
+  on all five classic themes and every check passed with WooCommerce's own styles.
 - Gallery images need a large source: the seed generates 1600 px images so the lightbox has more to show than the
   displayed size.
 
@@ -82,9 +82,12 @@ is pushed (lesson of specs 0019 and 0021). Large demo images must not break the 
 
 ## Slices
 1. Spec approved; demo images in the seed, support declared on Pure, theme CSS, AC1 to AC5 on Pure.
-2. Remaining four classic themes, colours and 44 px targets, reduced motion (AC6 to AC8).
+2. Measure the remaining four classic themes: 44 px targets, axe, 390 px, reduced motion (AC6 to AC8); the support is
+   declared on all five in slice 1 so CI stays green, and no CSS turned out to be necessary.
 3. Frame, Ukrainian labels, request check (AC9, AC10), gallery refresh.
 
 ## Change log
 - 2026-12-15: drafted.
 - 2026-12-15: approved by the owner with the three recommendations.
+- 2026-12-15: slice 2 measured WooCommerce's own styles and found no need for theme CSS. The planned trigger icon does
+  not exist in the rendered gallery (the image link opens the lightbox), so the design section and AC5 were corrected.
