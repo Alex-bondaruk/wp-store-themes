@@ -1,0 +1,86 @@
+# Spec 0023: Product image lightbox
+
+- Status: Draft
+- Owner (approver): project owner
+- Date: 2026-12-15
+- Related: spec 0010 (Frame block theme), spec 0016 (sticky add-to-cart), ADR 0004 (no external requests)
+
+## Context
+On the product page the main image is a fixed-size picture; a visitor who wants to see detail (a port layout, a
+label, a texture) cannot enlarge it. WooCommerce ships a lightbox (PhotoSwipe) and a hover zoom for the classic
+gallery, both off unless the theme declares `wc-product-gallery-lightbox` and `wc-product-gallery-zoom`. All five
+classic themes declare only `wc-product-gallery-slider`. Frame's product page renders the classic gallery too
+(spec 0010 notes it still uses the classic form). Unverified: how PhotoSwipe's own markup and focus handling score
+on axe and keyboard use (slice 1 measures it), and the demo products have no images today, so the seed must create
+some before any test can run.
+
+## Goal
+On a product page, activating the main image opens it large in WooCommerce's lightbox, closable with a button, Escape
+or a tap outside, with keyboard focus kept inside and returned afterwards, on all six themes, using only WooCommerce's
+own bundled script and no third-party plugin.
+
+## Non-goals
+A custom lightbox script, hover zoom (it does nothing on touch and fights the lightbox on desktop), video, 360 views,
+lightbox on the catalog cards, changing the gallery layout or the thumbnail strip.
+
+## Scenarios
+- A visitor clicks the product image; it opens large over a dark backdrop with a close button.
+- The visitor presses Escape; the lightbox closes and focus is back on the image link.
+- On a product with several images the visitor steps through them with the arrow keys or the on-screen arrows.
+- A product without images shows WooCommerce's placeholder and no lightbox trigger.
+
+## Acceptance criteria
+
+| ID | Criterion (Given / When / Then) | Verified by |
+|---|---|---|
+| S0023-AC1 | Given a product with an image, when the main image is clicked, then a dialog with the large image opens | `tests/e2e/lightbox.spec.js` |
+| S0023-AC2 | Given the lightbox is open, when Escape is pressed or the close button is used, then it closes and focus returns to the image link | `tests/e2e/lightbox.spec.js` |
+| S0023-AC3 | Given the lightbox is open, when Tab is pressed repeatedly, then focus stays inside the dialog | `tests/e2e/lightbox.spec.js` |
+| S0023-AC4 | Given a product with several images, when the next control or the right arrow key is used, then the next image shows | `tests/e2e/lightbox.spec.js` |
+| S0023-AC5 | Given a product without images, when the page loads, then there is no lightbox trigger and no error | `tests/e2e/lightbox.spec.js` |
+| S0023-AC6 | Given the open lightbox on any theme, when scanned with axe, then there are no serious or critical violations, and the close and arrow controls are at least 44 px | `tests/e2e/lightbox.spec.js` |
+| S0023-AC7 | Given a viewport of 390 px, when the lightbox is open, then the page has no horizontal scroll and the image fits the screen | `tests/e2e/lightbox.spec.js` |
+| S0023-AC8 | Given reduced motion is requested, when the lightbox opens or closes, then it does not animate | `tests/e2e/lightbox.spec.js` |
+| S0023-AC9 | Given the feature, when the product page loads and the lightbox opens, then every script is local and there is no external request or cookie | `tests/e2e/lightbox.spec.js` |
+| S0023-AC10 | Given the Ukrainian locale, when the lightbox opens, then its control labels are Ukrainian | `tests/e2e/lightbox.spec.js` |
+
+## Design and behaviour
+- No new script: the themes declare `wc-product-gallery-lightbox`, WooCommerce loads its bundled PhotoSwipe only on
+  product pages and the trigger icon is part of its gallery markup. Hover zoom stays off.
+- Theme CSS only restyles what is ours: the trigger icon position and size (44 px target), the colours of the
+  backdrop and controls from each theme's tokens, and a reduced-motion rule that removes the open and close
+  transitions.
+- Gallery images need a large source: the seed creates demo images wider than the displayed size so the lightbox has
+  more to show.
+
+## Data, hooks and interfaces
+- Theme `functions.php` of all six themes: `add_theme_support( 'wc-product-gallery-lightbox' )`. No plugin class is
+  needed unless slice 1 shows a gap PhotoSwipe cannot cover (see open question 1).
+- `scripts/seed-demo.php`: attaches a generated image (and a second one on one product) to demo products.
+
+## Security and privacy
+No data stored or sent. PhotoSwipe is WooCommerce's own bundled copy; nothing is fetched from a CDN.
+
+## Languages
+PhotoSwipe's labels (Close, Next, Previous, Zoom) come from WooCommerce's translations. If the Ukrainian ones are
+missing or wrong, a filter on `woocommerce_single_product_photoswipe_options` supplies them from the theme (slice 3).
+
+## Performance
+WooCommerce loads PhotoSwipe on product pages only; the cost is measured with Lighthouse on Frame before the slice
+is pushed (lesson of specs 0019 and 0021). Large demo images must not break the existing image budgets.
+
+## Risks and open questions
+1. PhotoSwipe focus handling and axe results. Recommendation: accept WooCommerce's behaviour if AC2, AC3 and AC6 pass;
+   only if they fail add a small theme-side fix, and decide in slice 1.
+2. Frame product page. Recommendation: confirm in slice 3 that its classic gallery picks up the support; if the block
+   gallery is used, report and defer rather than replace it.
+3. Hover zoom. Recommendation: keep it off on every theme (touch devices get nothing, desktop gets two competing
+   zooms).
+
+## Slices
+1. Spec approved; demo images in the seed, support declared on Pure, theme CSS, AC1 to AC5 on Pure.
+2. Remaining four classic themes, colours and 44 px targets, reduced motion (AC6 to AC8).
+3. Frame, Ukrainian labels, request check (AC9, AC10), gallery refresh.
+
+## Change log
+- 2026-12-15: drafted.
