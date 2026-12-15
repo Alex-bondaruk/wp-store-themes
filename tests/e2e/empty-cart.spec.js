@@ -1,5 +1,6 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
 const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0022-empty-cart-suggestions.md (S0022-AC1 to S0022-AC9, suggestions under the empty cart).
@@ -100,4 +101,55 @@ test( 'S0022-AC6: a product that no longer exists drops out without an error', a
 		'Demo product 1',
 	] );
 	expect( errors ).toEqual( [] );
+} );
+
+test( 'S0022-AC5: removing the last item shows the suggestions without a reload', async ( {
+	page,
+} ) => {
+	await visit( page, 2 );
+	// Adding opens product 1 last, so it is the newest entry of the history.
+	await addToCart( page );
+	await page.goto( '/cart/' );
+	await page.waitForLoadState( 'networkidle' );
+	await expect( page.locator( section ) ).toHaveCount( 0 );
+	await page.evaluate( () => {
+		window.storekitNoReload = true;
+	} );
+	await page.locator( 'a.remove' ).first().click();
+	await expect( page.locator( links ) ).toHaveText( [
+		'Demo product 1',
+		'Demo product 2',
+	] );
+	expect( await page.evaluate( () => window.storekitNoReload ) ).toBe( true );
+} );
+
+test( 'S0022-AC7: the section has no serious axe violations, 44px targets and no horizontal scroll at 390px', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.setViewportSize( { width: 390, height: 900 } );
+	await visit( page, 5 );
+	await page.goto( '/cart/' );
+	await expect( page.locator( cards ) ).toHaveCount( 4 );
+	const results = await new AxeBuilder( { page } ).analyze();
+	const serious = results.violations
+		.filter( ( v ) => [ 'serious', 'critical' ].includes( v.impact || '' ) )
+		.filter( ( v ) => JSON.stringify( v.nodes ).includes( 'storekit' ) )
+		.map( ( v ) => `${ v.id } (${ v.impact })` );
+	expect( serious ).toEqual( [] );
+	const small = await page.evaluate( ( selector ) => {
+		return Array.from( document.querySelectorAll( selector ) )
+			.filter( ( el ) => {
+				const r = el.getBoundingClientRect();
+				return r.width > 0 && ( r.width < 44 || r.height < 44 );
+			} )
+			.map( ( el ) => el.className );
+	}, links );
+	expect( small ).toEqual( [] );
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth >
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBe( false );
 } );
