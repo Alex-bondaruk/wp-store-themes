@@ -1,14 +1,13 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
+const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0024-back-to-top.md (S0024-AC1 to S0024-AC9, the back-to-top button).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
 
-// Slice 1 styles and opts in Pure only; the other themes join in slice 2 and this gate goes away then.
-test.skip(
-	( process.env.THEME_SLUG || 'pure' ) !== 'pure',
-	'Only Pure has the button until slice 2 (spec 0024)'
-);
+// Frame opts in with slice 3 of the spec; until then its suite skips these tests.
+test.skip( isBlock, 'Frame opts in with slice 3 (spec 0024)' );
 
 const button = '[data-storekit-top]';
 
@@ -129,4 +128,87 @@ test( 'S0024-AC5: with reduced motion the page jumps without smooth scrolling', 
 	expect( await page.evaluate( () => window.storekitBehaviour ) ).toBe(
 		'smooth'
 	);
+} );
+
+test( 'S0024-AC6: on the product page the button does not overlap the sticky bar', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 1280, height: 400 } );
+	await page.goto( '/product/demo-product-1/' );
+	await scrollTo( page, 1200 );
+	const bar = page.locator( '[data-storekit-sticky]' );
+	await expect( bar ).toBeVisible();
+	await expect( page.locator( button ) ).toBeVisible();
+	const overlap = await page.evaluate( () => {
+		const a = document
+			.querySelector( '[data-storekit-top]' )
+			.getBoundingClientRect();
+		const b = document
+			.querySelector( '[data-storekit-sticky]' )
+			.getBoundingClientRect();
+		return (
+			a.left < b.right &&
+			a.right > b.left &&
+			a.top < b.bottom &&
+			a.bottom > b.top
+		);
+	} );
+	expect( overlap ).toBe( false );
+} );
+
+test( 'S0024-AC7: the visible button has no serious axe violations, a name, 44px, 3:1 contrast and no horizontal scroll at 390px', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 500 } );
+	await page.goto( '/shop/' );
+	await scrollTo( page, 1500 );
+	await expect( page.locator( button ) ).toBeVisible();
+	const results = await new AxeBuilder( { page } ).analyze();
+	const serious = results.violations
+		.filter( ( v ) => [ 'serious', 'critical' ].includes( v.impact || '' ) )
+		.filter( ( v ) => JSON.stringify( v.nodes ).includes( 'storekit-top' ) )
+		.map( ( v ) => `${ v.id } (${ v.impact })` );
+	expect( serious ).toEqual( [] );
+	await expect( page.locator( button ) ).toHaveAttribute(
+		'aria-label',
+		/.+/
+	);
+	const box = await page.locator( button ).boundingBox();
+	expect( box.width ).toBeGreaterThanOrEqual( 44 );
+	expect( box.height ).toBeGreaterThanOrEqual( 44 );
+	const ratios = await page.evaluate( () => {
+		const channels = ( value ) =>
+			( value.match( /[\d.]+/g ) || [] ).slice( 0, 3 ).map( Number );
+		const luminance = ( value ) => {
+			const [ r, g, b ] = channels( value ).map( ( c ) => {
+				const v = c / 255;
+				return v <= 0.03928
+					? v / 12.92
+					: Math.pow( ( v + 0.055 ) / 1.055, 2.4 );
+			} );
+			return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+		};
+		const ratio = ( a, b ) => {
+			const [ hi, lo ] = [ luminance( a ), luminance( b ) ].sort(
+				( x, y ) => y - x
+			);
+			return ( hi + 0.05 ) / ( lo + 0.05 );
+		};
+		const style = window.getComputedStyle(
+			document.querySelector( '[data-storekit-top]' )
+		);
+		const page = window.getComputedStyle( document.body ).backgroundColor;
+		return {
+			icon: ratio( style.color, style.backgroundColor ),
+			page: ratio( style.backgroundColor, page ),
+		};
+	} );
+	expect( ratios.icon ).toBeGreaterThanOrEqual( 3 );
+	expect( ratios.page ).toBeGreaterThanOrEqual( 3 );
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth >
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBe( false );
 } );
