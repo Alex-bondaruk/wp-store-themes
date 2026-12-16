@@ -6,8 +6,8 @@ const { isBlock } = require( './theme' );
 // Spec: docs/specs/0024-back-to-top.md (S0024-AC1 to S0024-AC9, the back-to-top button).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
 
-// Frame opts in with slice 3 of the spec; until then its suite skips these tests.
-test.skip( isBlock, 'Frame opts in with slice 3 (spec 0024)' );
+// The first control of a page is its skip link; Frame's block theme names the target differently.
+const skipTarget = isBlock ? '#wp--skip-link--target' : '#content';
 
 const button = '[data-storekit-top]';
 
@@ -94,7 +94,7 @@ test( 'S0024-AC4: after a keyboard activation the next Tab lands on the first co
 			? document.activeElement.getAttribute( 'href' )
 			: null
 	);
-	expect( href ).toBe( '#content' );
+	expect( href ).toBe( skipTarget );
 	expect(
 		await page.evaluate( () =>
 			document.activeElement?.hasAttribute( 'data-storekit-top' )
@@ -211,4 +211,45 @@ test( 'S0024-AC7: the visible button has no serious axe violations, a name, 44px
 			document.documentElement.clientWidth
 	);
 	expect( overflow ).toBe( false );
+} );
+
+test( 'S0024-AC8: the script is local and deferred and adds no external request or cookie', async ( {
+	page,
+	baseURL,
+} ) => {
+	const external = [];
+	page.on( 'request', ( r ) => {
+		if (
+			! /^(data|blob|about):/.test( r.url() ) &&
+			! r.url().startsWith( baseURL || '' )
+		) {
+			external.push( r.url() );
+		}
+	} );
+	await page.setViewportSize( { width: 1280, height: 400 } );
+	await page.goto( '/shop/' );
+	const script = page.locator( 'script[src*="back-to-top.js"]' );
+	await expect( script ).toHaveCount( 1 );
+	await expect( script ).toHaveAttribute( 'defer', /.*/ );
+	await scrollTo( page, 1200 );
+	await expect( page.locator( button ) ).toBeVisible();
+	expect( external ).toEqual( [] );
+	const names = ( await page.context().cookies() ).map( ( c ) => c.name );
+	expect( names.filter( ( n ) => /storekit/i.test( n ) ) ).toEqual( [] );
+} );
+
+test( 'S0024-AC9: in the Ukrainian locale the button name is Ukrainian', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 1280, height: 400 } );
+	await page.goto( '/shop/' );
+	const lang = await page.locator( 'html' ).getAttribute( 'lang' );
+	test.skip(
+		! /^uk/.test( lang || '' ),
+		'The site runs in another language'
+	);
+	await scrollTo( page, 1200 );
+	await expect(
+		page.getByRole( 'button', { name: 'Нагору' } )
+	).toBeVisible();
 } );
