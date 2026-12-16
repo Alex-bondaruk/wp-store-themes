@@ -1,9 +1,9 @@
 # Spec 0025: Product image lightbox on Frame
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-16
-- Approved: pending
+- Approved: 2026-12-16 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0023 (lightbox on the classic themes), spec 0010 (Frame block theme), ADR 0004 (no external requests)
 
 ## Context
@@ -90,3 +90,4 @@ is pushed (AC11).
 
 ## Change log
 - 2026-12-16: drafted.
+- 2026-12-16: approved by the owner with the three recommendations.
