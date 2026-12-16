@@ -286,3 +286,6 @@ msgstr "Додано в кошик: %s"
 
 msgid "View cart"
 msgstr "Переглянути кошик"
+
+msgid "Back to top"
+msgstr "Нагору"
