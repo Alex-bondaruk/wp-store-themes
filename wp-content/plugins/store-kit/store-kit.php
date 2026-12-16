@@ -31,6 +31,7 @@ require_once __DIR__ . '/includes/class-addconfirmation.php';
 require_once __DIR__ . '/includes/class-quantitystepper.php';
 require_once __DIR__ . '/includes/class-shippingprogress.php';
 require_once __DIR__ . '/includes/class-emptycart.php';
+require_once __DIR__ . '/includes/class-backtotop.php';
 require_once __DIR__ . '/includes/class-stock.php';
 require_once __DIR__ . '/includes/class-suggest.php';
 
@@ -49,6 +50,7 @@ ShippingProgress::init();
 QuantityStepper::init();
 AddConfirmation::init();
 EmptyCart::init();
+BackToTop::init();
 Suggest::init();
 
 add_action(
