@@ -1,8 +1,9 @@
 # Spec 0024: Back-to-top button
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-16
+- Approved: 2026-12-16 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0016 (sticky add-to-cart bar), spec 0021 (add-to-cart confirmation), spec 0010 (Frame block theme),
   ADR 0004 (no external requests)
 
@@ -48,8 +49,9 @@ any use of the button on the cart or checkout.
 ## Design and behaviour
 - One `button type="button"` in the footer, `hidden` until the script shows it, with an `aria-label` and an icon drawn
   in CSS or inline SVG (no icon font, no image). It is `position: fixed` at the bottom right with the theme's tokens.
-- The script shows it after two viewport heights of scroll, using `IntersectionObserver` on a sentinel (no scroll
-  listener), and hides it again at the top.
+- The script shows it after two viewport heights of scroll and hides it again above that. It uses one passive scroll
+  listener throttled with `requestAnimationFrame`: an observer sentinel placed at two screens would itself make a short
+  page scrollable.
 - Activation scrolls to the top (`behavior: smooth` unless reduced motion), then moves focus to the page's first
   focusable element through a temporary `tabindex="-1"` on the page wrapper, so the next Tab starts at the top.
 - Next to the sticky bar the button is lifted by the bar's height; it never shares a row with the confirmation message
@@ -85,3 +87,4 @@ pushed (lesson of specs 0019 and 0021).
 
 ## Change log
 - 2026-12-16: drafted.
+- 2026-12-16: approved by the owner with the three recommendations.
