@@ -1,6 +1,6 @@
 # Spec 0023: Product image lightbox
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-15
 - Approved: 2026-12-15 by the project owner (recommendations in the open questions accepted)
@@ -17,8 +17,8 @@ some before any test can run.
 
 ## Goal
 On a product page, activating the main image opens it large in WooCommerce's lightbox, closable with a button, Escape
-or a tap outside, with keyboard focus kept inside and returned afterwards, on all six themes, using only WooCommerce's
-own bundled script and no third-party plugin.
+or a tap outside, with keyboard focus kept inside and returned afterwards, on the five classic themes, using only
+WooCommerce's own bundled script and no third-party plugin. Frame is excluded by design (see the change log).
 
 ## Non-goals
 A custom lightbox script, hover zoom (it does nothing on touch and fights the lightbox on desktop), video, 360 views,
@@ -84,10 +84,18 @@ is pushed (lesson of specs 0019 and 0021). Large demo images must not break the 
 1. Spec approved; demo images in the seed, support declared on Pure, theme CSS, AC1 to AC5 on Pure.
 2. Measure the remaining four classic themes: 44 px targets, axe, 390 px, reduced motion (AC6 to AC8); the support is
    declared on all five in slice 1 so CI stays green, and no CSS turned out to be necessary.
-3. Frame, Ukrainian labels, request check (AC9, AC10), gallery refresh.
+3. Ukrainian labels and request check (AC9, AC10); Frame turned out to be excluded by design (see the change log).
 
 ## Change log
 - 2026-12-15: drafted.
 - 2026-12-15: approved by the owner with the three recommendations.
 - 2026-12-15: slice 2 measured WooCommerce's own styles and found no need for theme CSS. The planned trigger icon does
   not exist in the rendered gallery (the image link opens the lightbox), so the design section and AC5 were corrected.
+- 2026-12-16: slice 3 found that Frame removes the gallery scripts on purpose (`plain_product_gallery` in its
+  `functions.php`, spec 0010): the slider, zoom and PhotoSwipe scripts swap the first image after load and delay the
+  largest paint, and Frame's Lighthouse budget depends on that. Following the approved recommendation of open
+  question 2, Frame keeps its plain gallery and has no lightbox; its tests skip with that reason. A lightbox for Frame
+  would need a separate design (a lazy PhotoSwipe that loads on the first click) and its own spec. Open question 3
+  stands: hover zoom is off everywhere. The Ukrainian labels (AC10) come from WooCommerce's own translation, so no
+  filter was added.
+- 2026-12-16: implemented on the five classic themes in three slices; AC1 to AC10 hold on all five.
