@@ -6,8 +6,9 @@ const { isBlock } = require( './theme' );
 // Spec: docs/specs/0023-product-image-lightbox.md (S0023-AC1 to S0023-AC10, WooCommerce's lightbox).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh (the hidden demo product with two images).
 
-// Frame opts in with slice 3 of the spec; until then its suite skips these tests.
-test.skip( isBlock, 'Frame opts in with slice 3 (spec 0023)' );
+// Frame keeps its gallery plain on purpose (spec 0010: the slider, zoom and lightbox scripts delay the largest paint),
+// so the lightbox is a classic-theme feature; see the change log of spec 0023.
+test.skip( isBlock, 'Frame keeps a plain gallery (spec 0023)' );
 
 const PRODUCT = '/product/demo-lightbox/';
 const dialog = '.pswp.pswp--open';
@@ -156,4 +157,50 @@ test( 'S0023-AC8: with reduced motion the lightbox does not animate', async ( {
 		} )
 	);
 	expect( durations.flat().every( ( value ) => value === 0 ) ).toBe( true );
+} );
+
+test( 'S0023-AC9: every script is local and the lightbox adds no external request or cookie', async ( {
+	page,
+	baseURL,
+} ) => {
+	const external = [];
+	page.on( 'request', ( r ) => {
+		if (
+			! /^(data|blob|about):/.test( r.url() ) &&
+			! r.url().startsWith( baseURL || '' )
+		) {
+			external.push( r.url() );
+		}
+	} );
+	await openLightbox( page );
+	await page.keyboard.press( 'Escape' );
+	await expect( page.locator( dialog ) ).toHaveCount( 0 );
+	expect( external ).toEqual( [] );
+	const names = ( await page.context().cookies() ).map( ( c ) => c.name );
+	expect(
+		names.filter( ( n ) => /photoswipe|pswp|storekit/i.test( n ) )
+	).toEqual( [] );
+} );
+
+test( 'S0023-AC10: in the Ukrainian locale the lightbox controls are Ukrainian', async ( {
+	page,
+} ) => {
+	await page.goto( PRODUCT );
+	const lang = await page.locator( 'html' ).getAttribute( 'lang' );
+	test.skip(
+		! /^uk/.test( lang || '' ),
+		'The site runs in another language'
+	);
+	await page.locator( mainLink ).first().click();
+	await expect( page.locator( dialog ) ).toBeVisible();
+	await expect( page.locator( dialog ) ).toHaveAttribute(
+		'aria-label',
+		'Повноекранне зображення'
+	);
+	await expect(
+		page.locator( `${ dialog } .pswp__button--close` )
+	).toHaveAttribute( 'aria-label', /Зачинити/ );
+	await expect(
+		page.locator( `${ dialog } .pswp__button--arrow--right` )
+	).toHaveAttribute( 'aria-label', /Далі/ );
 } );
