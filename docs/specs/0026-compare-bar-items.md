@@ -1,9 +1,9 @@
 # Spec 0026: Compare bar shows the chosen products
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-17
-- Approved: pending
+- Approved: 2026-12-17 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0012 (comparison), spec 0011 (wishlist, whose REST route returns product cards), spec 0022 (empty
   cart suggestions reuse that route), ADR 0004 (no external requests)
 
@@ -86,3 +86,4 @@ it cannot shift the layout. Lighthouse is run on Frame and Pure before the slice
 
 ## Change log
 - 2026-12-17: drafted.
+- 2026-12-17: approved by the owner with the three recommendations.
