@@ -289,3 +289,6 @@ msgstr "Переглянути кошик"
 
 msgid "Back to top"
 msgstr "Нагору"
+
+msgid "Close"
+msgstr "Закрити"
