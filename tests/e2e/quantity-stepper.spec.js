@@ -199,3 +199,16 @@ test( 'S0020-AC10: in the Ukrainian locale the button names are Ukrainian', asyn
 		'Збільшити кількість'
 	);
 } );
+
+test( 'S0020: the stepper field keeps its own frameless style on the product page', async ( {
+	page,
+} ) => {
+	// WooCommerce's own rules for the field are more specific than a bare class selector (review of 2026-12-17).
+	await page.goto( product );
+	const style = await page.evaluate( () => {
+		const input = document.querySelector( 'form.cart input.qty' );
+		const css = window.getComputedStyle( input );
+		return { border: css.borderTopWidth, width: css.width };
+	} );
+	expect( style ).toEqual( { border: '0px', width: '56px' } );
+} );

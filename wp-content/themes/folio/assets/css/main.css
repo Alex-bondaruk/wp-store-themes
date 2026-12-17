@@ -1774,7 +1774,7 @@ html {
 	opacity: 0.4;
 }
 
-.quantity[data-storekit-qty] .qty {
+.woocommerce .quantity[data-storekit-qty] .qty.qty {
 	width: 56px;
 	min-height: 44px;
 	padding: 0;
