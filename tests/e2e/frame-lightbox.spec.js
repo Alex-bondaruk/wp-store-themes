@@ -193,3 +193,19 @@ test( 'S0025-AC11: the script loads on product pages only', async ( {
 		).toHaveCount( 0 );
 	}
 } );
+
+test( 'S0025-AC1: the dialog shows the image the link points to when it opens', async ( {
+	page,
+} ) => {
+	await openLightbox( page );
+	await page.keyboard.press( 'Escape' );
+	// WooCommerce rewrites the link when a variation is picked; the dialog must follow it.
+	await page.evaluate( ( sel ) => {
+		const link = document.querySelector( sel );
+		link.href = link.href.replace( 'demo-gallery-1', 'demo-gallery-2' );
+	}, mainLink );
+	await page.locator( mainLink ).first().click();
+	await expect(
+		page.locator( `${ dialog } img[src*="demo-gallery-2"]` )
+	).toBeVisible();
+} );

@@ -1,20 +1,20 @@
 /**
- * Product image lightbox (spec 0025). Opens the main gallery image in a native dialog on click. The dialog is built on
- * the first click, so the page load only pays for this file. Without JavaScript the link opens the large file.
+ * Product image lightbox (spec 0025). Opens the clicked gallery image in a native dialog. The dialog is built on the
+ * first click, so the page load only pays for this file, and it reads the image link every time it opens, because
+ * WooCommerce rewrites that link when a variation is picked. Without JavaScript the link opens the large file.
  */
 ( function () {
 	'use strict';
 
-	const link = document.querySelector(
-		'.woocommerce-product-gallery__image a'
-	);
-	if ( ! link || ! window.HTMLDialogElement ) {
+	const selector = '.woocommerce-product-gallery__image a';
+	if ( ! document.querySelector( selector ) || ! window.HTMLDialogElement ) {
 		return;
 	}
 
 	const label =
 		( window.storekitLightbox && window.storekitLightbox.close ) || 'Close';
 	let dialog = null;
+	let opener = null;
 
 	/**
 	 * Builds the dialog once.
@@ -24,15 +24,9 @@
 	function build() {
 		const box = document.createElement( 'dialog' );
 		box.className = 'storekit-lightbox';
-		box.setAttribute(
-			'aria-label',
-			link.querySelector( 'img' )?.alt || label
-		);
 
 		const image = document.createElement( 'img' );
 		image.className = 'storekit-lightbox__image';
-		image.alt = link.querySelector( 'img' )?.alt || '';
-		image.setAttribute( 'src', link.href );
 
 		const close = document.createElement( 'button' );
 		close.type = 'button';
@@ -55,14 +49,28 @@
 				close.focus();
 			}
 		} );
-		box.addEventListener( 'close', () => link.focus() );
+		box.addEventListener( 'close', () => opener && opener.focus() );
 		document.body.append( box );
 		return box;
 	}
 
-	link.addEventListener( 'click', ( event ) => {
+	document.addEventListener( 'click', ( event ) => {
+		const link = event.target.closest( selector );
+		if ( ! link ) {
+			return;
+		}
 		event.preventDefault();
 		dialog = dialog || build();
+		opener = link;
+
+		const name =
+			link.querySelector( 'img' )?.alt ||
+			document.querySelector( 'h1' )?.textContent.trim() ||
+			label;
+		const image = dialog.querySelector( 'img' );
+		image.setAttribute( 'src', link.href );
+		image.alt = link.querySelector( 'img' )?.alt || '';
+		dialog.setAttribute( 'aria-label', name );
 		dialog.showModal();
 		dialog.querySelector( 'button' ).focus();
 	} );
