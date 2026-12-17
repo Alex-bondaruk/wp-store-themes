@@ -1749,6 +1749,11 @@ html {
 	bottom: calc(88px + var(--storekit-sticky-offset, 0px));
 }
 
+/* The toast is a dark surface: use the light focus ring (spec 0021) */
+.storekit-add :focus-visible {
+	outline-color: var(--wp--preset--color--base);
+}
+
 .storekit-add__link {
 	display: inline-flex;
 	align-items: center;
