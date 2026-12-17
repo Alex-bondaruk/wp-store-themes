@@ -57,6 +57,23 @@
 		return item;
 	}
 
+	/**
+	 * Lifts the sticky add-to-cart bar of the themes above this bar, so the two never overlap (spec 0026).
+	 *
+	 * @param {Object} region The bar element.
+	 */
+	function reserveSpace( region ) {
+		const root = document.documentElement;
+		if ( region.hidden ) {
+			root.style.removeProperty( '--storekit-sticky-offset' );
+			return;
+		}
+		root.style.setProperty(
+			'--storekit-sticky-offset',
+			region.offsetHeight + 'px'
+		);
+	}
+
 	function renderItems( region ) {
 		const list = region.querySelector( '[data-storekit-compare-items]' );
 		list.replaceChildren(
@@ -68,6 +85,7 @@
 					return buildItem( region, id );
 				} )
 		);
+		reserveSpace( region );
 	}
 
 	function loadItems( region ) {
@@ -120,6 +138,7 @@
 			region.querySelector( '[data-storekit-compare-link]' ).pathname +
 			'?ids=' +
 			ids.join( ',' );
+		reserveSpace( region );
 	}
 
 	function message( text ) {
