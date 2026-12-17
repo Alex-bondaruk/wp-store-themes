@@ -703,6 +703,60 @@ select.orderby {
 	text-decoration: none;
 }
 
+/* Compare bar items (spec 0026) */
+.storekit-compare-bar__items {
+	display: flex;
+	flex: 1 1 100%;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	overflow-x: auto;
+	list-style: none;
+}
+
+.storekit-compare-bar__items:empty {
+	display: none;
+}
+
+.storekit-compare-bar__item {
+	display: inline-flex;
+	flex: 0 0 auto;
+	gap: 8px;
+	align-items: center;
+	max-width: 220px;
+	padding: 4px 4px 4px 8px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--pill);
+}
+
+.storekit-compare-bar__item img {
+	width: 40px;
+	height: 40px;
+	object-fit: cover;
+	border-radius: 50%;
+}
+
+.storekit-compare-bar__name {
+	overflow: hidden;
+	font-size: 0.875rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.storekit-compare-bar__remove,
+.storekit-compare-bar__clear {
+	min-width: 44px;
+	min-height: 44px;
+	color: inherit;
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+}
+
+.storekit-compare-bar__clear {
+	text-decoration: underline;
+}
+
 .storekit-compare__diff {
 	display: inline-flex;
 	gap: 8px;
