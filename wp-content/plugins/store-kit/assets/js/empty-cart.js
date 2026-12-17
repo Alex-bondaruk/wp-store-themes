@@ -46,7 +46,13 @@
 			return;
 		}
 		window
-			.fetch( section.dataset.endpoint + '?ids=' + ids.join( ',' ) )
+			.fetch(
+				window.storekitStore.withQuery(
+					section.dataset.endpoint,
+					'ids',
+					ids.join( ',' )
+				)
+			)
 			.then( function ( response ) {
 				if ( ! response.ok ) {
 					throw new Error( 'bad response' );

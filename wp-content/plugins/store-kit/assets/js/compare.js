@@ -96,7 +96,13 @@
 			return;
 		}
 		window
-			.fetch( region.dataset.endpoint + '?ids=' + missing.join( ',' ) )
+			.fetch(
+				store.withQuery(
+					region.dataset.endpoint,
+					'ids',
+					missing.join( ',' )
+				)
+			)
 			.then( function ( response ) {
 				return response.ok ? response.json() : { items: [] };
 			} )
@@ -134,10 +140,8 @@
 			'%s',
 			String( ids.length )
 		);
-		region.querySelector( '[data-storekit-compare-link]' ).href =
-			region.querySelector( '[data-storekit-compare-link]' ).pathname +
-			'?ids=' +
-			ids.join( ',' );
+		const link = region.querySelector( '[data-storekit-compare-link]' );
+		link.href = store.withQuery( link.href, 'ids', ids.join( ',' ) );
 		reserveSpace( region );
 	}
 
@@ -169,7 +173,7 @@
 
 	function listUrl( page, list ) {
 		return list.length
-			? page.dataset.base + '?ids=' + list.join( ',' )
+			? store.withQuery( page.dataset.base, 'ids', list.join( ',' ) )
 			: page.dataset.base;
 	}
 

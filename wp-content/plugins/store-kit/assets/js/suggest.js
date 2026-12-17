@@ -5,6 +5,21 @@
 ( function () {
 	'use strict';
 
+	/**
+	 * Adds or replaces one query argument. The address may already carry a query (plain permalinks give
+	 * `?rest_route=...` and `?page_id=...`), so it is never built by string concatenation.
+	 *
+	 * @param {string} address Absolute or root-relative address.
+	 * @param {string} name    Query argument.
+	 * @param {string} value   Its value.
+	 * @return {string} The address with the argument set.
+	 */
+	function withQuery( address, name, value ) {
+		const url = new window.URL( address, window.location.href );
+		url.searchParams.set( name, value );
+		return url.href;
+	}
+
 	const MIN = 2;
 	const DELAY = 250;
 
@@ -161,10 +176,9 @@
 			}
 			controller = new window.AbortController();
 			window
-				.fetch(
-					form.dataset.endpoint + '?q=' + encodeURIComponent( query ),
-					{ signal: controller.signal }
-				)
+				.fetch( withQuery( form.dataset.endpoint, 'q', query ), {
+					signal: controller.signal,
+				} )
 				.then( function ( response ) {
 					if ( ! response.ok ) {
 						throw new Error( 'bad response' );

@@ -105,7 +105,7 @@ test( 'S0026-AC5: when the item request fails the count and the link still work'
 	await expect( page.locator( `${ bar } ${ item }` ) ).toHaveCount( 0 );
 	await expect(
 		page.locator( `${ bar } [data-storekit-compare-link]` )
-	).toHaveAttribute( 'href', /ids=\d+,\d+/ );
+	).toHaveAttribute( 'href', /ids=\d+(,|%2C)\d+/ );
 	expect( errors ).toEqual( [] );
 } );
 

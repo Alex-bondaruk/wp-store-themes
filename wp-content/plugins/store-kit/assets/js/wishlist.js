@@ -165,7 +165,13 @@
 		);
 		const list = page.querySelector( '[data-storekit-wishlist-list]' );
 		window
-			.fetch( page.dataset.endpoint + '?ids=' + ids.join( ',' ) )
+			.fetch(
+				window.storekitStore.withQuery(
+					page.dataset.endpoint,
+					'ids',
+					ids.join( ',' )
+				)
+			)
 			.then( function ( response ) {
 				if ( ! response.ok ) {
 					throw new Error( 'bad response' );
