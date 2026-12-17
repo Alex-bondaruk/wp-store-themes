@@ -139,3 +139,57 @@ test( 'S0025-AC8: with reduced motion the dialog does not animate', async ( {
 	);
 	expect( durations.every( ( value ) => value === 0 ) ).toBe( true );
 } );
+
+test( 'S0025-AC9: every script is local and the dialog adds no external request or cookie', async ( {
+	page,
+	baseURL,
+} ) => {
+	const external = [];
+	page.on( 'request', ( r ) => {
+		if (
+			! /^(data|blob|about):/.test( r.url() ) &&
+			! r.url().startsWith( baseURL || '' )
+		) {
+			external.push( r.url() );
+		}
+	} );
+	await openLightbox( page );
+	await page.keyboard.press( 'Escape' );
+	await expect( page.locator( dialog ) ).toHaveCount( 0 );
+	expect( external ).toEqual( [] );
+	const names = ( await page.context().cookies() ).map( ( c ) => c.name );
+	expect( names.filter( ( n ) => /lightbox|storekit/i.test( n ) ) ).toEqual(
+		[]
+	);
+} );
+
+test( 'S0025-AC10: in the Ukrainian locale the close control is Ukrainian', async ( {
+	page,
+} ) => {
+	await page.goto( PRODUCT );
+	const lang = await page.locator( 'html' ).getAttribute( 'lang' );
+	test.skip(
+		! /^uk/.test( lang || '' ),
+		'The site runs in another language'
+	);
+	await page.locator( mainLink ).first().click();
+	await expect( page.locator( dialog ) ).toBeVisible();
+	await expect(
+		page.getByRole( 'button', { name: 'Закрити' } )
+	).toBeVisible();
+} );
+
+test( 'S0025-AC11: the script loads on product pages only', async ( {
+	page,
+} ) => {
+	await page.goto( PRODUCT );
+	await expect(
+		page.locator( 'script[src*="image-lightbox.js"]' )
+	).toHaveCount( 1 );
+	for ( const path of [ '/', '/shop/', '/cart/' ] ) {
+		await page.goto( path );
+		await expect(
+			page.locator( 'script[src*="image-lightbox.js"]' )
+		).toHaveCount( 0 );
+	}
+} );
