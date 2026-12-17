@@ -1279,6 +1279,11 @@ h4 {
 	font-weight: 600;
 }
 
+/* Keep the last content clear of the fixed compare bar (spec 0026) */
+body {
+	padding-bottom: var(--storekit-sticky-offset, 0px);
+}
+
 .storekit-compare-bar {
 	position: fixed;
 	right: 0;
@@ -1735,7 +1740,7 @@ h4 {
 }
 
 body.storekit-sticky-on {
-	padding-bottom: 72px;
+	padding-bottom: calc(72px + var(--storekit-sticky-offset, 0px));
 }
 
 html {
@@ -1876,7 +1881,7 @@ html {
 
 .storekit-add[data-open] {
 	position: fixed;
-	bottom: 16px;
+	bottom: calc(16px + var(--storekit-sticky-offset, 0px));
 	left: 50%;
 	z-index: 60;
 	display: flex;
@@ -1897,7 +1902,7 @@ html {
 }
 
 .storekit-sticky-on .storekit-add[data-open] {
-	bottom: 88px;
+	bottom: calc(88px + var(--storekit-sticky-offset, 0px));
 }
 
 .storekit-add__link {

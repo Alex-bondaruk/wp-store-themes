@@ -1,5 +1,6 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const { selectors } = require( './theme' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
 
 // Spec: docs/specs/0026-compare-bar-items.md (S0026-AC1 to S0026-AC9, the compare bar lists the chosen products).
@@ -222,4 +223,32 @@ test( 'S0026-AC7: the back-to-top button stays above the compare bar', async ( {
 	expect( a ).not.toBeNull();
 	expect( b ).not.toBeNull();
 	expect( a.y + a.height ).toBeLessThanOrEqual( b.y );
+} );
+
+test( 'S0026-AC7: the add-to-cart confirmation does not cover the compare bar and the page end stays reachable', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.setViewportSize( { width: 390, height: 800 } );
+	await addFromShop( page, 2 );
+	await page.locator( selectors.addToCart ).first().click();
+	const toast = page.locator( '.storekit-add[data-open]' );
+	await expect( toast ).toBeVisible();
+	await expect( page.locator( `${ bar } ${ item }` ).first() ).toBeVisible();
+	const result = await page.evaluate( ( sel ) => {
+		const a = document
+			.querySelector( '.storekit-add[data-open]' )
+			.getBoundingClientRect();
+		const region = document.querySelector( sel );
+		const b = region.getBoundingClientRect();
+		return {
+			overlap: a.top < b.bottom && b.top < a.bottom,
+			clearance:
+				parseFloat(
+					window.getComputedStyle( document.body ).paddingBottom
+				) - b.height,
+		};
+	}, bar );
+	expect( result.overlap ).toBe( false );
+	expect( result.clearance ).toBeGreaterThanOrEqual( 0 );
 } );
