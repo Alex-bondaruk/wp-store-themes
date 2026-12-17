@@ -1,5 +1,6 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
 const { isBlock } = require( './theme' );
 
 // Spec: docs/specs/0025-frame-image-lightbox.md (S0025-AC1 to S0025-AC11, the lightbox on Frame).
@@ -77,4 +78,64 @@ test( 'S0025-AC5: a product without images has no trigger and no error', async (
 	await expect( page.locator( mainLink ) ).toHaveCount( 0 );
 	await expect( page.locator( 'dialog.storekit-lightbox' ) ).toHaveCount( 0 );
 	expect( errors ).toEqual( [] );
+} );
+
+test( 'S0025-AC6: the open dialog has no serious axe violations and a 44px close control', async ( {
+	page,
+} ) => {
+	await openLightbox( page );
+	const results = await new AxeBuilder( { page } )
+		.include( 'dialog.storekit-lightbox' )
+		.analyze();
+	const serious = results.violations
+		.filter( ( v ) => [ 'serious', 'critical' ].includes( v.impact || '' ) )
+		.map( ( v ) => `${ v.id } (${ v.impact })` );
+	expect( serious ).toEqual( [] );
+	const box = await page
+		.locator( `${ dialog } .storekit-lightbox__close` )
+		.boundingBox();
+	expect( box ).not.toBeNull();
+	expect( box.width ).toBeGreaterThanOrEqual( 44 );
+	expect( box.height ).toBeGreaterThanOrEqual( 44 );
+} );
+
+test( 'S0025-AC7: at 390px the page has no horizontal scroll and the image fits the screen', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 800 } );
+	await openLightbox( page );
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth >
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBe( false );
+	const box = await page
+		.locator( `${ dialog } img[src*="demo-gallery"]` )
+		.boundingBox();
+	expect( box ).not.toBeNull();
+	expect( box.x ).toBeGreaterThanOrEqual( 0 );
+	expect( box.x + box.width ).toBeLessThanOrEqual( 390 );
+	expect( box.y + box.height ).toBeLessThanOrEqual( 800 );
+} );
+
+test( 'S0025-AC8: with reduced motion the dialog does not animate', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await openLightbox( page );
+	const durations = await page.evaluate( () =>
+		Array.from(
+			document.querySelectorAll(
+				'dialog.storekit-lightbox, dialog.storekit-lightbox *'
+			)
+		).flatMap( ( el ) => {
+			const style = window.getComputedStyle( el );
+			return [ style.transitionDuration, style.animationDuration ]
+				.join( ',' )
+				.split( ',' )
+				.map( ( value ) => parseFloat( value ) || 0 );
+		} )
+	);
+	expect( durations.every( ( value ) => value === 0 ) ).toBe( true );
 } );
