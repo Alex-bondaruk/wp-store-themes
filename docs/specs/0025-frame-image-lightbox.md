@@ -1,6 +1,6 @@
 # Spec 0025: Product image lightbox on Frame
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-16
 - Approved: 2026-12-16 by the project owner (recommendations in the open questions accepted)
@@ -44,7 +44,7 @@ lightbox on the catalog cards, any change to the classic themes.
 | S0025-AC8 | Given reduced motion is requested, when the dialog opens or closes, then it does not animate | `tests/e2e/frame-lightbox.spec.js` |
 | S0025-AC9 | Given the feature, when the product page loads and the dialog opens, then every script is local and there is no external request or cookie | `tests/e2e/frame-lightbox.spec.js` |
 | S0025-AC10 | Given the Ukrainian locale, when the dialog opens, then the close control label is Ukrainian | `tests/e2e/frame-lightbox.spec.js` |
-| S0025-AC11 | Given Frame's product page, when Lighthouse runs, then the existing performance budgets still pass and the script loads only on product pages | `lighthouserc.json` |
+| S0025-AC11 | Given Frame's product page, when Lighthouse runs, then the existing performance budgets still pass and the script loads only on product pages | `tests/e2e/frame-lightbox.spec.js`, `lighthouserc.json` |
 
 ## Design and behaviour
 - A small plugin script `assets/js/image-lightbox.js` enhances the existing image link: on click it prevents the
@@ -91,3 +91,6 @@ is pushed (AC11).
 ## Change log
 - 2026-12-16: drafted.
 - 2026-12-16: approved by the owner with the three recommendations.
+- 2026-12-16: slice 1 showed a native modal dialog lets Tab leave the page, so the script keeps focus on the close
+  button. Slice 2 needed no CSS change. Implemented in three slices; AC1 to AC11 hold on Frame, and the lightbox
+  script loads on single product pages only.
