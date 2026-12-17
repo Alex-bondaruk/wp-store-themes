@@ -163,3 +163,44 @@ test( 'S0026-AC7: at 390px the page has no horizontal scroll and the bar does no
 		a.y < b.y + b.height && b.y < a.y + a.height && a.x < b.x + b.width;
 	expect( overlap ).toBe( false );
 } );
+
+test( 'S0026-AC8: every request is local and the bar sets no cookie', async ( {
+	page,
+	baseURL,
+} ) => {
+	const external = [];
+	page.on( 'request', ( r ) => {
+		if (
+			! /^(data|blob|about):/.test( r.url() ) &&
+			! r.url().startsWith( baseURL || '' )
+		) {
+			external.push( r.url() );
+		}
+	} );
+	await addFromShop( page, 2 );
+	await page.locator( `${ bar } ${ remove }` ).first().click();
+	await page.locator( `${ bar } ${ clear }` ).click();
+	expect( external ).toEqual( [] );
+	const names = ( await page.context().cookies() ).map( ( c ) => c.name );
+	expect( names.filter( ( n ) => /compare|storekit/i.test( n ) ) ).toEqual(
+		[]
+	);
+} );
+
+test( 'S0026-AC9: in the Ukrainian locale the remove and clear labels are Ukrainian', async ( {
+	page,
+} ) => {
+	await page.goto( '/shop/' );
+	const lang = await page.locator( 'html' ).getAttribute( 'lang' );
+	test.skip(
+		! /^uk/.test( lang || '' ),
+		'The site runs in another language'
+	);
+	await addFromShop( page, 1 );
+	await expect(
+		page.locator( `${ bar } ${ remove }` ).first()
+	).toHaveAttribute( 'aria-label', /^Видалити .+ з порівняння$/ );
+	await expect( page.locator( `${ bar } ${ clear }` ) ).toHaveText(
+		'Очистити порівняння'
+	);
+} );
