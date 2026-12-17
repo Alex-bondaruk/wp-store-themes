@@ -123,6 +123,9 @@ add_filter( 'woocommerce_add_to_cart_fragments', __NAMESPACE__ . '\cart_count_fr
  * Prints WooCommerce front-end scripts in the footer; WooCommerce puts several in the head, which blocks rendering.
  */
 function woocommerce_scripts_to_footer(): void {
+	if ( ! function_exists( 'WC' ) ) {
+		return;
+	}
 	$scripts = wp_scripts();
 	$base    = WC()->plugin_url();
 	foreach ( $scripts->registered as $handle => $script ) {
