@@ -293,8 +293,5 @@ msgstr "Нагору"
 msgid "Close"
 msgstr "Закрити"
 
-msgid "Remove %s from the comparison"
-msgstr "Видалити %s з порівняння"
-
 msgid "Clear comparison"
 msgstr "Очистити порівняння"
