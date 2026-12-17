@@ -11,8 +11,86 @@
 
 	let ids = store.read( KEY ).slice( 0, MAX );
 
+	// Product data for the bar, kept in memory; only ids not seen yet are requested (spec 0026).
+	const known = {};
+
 	function bar() {
 		return document.querySelector( '[data-storekit-compare-bar]' );
+	}
+
+	/**
+	 * Builds one bar item from a product's data. The image comes from the card markup the route returns; only its
+	 * address and text are copied, no HTML from the response is inserted.
+	 *
+	 * @param {Object} region The bar element.
+	 * @param {number} id     Product id.
+	 * @return {HTMLLIElement} The item.
+	 */
+	function buildItem( region, id ) {
+		const data = known[ id ];
+		const item = document.createElement( 'li' );
+		item.className = 'storekit-compare-bar__item';
+		const source = new window.DOMParser()
+			.parseFromString( data.image, 'text/html' )
+			.querySelector( 'img' );
+		if ( source && source.getAttribute( 'src' ) ) {
+			const image = document.createElement( 'img' );
+			image.setAttribute( 'src', source.getAttribute( 'src' ) );
+			image.alt = '';
+			image.width = 40;
+			image.height = 40;
+			item.append( image );
+		}
+		const name = document.createElement( 'span' );
+		name.className = 'storekit-compare-bar__name';
+		name.textContent = data.title;
+		const remove = document.createElement( 'button' );
+		remove.type = 'button';
+		remove.className = 'storekit-compare-bar__remove';
+		remove.dataset.storekitCompareBarRemove = String( id );
+		remove.setAttribute(
+			'aria-label',
+			region.dataset.removeText.replace( '%s', data.title )
+		);
+		remove.textContent = '\u00d7';
+		item.append( name, remove );
+		return item;
+	}
+
+	function renderItems( region ) {
+		const list = region.querySelector( '[data-storekit-compare-items]' );
+		list.replaceChildren(
+			...ids
+				.filter( function ( id ) {
+					return known[ id ];
+				} )
+				.map( function ( id ) {
+					return buildItem( region, id );
+				} )
+		);
+	}
+
+	function loadItems( region ) {
+		const missing = ids.filter( function ( id ) {
+			return ! known[ id ];
+		} );
+		if ( ! missing.length || ! region.dataset.endpoint ) {
+			return;
+		}
+		window
+			.fetch( region.dataset.endpoint + '?ids=' + missing.join( ',' ) )
+			.then( function ( response ) {
+				return response.ok ? response.json() : { items: [] };
+			} )
+			.then( function ( body ) {
+				body.items.forEach( function ( item ) {
+					known[ item.id ] = item;
+				} );
+				renderItems( region );
+			} )
+			.catch( function () {
+				// The count and the link keep working without the item list.
+			} );
 	}
 
 	function sync() {
@@ -30,6 +108,8 @@
 			return;
 		}
 		region.hidden = ! ids.length;
+		renderItems( region );
+		loadItems( region );
 		region.querySelector(
 			'[data-storekit-compare-count-text]'
 		).textContent = region.dataset.countText.replace(
@@ -124,6 +204,28 @@
 	}
 
 	document.addEventListener( 'click', function ( event ) {
+		const region = bar();
+		const barRemove = event.target.closest(
+			'[data-storekit-compare-bar-remove]'
+		);
+		if ( barRemove && region ) {
+			toggle(
+				parseInt( barRemove.dataset.storekitCompareBarRemove, 10 )
+			);
+			// The removed button is gone; keep keyboard focus inside the bar.
+			const next =
+				region.querySelector( '[data-storekit-compare-bar-remove]' ) ||
+				region.querySelector( '[data-storekit-compare-link]' );
+			next.focus();
+			return;
+		}
+		if ( event.target.closest( '[data-storekit-compare-clear]' ) ) {
+			ids = [];
+			message( '' );
+			store.write( KEY, ids );
+			sync();
+			return;
+		}
 		const button = event.target.closest( '[data-storekit-compare]' );
 		if ( button ) {
 			toggle( parseInt( button.dataset.storekitCompare, 10 ) );

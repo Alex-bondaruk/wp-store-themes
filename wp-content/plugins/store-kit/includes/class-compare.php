@@ -130,9 +130,13 @@ class Compare {
 		?>
 		<div class="storekit-compare-bar" role="region" aria-label="<?php esc_attr_e( 'Product comparison', 'store-kit' ); ?>" data-storekit-compare-bar hidden
 			data-limit-text="<?php /* translators: %d: maximum number of products. */ echo esc_attr( sprintf( __( 'You can compare up to %d products. Remove one to add another.', 'store-kit' ), self::MAX_ITEMS ) ); ?>"
+			data-endpoint="<?php echo esc_url( rest_url( Wishlist::REST_NS . Wishlist::REST_PATH ) ); ?>"
+			data-remove-text="<?php /* translators: %s: product name. */ echo esc_attr( __( 'Remove %s from the comparison', 'store-kit' ) ); ?>"
 			data-count-text="<?php /* translators: %s: number of products in the comparison. */ esc_attr_e( 'Products to compare: %s', 'store-kit' ); ?>">
+			<ul class="storekit-compare-bar__items" data-storekit-compare-items></ul>
 			<p class="storekit-compare-bar__count" data-storekit-compare-count-text></p>
 			<a class="storekit-compare-bar__link" href="<?php echo esc_url( self::page_url() ); ?>" data-storekit-compare-link><?php esc_html_e( 'Compare products', 'store-kit' ); ?></a>
+			<button type="button" class="storekit-compare-bar__clear" data-storekit-compare-clear><?php esc_html_e( 'Clear comparison', 'store-kit' ); ?></button>
 			<p class="storekit-compare-bar__message" role="status" data-storekit-compare-message></p>
 		</div>
 		<?php
