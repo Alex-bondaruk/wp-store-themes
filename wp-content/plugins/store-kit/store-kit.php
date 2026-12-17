@@ -40,20 +40,34 @@ Compat::init( __FILE__ );
 Settings::init();
 ContactForm::init();
 Mailer::init();
-Wishlist::init();
-Compare::init();
-Filters::init();
-Recent::init();
-StickyCart::init();
-Stock::init();
-SaleBadge::init();
-ShippingProgress::init();
-QuantityStepper::init();
-AddConfirmation::init();
-EmptyCart::init();
 BackToTop::init();
 ImageLightbox::init();
-Suggest::init();
+
+/*
+ * The storefront features read products, carts and WooCommerce pages, and some of them answer REST requests or
+ * shortcodes on their own, so without WooCommerce they would end in a fatal error. They start only once it is loaded
+ * (plugins load alphabetically, so WooCommerce is not defined yet while this file runs).
+ */
+add_action(
+	'plugins_loaded',
+	static function (): void {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			return;
+		}
+		Wishlist::init();
+		Compare::init();
+		Filters::init();
+		Recent::init();
+		StickyCart::init();
+		Stock::init();
+		SaleBadge::init();
+		ShippingProgress::init();
+		QuantityStepper::init();
+		AddConfirmation::init();
+		EmptyCart::init();
+		Suggest::init();
+	}
+);
 
 add_action(
 	'init',
