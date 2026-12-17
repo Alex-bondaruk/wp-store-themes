@@ -1,6 +1,6 @@
 # Spec 0026: Compare bar shows the chosen products
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-17
 - Approved: 2026-12-17 by the project owner (recommendations in the open questions accepted)
@@ -87,3 +87,7 @@ it cannot shift the layout. Lighthouse is run on Frame and Pure before the slice
 ## Change log
 - 2026-12-17: drafted.
 - 2026-12-17: approved by the owner with the three recommendations.
+- 2026-12-17: slice 2 found that the taller bar covered the sticky add-to-cart bar on product pages; `compare.js` now
+  sets the existing `--storekit-sticky-offset` from the bar height so the sticky bar sits above it (AC7).
+- 2026-12-17: implemented in three slices; AC1 to AC9 hold on all six themes. The bar is empty on the pages Lighthouse
+  audits, so its budgets only guard against a regression of the script.
