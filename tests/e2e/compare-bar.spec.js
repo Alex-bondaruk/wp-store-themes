@@ -1,5 +1,6 @@
 // @ts-check
 const { test, expect } = require( '@playwright/test' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
 
 // Spec: docs/specs/0026-compare-bar-items.md (S0026-AC1 to S0026-AC9, the compare bar lists the chosen products).
 // Needs scripts/seed-pages.sh and scripts/seed-demo.sh.
@@ -106,4 +107,59 @@ test( 'S0026-AC5: when the item request fails the count and the link still work'
 		page.locator( `${ bar } [data-storekit-compare-link]` )
 	).toHaveAttribute( 'href', /ids=\d+,\d+/ );
 	expect( errors ).toEqual( [] );
+} );
+
+test( 'S0026-AC6: the bar with four products has no serious axe violations and 44px controls', async ( {
+	page,
+} ) => {
+	await addFromShop( page, 4 );
+	const results = await new AxeBuilder( { page } ).include( bar ).analyze();
+	const serious = results.violations
+		.filter( ( v ) => [ 'serious', 'critical' ].includes( v.impact || '' ) )
+		.map( ( v ) => `${ v.id } (${ v.impact })` );
+	expect( serious ).toEqual( [] );
+	const small = await page.evaluate(
+		( sel ) =>
+			Array.from(
+				document.querySelectorAll(
+					`${ sel } .storekit-compare-bar__remove, ${ sel } .storekit-compare-bar__clear, ${ sel } .storekit-compare-bar__link`
+				)
+			)
+				.filter( ( el ) => {
+					const r = el.getBoundingClientRect();
+					return r.width < 44 || r.height < 44;
+				} )
+				.map( ( el ) => el.className ),
+		bar
+	);
+	expect( small ).toEqual( [] );
+} );
+
+test( 'S0026-AC7: at 390px the page has no horizontal scroll and the bar does not cover the sticky add-to-cart bar', async ( {
+	page,
+} ) => {
+	// No slide-in animation, so the sticky bar is measured where it rests.
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.setViewportSize( { width: 390, height: 800 } );
+	await addFromShop( page, 4 );
+	const overflow = await page.evaluate(
+		() =>
+			document.documentElement.scrollWidth >
+			document.documentElement.clientWidth
+	);
+	expect( overflow ).toBe( false );
+	await page.goto( '/product/demo-product-1/' );
+	await page.locator( control ).first().click();
+	await page.evaluate( () =>
+		window.scrollTo( 0, document.body.scrollHeight )
+	);
+	const sticky = page.locator( '[data-storekit-sticky]' );
+	await expect( sticky ).toBeVisible();
+	const a = await sticky.boundingBox();
+	const b = await page.locator( bar ).boundingBox();
+	expect( a ).not.toBeNull();
+	expect( b ).not.toBeNull();
+	const overlap =
+		a.y < b.y + b.height && b.y < a.y + a.height && a.x < b.x + b.width;
+	expect( overlap ).toBe( false );
 } );
