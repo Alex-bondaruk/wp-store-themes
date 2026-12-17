@@ -155,12 +155,15 @@ test( 'S0026-AC7: at 390px the page has no horizontal scroll and the bar does no
 	);
 	const sticky = page.locator( '[data-storekit-sticky]' );
 	await expect( sticky ).toBeVisible();
-	const a = await sticky.boundingBox();
-	const b = await page.locator( bar ).boundingBox();
-	expect( a ).not.toBeNull();
-	expect( b ).not.toBeNull();
-	const overlap =
-		a.y < b.y + b.height && b.y < a.y + a.height && a.x < b.x + b.width;
+	// Wait for the item list, then measure both bars in one step so the bar cannot grow between two readings.
+	await expect( page.locator( `${ bar } ${ item }` ).first() ).toBeVisible();
+	const overlap = await page.evaluate( ( sel ) => {
+		const a = document
+			.querySelector( '[data-storekit-sticky]' )
+			.getBoundingClientRect();
+		const b = document.querySelector( sel ).getBoundingClientRect();
+		return a.top < b.bottom && b.top < a.bottom;
+	}, bar );
 	expect( overlap ).toBe( false );
 } );
 
@@ -203,4 +206,20 @@ test( 'S0026-AC9: in the Ukrainian locale the remove and clear labels are Ukrain
 	await expect( page.locator( `${ bar } ${ clear }` ) ).toHaveText(
 		'Очистити порівняння'
 	);
+} );
+
+test( 'S0026-AC7: the back-to-top button stays above the compare bar', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.setViewportSize( { width: 390, height: 600 } );
+	await addFromShop( page, 3 );
+	await page.evaluate( () => window.scrollTo( 0, 1500 ) );
+	const top = page.locator( '[data-storekit-top]' );
+	await expect( top ).toBeVisible();
+	const a = await top.boundingBox();
+	const b = await page.locator( bar ).boundingBox();
+	expect( a ).not.toBeNull();
+	expect( b ).not.toBeNull();
+	expect( a.y + a.height ).toBeLessThanOrEqual( b.y );
 } );
