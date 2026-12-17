@@ -1872,7 +1872,7 @@ html {
 .storekit-top {
 	position: fixed;
 	right: 16px;
-	bottom: 16px;
+	bottom: calc(16px + var(--storekit-sticky-offset, 0px));
 	z-index: 50;
 	display: inline-flex;
 	align-items: center;
@@ -1894,5 +1894,5 @@ html {
 }
 
 .storekit-sticky-on .storekit-top {
-	bottom: 88px;
+	bottom: calc(88px + var(--storekit-sticky-offset, 0px));
 }
