@@ -23,16 +23,16 @@ final class SaleBadgeTest extends TestCase {
 	 */
 	public static function prices(): array {
 		return array(
-			'a fifth off'            => array( 1000.0, 800.0, 20 ),
-			'rounds to nearest'      => array( 300.0, 200.0, 33 ),
-			'half a percent rounds'  => array( 1000.0, 995.0, 1 ),
-			'negligible'             => array( 1000.0, 999.5, 0 ),
-			'almost free'            => array( 1000.0, 0.0, 99 ),
-			'sale above regular'     => array( 100.0, 150.0, 0 ),
-			'sale equals regular'    => array( 100.0, 100.0, 0 ),
-			'no regular price'       => array( 0.0, 0.0, 0 ),
-			'negative sale'          => array( 100.0, -5.0, 0 ),
-			'cheap with big cut'     => array( 1.0, 0.01, 99 ),
+			'a fifth off'           => array( 1000.0, 800.0, 20 ),
+			'rounds to nearest'     => array( 300.0, 200.0, 33 ),
+			'half a percent rounds' => array( 1000.0, 995.0, 1 ),
+			'negligible'            => array( 1000.0, 999.5, 0 ),
+			'almost free'           => array( 1000.0, 0.0, 99 ),
+			'sale above regular'    => array( 100.0, 150.0, 0 ),
+			'sale equals regular'   => array( 100.0, 100.0, 0 ),
+			'no regular price'      => array( 0.0, 0.0, 0 ),
+			'negative sale'         => array( 100.0, -5.0, 0 ),
+			'cheap with big cut'    => array( 1.0, 0.01, 99 ),
 		);
 	}
 
@@ -60,4 +60,3 @@ final class SaleBadgeTest extends TestCase {
 		$this->assertSame( '<p>Hello</p>', SaleBadge::swap_block_text( '<p>Hello</p>', '−20%' ) );
 	}
 }
-

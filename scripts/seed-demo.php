@@ -31,13 +31,34 @@ foreach ( array( 'Новинки', 'Для дому', 'Аксесуари', 'П�
 // Global product attributes. Taxonomies are registered by hand because WooCommerce reads them on `init`, which
 // has already run when this script starts.
 $attribute_taxonomies = array();
-foreach ( array( 'memory' => 'Memory', 'screen-size' => 'Screen size', 'colour' => 'Colour' ) as $slug => $label ) {
+foreach ( array(
+	'memory'      => 'Memory',
+	'screen-size' => 'Screen size',
+	'colour'      => 'Colour',
+) as $slug => $label ) {
 	if ( ! wc_attribute_taxonomy_id_by_name( $slug ) ) {
-		wc_create_attribute( array( 'name' => $label, 'slug' => $slug, 'type' => 'select', 'order_by' => 'menu_order', 'has_archives' => false ) );
+		wc_create_attribute(
+			array(
+				'name'         => $label,
+				'slug'         => $slug,
+				'type'         => 'select',
+				'order_by'     => 'menu_order',
+				'has_archives' => false,
+			)
+		);
 	}
 	$taxonomy = wc_attribute_taxonomy_name( $slug );
 	if ( ! taxonomy_exists( $taxonomy ) ) {
-		register_taxonomy( $taxonomy, 'product', array( 'hierarchical' => false, 'show_ui' => false, 'query_var' => true, 'rewrite' => false ) );
+		register_taxonomy(
+			$taxonomy,
+			'product',
+			array(
+				'hierarchical' => false,
+				'show_ui'      => false,
+				'query_var'    => true,
+				'rewrite'      => false,
+			)
+		);
 	}
 	$attribute_taxonomies[ $slug ] = $taxonomy;
 }
@@ -63,15 +84,15 @@ for ( $i = 1; $i <= 12; $i++ ) {
 	$product->set_category_ids( array( $category_ids[ $i % 4 ] ) );
 	// Global attributes (taxonomies pa_*): they give the comparison table content (spec 0012) and can be filtered
 	// (spec 0013). Memory and screen size vary; colour repeats on purpose.
-	$values = array(
-		'memory' => array( '8 GB', '16 GB', '32 GB' )[ $i % 3 ],
+	$values     = array(
+		'memory'      => array( '8 GB', '16 GB', '32 GB' )[ $i % 3 ],
 		'screen-size' => array( '13"', '15"', '17"' )[ $i % 3 ],
-		'colour' => 'Black',
+		'colour'      => 'Black',
 	);
 	$attributes = array();
 	$position   = 0;
 	foreach ( $attribute_taxonomies as $slug => $taxonomy ) {
-		$term = term_exists( $values[ $slug ], $taxonomy ) ? get_term_by( 'name', $values[ $slug ], $taxonomy ) : wp_insert_term( $values[ $slug ], $taxonomy );
+		$term      = term_exists( $values[ $slug ], $taxonomy ) ? get_term_by( 'name', $values[ $slug ], $taxonomy ) : wp_insert_term( $values[ $slug ], $taxonomy );
 		$attribute = new WC_Product_Attribute();
 		$attribute->set_id( wc_attribute_taxonomy_id_by_name( $taxonomy ) );
 		$attribute->set_name( $taxonomy );
@@ -100,7 +121,10 @@ if ( ! wc_get_product_id_by_sku( 'DEMO-VAR' ) ) {
 	$option->set_variation( true );
 	$variable->set_attributes( array( $option ) );
 	$variable->save();
-	foreach ( array( 'Basic' => '3000', 'Pro' => '4500' ) as $value => $price ) {
+	foreach ( array(
+		'Basic' => '3000',
+		'Pro'   => '4500',
+	) as $value => $price ) {
 		$variation = new WC_Product_Variation();
 		$variation->set_parent_id( $variable->get_id() );
 		$variation->set_attributes( array( 'configuration' => $value ) );
@@ -123,7 +147,10 @@ if ( ! wc_get_product_id_by_sku( 'DEMO-SOLD' ) ) {
 }
 
 // Stock states for the stock notice (spec 0017): low stock, and a product that does not count its stock.
-foreach ( array( 'DEMO-LOW' => array( 'Sample low-stock laptop', true, 2 ), 'DEMO-UNCOUNTED' => array( 'Sample uncounted laptop', false, 0 ) ) as $stock_sku => $stock_row ) {
+foreach ( array(
+	'DEMO-LOW'       => array( 'Sample low-stock laptop', true, 2 ),
+	'DEMO-UNCOUNTED' => array( 'Sample uncounted laptop', false, 0 ),
+) as $stock_sku => $stock_row ) {
 	$stock_id = wc_get_product_id_by_sku( $stock_sku );
 	$stocked  = $stock_id ? wc_get_product( $stock_id ) : new WC_Product_Simple();
 	if ( ! $stock_id ) {

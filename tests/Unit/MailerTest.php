@@ -46,14 +46,14 @@ final class MailerTest extends TestCase {
 	 */
 	private function mailer(): object {
 		return new class() {
-			public bool $smtp        = false;
-			public string $Host      = '';
-			public int $Port         = 25;
+			public bool $smtp         = false;
+			public string $Host       = '';
+			public int $Port          = 25;
 			public string $SMTPSecure = '';
-			public bool $SMTPAutoTLS = true;
-			public bool $SMTPAuth    = false;
-			public string $Username  = '';
-			public string $Password  = '';
+			public bool $SMTPAutoTLS  = true;
+			public bool $SMTPAuth     = false;
+			public string $Username   = '';
+			public string $Password   = '';
 
 			public function isSMTP(): void {
 				$this->smtp = true;

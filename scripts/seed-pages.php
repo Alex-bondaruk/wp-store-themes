@@ -34,18 +34,51 @@ function seed_pattern( $registry, $theme, $name ) {
 	return ob_get_clean();
 }
 
-$titles = array(
-	'home'     => array( 'en' => 'Home', 'uk' => 'Головна' ),
-	'about'    => array( 'en' => 'About us', 'uk' => 'Про нас' ),
-	'contacts' => array( 'en' => 'Contacts', 'uk' => 'Контакти' ),
-	'delivery' => array( 'en' => 'Delivery and payment', 'uk' => 'Доставка й оплата' ),
-	'returns'  => array( 'en' => 'Returns', 'uk' => 'Повернення' ),
-	'faq'      => array( 'en' => 'FAQ', 'uk' => 'Часті запитання' ),
-	'privacy'  => array( 'en' => 'Privacy policy', 'uk' => 'Політика конфіденційності' ),
-	'terms'    => array( 'en' => 'Terms and conditions', 'uk' => 'Умови користування' ),
-	'blog'     => array( 'en' => 'Blog', 'uk' => 'Блог' ),
-	'wishlist' => array( 'en' => 'Wishlist', 'uk' => 'Обране' ),
-	'compare'  => array( 'en' => 'Compare', 'uk' => 'Порівняння' ),
+$titles   = array(
+	'home'     => array(
+		'en' => 'Home',
+		'uk' => 'Головна',
+	),
+	'about'    => array(
+		'en' => 'About us',
+		'uk' => 'Про нас',
+	),
+	'contacts' => array(
+		'en' => 'Contacts',
+		'uk' => 'Контакти',
+	),
+	'delivery' => array(
+		'en' => 'Delivery and payment',
+		'uk' => 'Доставка й оплата',
+	),
+	'returns'  => array(
+		'en' => 'Returns',
+		'uk' => 'Повернення',
+	),
+	'faq'      => array(
+		'en' => 'FAQ',
+		'uk' => 'Часті запитання',
+	),
+	'privacy'  => array(
+		'en' => 'Privacy policy',
+		'uk' => 'Політика конфіденційності',
+	),
+	'terms'    => array(
+		'en' => 'Terms and conditions',
+		'uk' => 'Умови користування',
+	),
+	'blog'     => array(
+		'en' => 'Blog',
+		'uk' => 'Блог',
+	),
+	'wishlist' => array(
+		'en' => 'Wishlist',
+		'uk' => 'Обране',
+	),
+	'compare'  => array(
+		'en' => 'Compare',
+		'uk' => 'Порівняння',
+	),
 );
 $patterns = array(
 	'home'     => array( 'home-hero', 'home-picks', 'home-highlights' ),
@@ -65,14 +98,14 @@ $shortcodes = array(
 	'wishlist' => '[storekit_wishlist]',
 	'compare'  => '[storekit_compare]',
 );
-$menus = array(
+$menus      = array(
 	'primary'        => array( 'Main menu', array( array( 'Shop', 'Магазин', '/shop/' ), array( 'About', 'Про нас', 'about' ), array( 'Blog', 'Блог', 'blog' ), array( 'Contacts', 'Контакти', 'contacts' ) ) ),
 	'footer-shop'    => array( 'Footer: shop', array( array( 'All products', 'Усі товари', '/shop/' ), array( 'Cart', 'Кошик', '/cart/' ), array( 'My account', 'Мій обліковий запис', '/my-account/' ), array( 'Wishlist', 'Обране', 'wishlist' ), array( 'Compare', 'Порівняння', 'compare' ) ) ),
 	'footer-company' => array( 'Footer: company', array( array( 'About us', 'Про нас', 'about' ), array( 'Contacts', 'Контакти', 'contacts' ), array( 'Blog', 'Блог', 'blog' ) ) ),
 	'footer-help'    => array( 'Footer: help', array( array( 'Delivery and payment', 'Доставка й оплата', 'delivery' ), array( 'Returns', 'Повернення', 'returns' ), array( 'FAQ', 'Часті запитання', 'faq' ), array( 'Privacy policy', 'Політика конфіденційності', 'privacy' ), array( 'Terms and conditions', 'Умови користування', 'terms' ) ) ),
 );
-$lorem = '<!-- wp:paragraph --><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">A subheading</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p><!-- /wp:paragraph -->';
-$excerpt = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+$lorem      = '<!-- wp:paragraph --><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">A subheading</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p><!-- /wp:paragraph -->';
+$excerpt    = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
 
 $has_pll = function_exists( 'pll_languages_list' ) && function_exists( 'pll_set_post_language' );
 $langs   = array();
@@ -82,7 +115,7 @@ if ( $has_pll ) {
 	}
 }
 if ( ! $langs ) {
-	$default_slug          = substr( get_locale(), 0, 2 );
+	$default_slug           = substr( get_locale(), 0, 2 );
 	$langs[ $default_slug ] = get_locale();
 }
 $default_lang = $has_pll ? pll_default_language() : key( $langs );
@@ -124,9 +157,9 @@ function seed_item( $type, $key, $slug, $lang, $default_lang, $args ) {
 		'post_name'   => $slug,
 	);
 	// Translations need their own slug: the same slug in two languages is redirected to the first one.
-	$slug = $lang === $default_lang ? $slug : "$slug-$lang";
+	$slug              = $lang === $default_lang ? $slug : "$slug-$lang";
 	$args['post_name'] = $slug;
-	$id   = seed_find( $type, $key, $slug, $lang, $default_lang );
+	$id                = seed_find( $type, $key, $slug, $lang, $default_lang );
 	if ( $id ) {
 		$args['ID'] = $id;
 		wp_update_post( $args );
@@ -151,7 +184,7 @@ foreach ( $langs as $lang => $locale ) {
 		foreach ( $patterns[ $key ] as $name ) {
 			$content .= seed_pattern( $registry, $theme, $name ) . "\n\n";
 		}
-		$content .= $shortcodes[ $key ] ?? '';
+		$content             .= $shortcodes[ $key ] ?? '';
 		$ids[ $key ][ $lang ] = seed_item(
 			'page',
 			$key,
@@ -218,7 +251,10 @@ $cart_pages = array(
 );
 if ( wp_is_block_theme() ) {
 	// The cart and checkout blocks need their inner blocks; WooCommerce builds the default markup (a protected method).
-	foreach ( array( 'cart' => 'get_cart_block_content', 'checkout' => 'get_checkout_block_content' ) as $page_name => $method ) {
+	foreach ( array(
+		'cart'     => 'get_cart_block_content',
+		'checkout' => 'get_checkout_block_content',
+	) as $page_name => $method ) {
 		try {
 			$cart_pages[ $page_name ] = ( new ReflectionMethod( 'WC_Install', $method ) )->invoke( null );
 		} catch ( ReflectionException $e ) {
@@ -229,7 +265,12 @@ if ( wp_is_block_theme() ) {
 foreach ( $cart_pages as $page_name => $page_content ) {
 	$page_id = function_exists( 'wc_get_page_id' ) ? wc_get_page_id( $page_name ) : 0;
 	if ( $page_id > 0 ) {
-		wp_update_post( array( 'ID' => $page_id, 'post_content' => $page_content ) );
+		wp_update_post(
+			array(
+				'ID'           => $page_id,
+				'post_content' => $page_content,
+			)
+		);
 	}
 }
 

@@ -21,12 +21,12 @@ final class StickyCartTest extends TestCase {
 	 */
 	public static function products(): array {
 		return array(
-			'simple in stock'        => array( true, true, 'simple', true ),
-			'variable in stock'      => array( true, true, 'variable', true ),
-			'sold out'               => array( true, false, 'simple', false ),
-			'not purchasable'        => array( false, true, 'simple', false ),
-			'grouped'                => array( true, true, 'grouped', false ),
-			'external'               => array( true, true, 'external', false ),
+			'simple in stock'   => array( true, true, 'simple', true ),
+			'variable in stock' => array( true, true, 'variable', true ),
+			'sold out'          => array( true, false, 'simple', false ),
+			'not purchasable'   => array( false, true, 'simple', false ),
+			'grouped'           => array( true, true, 'grouped', false ),
+			'external'          => array( true, true, 'external', false ),
 		);
 	}
 

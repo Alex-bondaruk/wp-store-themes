@@ -99,14 +99,14 @@ final class ContactFormTest extends TestCase {
 	 */
 	public static function invalid_inputs(): array {
 		return array(
-			'empty name'         => array( array( 'storekit_name' => '' ) ),
-			'one-letter name'    => array( array( 'storekit_name' => 'O' ) ),
-			'too long name'      => array( array( 'storekit_name' => str_repeat( 'a', 101 ) ) ),
-			'empty email'        => array( array( 'storekit_email' => '' ) ),
-			'email without @'    => array( array( 'storekit_email' => 'olena.example.com' ) ),
-			'header injection'   => array( array( 'storekit_email' => "olena@example.com\nBcc: spam@example.org" ) ),
-			'short message'      => array( array( 'storekit_message' => 'Hi' ) ),
-			'too long message'   => array( array( 'storekit_message' => str_repeat( 'x', 3001 ) ) ),
+			'empty name'       => array( array( 'storekit_name' => '' ) ),
+			'one-letter name'  => array( array( 'storekit_name' => 'O' ) ),
+			'too long name'    => array( array( 'storekit_name' => str_repeat( 'a', 101 ) ) ),
+			'empty email'      => array( array( 'storekit_email' => '' ) ),
+			'email without @'  => array( array( 'storekit_email' => 'olena.example.com' ) ),
+			'header injection' => array( array( 'storekit_email' => "olena@example.com\nBcc: spam@example.org" ) ),
+			'short message'    => array( array( 'storekit_message' => 'Hi' ) ),
+			'too long message' => array( array( 'storekit_message' => str_repeat( 'x', 3001 ) ) ),
 		);
 	}
 
@@ -114,7 +114,7 @@ final class ContactFormTest extends TestCase {
 	 * @param array<string, string> $override Invalid field.
 	 */
 	#[DataProvider( 'invalid_inputs' )]
-	public function test_invalid_input_sends_nothing(array $override): void {
+	public function test_invalid_input_sends_nothing( array $override ): void {
 		Functions\expect( 'wp_mail' )->never();
 
 		$this->assertSame( 'invalid', ContactForm::process( $this->input( $override ), '203.0.113.7', self::NOW ) );
