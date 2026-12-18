@@ -87,6 +87,10 @@
 	}
 
 	function toggle( id ) {
+		// A guest list lives in the browser and another tab may have changed it since this page loaded.
+		if ( ! config.loggedIn ) {
+			ids = read();
+		}
 		const at = ids.indexOf( id );
 		if ( at === -1 ) {
 			if ( ids.length >= MAX ) {
@@ -155,6 +159,9 @@
 			page.dataset.removeLabel.replace( '%s', () => item.title )
 		);
 		remove.addEventListener( 'click', function () {
+			if ( ! config.loggedIn ) {
+				ids = read();
+			}
 			ids = ids.filter( function ( id ) {
 				return id !== item.id;
 			} );
@@ -231,6 +238,14 @@
 		const button = event.target.closest( '[data-storekit-wishlist]' );
 		if ( button ) {
 			toggle( parseInt( button.dataset.storekitWishlist, 10 ) );
+		}
+	} );
+
+	// A guest list changed in another tab: show it here too.
+	window.addEventListener( 'storage', function ( event ) {
+		if ( ! config.loggedIn && event.key === KEY ) {
+			ids = read();
+			sync();
 		}
 	} );
 

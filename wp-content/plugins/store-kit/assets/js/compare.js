@@ -155,6 +155,8 @@
 	}
 
 	function toggle( id ) {
+		// Another tab may have changed the list since this page loaded.
+		ids = store.read( KEY ).slice( 0, MAX );
 		const at = ids.indexOf( id );
 		if ( at === -1 ) {
 			if ( ids.length >= MAX ) {
@@ -212,6 +214,7 @@
 				return;
 			}
 			const id = parseInt( remove.dataset.storekitCompareRemove, 10 );
+			ids = store.read( KEY ).slice( 0, MAX );
 			ids = ids.filter( function ( other ) {
 				return other !== id;
 			} );
@@ -252,6 +255,14 @@
 		const button = event.target.closest( '[data-storekit-compare]' );
 		if ( button ) {
 			toggle( parseInt( button.dataset.storekitCompare, 10 ) );
+		}
+	} );
+
+	// The list changed in another tab: show it here too.
+	window.addEventListener( 'storage', function ( event ) {
+		if ( event.key === KEY ) {
+			ids = store.read( KEY ).slice( 0, MAX );
+			sync();
 		}
 	} );
 
