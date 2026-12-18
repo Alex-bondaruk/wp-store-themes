@@ -32,6 +32,16 @@ async function addFromShop( page, count ) {
 	return names;
 }
 
+test( 'the Compare page has no bar in any language, since it shows the comparison itself', async ( {
+	page,
+} ) => {
+	// The translated page has its own slug (compare-en), so the page is found through its translations.
+	for ( const path of [ '/compare/?ids=1', '/en/compare-en/?ids=1' ] ) {
+		await page.goto( path );
+		await expect( page.locator( bar ), path ).toHaveCount( 0 );
+	}
+} );
+
 test( 'S0026-AC1: the bar lists each product with its image and name in the order added', async ( {
 	page,
 } ) => {
