@@ -19,6 +19,25 @@ test( 'S0010-AC1: the home page renders the block header, hero and footer', asyn
 	).toBeVisible();
 } );
 
+test( 'the header stays at the top of the viewport while the page scrolls', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 1280, height: 600 } );
+	await page.goto( '/shop/' );
+	await page.evaluate( () => window.scrollTo( 0, 500 ) );
+	await expect
+		.poll( () =>
+			page.evaluate( () =>
+				Math.round(
+					document
+						.querySelector( '.frame-header' )
+						.getBoundingClientRect().top
+				)
+			)
+		)
+		.toBe( 0 );
+} );
+
 test( 'S0010-AC3: the home page has no horizontal scroll at 390 px', async ( {
 	page,
 } ) => {

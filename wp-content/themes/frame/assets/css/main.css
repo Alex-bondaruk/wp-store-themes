@@ -99,10 +99,18 @@ svg {
 }
 
 /* Header */
-.frame-header {
+
+/*
+ * The header sticks through its template-part wrapper: a sticky element only
+ * moves inside its parent, and the parent of .frame-header is as tall as it is.
+ */
+.wp-site-blocks > .wp-block-template-part:first-child {
 	position: sticky;
 	z-index: 50;
-	top: 0;
+	top: var(--wp-admin--admin-bar--height, 0);
+}
+
+.frame-header {
 	background: var(--wp--preset--color--base);
 	border-bottom: 1px solid var(--wp--preset--color--line);
 }
