@@ -81,7 +81,9 @@ jobs:
       - name: Composer advisories (blocking)
         run: composer audit
       - run: npm ci
-      - name: npm advisories, shipped dependencies (blocking)
+      # Nothing from npm ships today (every package is dev tooling), so this finds nothing
+      # until a runtime dependency is added; then it blocks on that dependency's advisories.
+      - name: npm advisories, shipped dependencies (none today, blocking)
         run: npm audit --omit=dev
       # Dev tooling only (transitive deps of @wordpress/scripts); fixing needs a
       # breaking major bump, so it is reported but does not fail the build.
