@@ -38,6 +38,23 @@ test( 'the header stays at the top of the viewport while the page scrolls', asyn
 		.toBe( 0 );
 } );
 
+test( 'every navigation landmark has its own readable name', async ( {
+	page,
+} ) => {
+	await page.goto( '/' );
+	const labels = await page.evaluate( () =>
+		[ ...document.querySelectorAll( 'nav' ) ].map( ( nav ) =>
+			( nav.getAttribute( 'aria-label' ) || '' ).trim()
+		)
+	);
+	expect( labels.length ).toBeGreaterThanOrEqual( 4 );
+	for ( const label of labels ) {
+		expect( label ).toMatch( /\p{L}{3,}/u );
+		expect( label ).not.toMatch( /\s\d+$/ );
+	}
+	expect( new Set( labels ).size ).toBe( labels.length );
+} );
+
 test( 'S0010-AC3: the home page has no horizontal scroll at 390 px', async ( {
 	page,
 } ) => {
