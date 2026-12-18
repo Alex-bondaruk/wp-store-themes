@@ -3,10 +3,10 @@
 # Usage: scripts/install.sh   (after `docker compose up -d`)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-set -a; . ./.env; set +a
+. scripts/lib.sh
+load_env ./.env
 . ./project.conf
 . scripts/plugins.sh
-. scripts/lib.sh
 
 wp() { docker compose run --rm -T wpcli wp "$@"; }
 
