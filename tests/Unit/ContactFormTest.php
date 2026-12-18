@@ -185,4 +185,21 @@ final class ContactFormTest extends TestCase {
 		}
 		$this->assertStringNotContainsString( 'olena', implode( '', array_keys( $this->transients ) ) );
 	}
+
+	public function test_the_client_address_is_the_connection_address_by_default(): void {
+		Functions\when( 'wp_unslash' )->returnArg();
+		$_SERVER['REMOTE_ADDR'] = '203.0.113.9';
+		$this->assertSame( '203.0.113.9', ContactForm::client_ip() );
+		unset( $_SERVER['REMOTE_ADDR'] );
+	}
+
+	public function test_the_host_can_map_the_client_address_behind_a_proxy(): void {
+		Functions\when( 'wp_unslash' )->returnArg();
+		Functions\when( 'apply_filters' )->alias(
+			static fn( string $tag, $value ) => 'storekit_client_ip' === $tag ? '198.51.100.7' : $value
+		);
+		$_SERVER['REMOTE_ADDR'] = '10.0.0.1';
+		$this->assertSame( '198.51.100.7', ContactForm::client_ip() );
+		unset( $_SERVER['REMOTE_ADDR'] );
+	}
 }

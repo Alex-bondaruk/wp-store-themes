@@ -76,12 +76,28 @@ class ContactForm {
 	}
 
 	/**
+	 * Returns the address the rate limit is counted for.
+	 *
+	 * It is the connection address by default. Behind a CDN or reverse proxy that is the
+	 * proxy, shared by every visitor, so the host maps its trusted header with the filter:
+	 * add_filter( 'storekit_client_ip', fn( $ip ) => $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $ip );
+	 * The plugin never reads forwarding headers itself, because a visitor can forge them.
+	 *
+	 * @return string
+	 */
+	public static function client_ip(): string {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+
+		return (string) apply_filters( 'storekit_client_ip', $ip );
+	}
+
+	/**
 	 * Handles the POST: processes the input and redirects back with a status code.
 	 *
 	 * @return void
 	 */
 	public static function handle(): void {
-		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$ip = self::client_ip();
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- The nonce is verified in process().
 		$result = self::process( wp_unslash( $_POST ), $ip, time() );
 
