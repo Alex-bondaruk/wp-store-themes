@@ -24,6 +24,21 @@ test( 'S0021-AC1: a successful add names the product and offers a link to the ca
 	);
 } );
 
+test( 'a name with replacement patterns is shown as written', async ( {
+	page,
+} ) => {
+	await page.goto( '/shop/' );
+	await page.evaluate( ( root ) => {
+		const title = document.querySelector(
+			`${ root } .woocommerce-loop-product__title, ${ root } .wp-block-post-title`
+		);
+		title.textContent = 'Laptop $& Pro';
+	}, card( 1 ) );
+	await page.locator( addButton( 1 ) ).click();
+	await expect( page.locator( region ) ).toContainText( 'Laptop $& Pro' );
+	await expect( page.locator( region ) ).not.toContainText( '%s' );
+} );
+
 test( 'S0021-AC2: a second add updates the one message', async ( { page } ) => {
 	await page.goto( '/shop/' );
 	await page.locator( addButton( 1 ) ).click();
