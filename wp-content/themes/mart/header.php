@@ -23,7 +23,13 @@ $mart_cart_count = cart_count();
 <header class="mart-header">
 	<div class="mart-topbar">
 		<div class="mart-container mart-topbar__inner">
-			<span class="mart-topbar__note"><?php esc_html_e( 'Free delivery on all orders', 'mart' ); ?></span>
+			<?php
+			// A delivery promise is the shop's own to make: change the text, or return '' to hide the note.
+			$mart_note = (string) apply_filters( 'mart_topbar_note', __( 'Free delivery on all orders', 'mart' ) );
+			?>
+			<?php if ( '' !== $mart_note ) : ?>
+				<span class="mart-topbar__note"><?php echo esc_html( $mart_note ); ?></span>
+			<?php endif; ?>
 			<?php $mart_phone = setting( 'phone' ); ?>
 			<?php if ( '' !== $mart_phone ) : ?>
 				<a class="mart-topbar__phone" href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $mart_phone ) ); ?>"><?php echo esc_html( $mart_phone ); ?></a>

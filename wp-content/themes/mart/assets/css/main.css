@@ -805,6 +805,7 @@ h4 {
 	display: flex;
 	gap: 24px;
 	align-items: center;
+	justify-content: flex-end;
 	min-height: 44px;
 }
 
@@ -880,10 +881,6 @@ h4 {
 
 	.mart-topbar__note {
 		display: none;
-	}
-
-	.mart-topbar__inner {
-		justify-content: flex-end;
 	}
 
 	.mart-header__inner {
