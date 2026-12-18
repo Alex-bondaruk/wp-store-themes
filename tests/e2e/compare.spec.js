@@ -96,6 +96,19 @@ test( 'S0012-AC4: "show only differences" hides rows with identical values', asy
 	await expect( colour ).toBeVisible();
 } );
 
+test( 'with one product there is nothing to differ, so no "show only differences" control', async ( {
+	page,
+} ) => {
+	await addFromShop( page, 1 );
+	await page.locator( '[data-storekit-compare-link]' ).click();
+	await expect( page.locator( '.storekit-compare__hint' ) ).toBeVisible();
+	// Every row of a single product is "the same", so the control would hide the whole table.
+	await expect( page.locator( '[data-storekit-compare-diff]' ) ).toHaveCount(
+		0
+	);
+	await expect( page.locator( 'tbody tr' ).first() ).toBeVisible();
+} );
+
 test( 'S0012-AC5: an empty comparison shows an empty state with a link to the shop', async ( {
 	page,
 } ) => {
