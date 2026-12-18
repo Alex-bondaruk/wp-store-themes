@@ -23,7 +23,7 @@
 <h3 class="wp-block-heading has-small-font-size"><?php esc_html_e( 'Shop', 'frame' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:navigation {"overlayMenu":"never","className":"frame-footer__menu","layout":{"type":"flex","orientation":"vertical"}} -->
+<!-- wp:navigation {"overlayMenu":"never","ariaLabel":"<?php echo esc_attr__( 'Shop', 'frame' ); ?>","className":"frame-footer__menu","layout":{"type":"flex","orientation":"vertical"}} -->
 <!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'All products', 'frame' ); ?>","url":"/shop/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Cart', 'frame' ); ?>","url":"/cart/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'My account', 'frame' ); ?>","url":"/my-account/","kind":"custom"} /-->
@@ -35,7 +35,7 @@
 <h3 class="wp-block-heading has-small-font-size"><?php esc_html_e( 'Company', 'frame' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:navigation {"overlayMenu":"never","className":"frame-footer__menu","layout":{"type":"flex","orientation":"vertical"}} -->
+<!-- wp:navigation {"overlayMenu":"never","ariaLabel":"<?php echo esc_attr__( 'Company', 'frame' ); ?>","className":"frame-footer__menu","layout":{"type":"flex","orientation":"vertical"}} -->
 <!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'About us', 'frame' ); ?>","url":"/about/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Contacts', 'frame' ); ?>","url":"/contacts/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Blog', 'frame' ); ?>","url":"/blog/","kind":"custom"} /-->
@@ -47,7 +47,7 @@
 <h3 class="wp-block-heading has-small-font-size"><?php esc_html_e( 'Help', 'frame' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:navigation {"overlayMenu":"never","className":"frame-footer__menu","layout":{"type":"flex","orientation":"vertical"}} -->
+<!-- wp:navigation {"overlayMenu":"never","ariaLabel":"<?php echo esc_attr__( 'Help', 'frame' ); ?>","className":"frame-footer__menu","layout":{"type":"flex","orientation":"vertical"}} -->
 <!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Delivery and payment', 'frame' ); ?>","url":"/delivery/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Returns', 'frame' ); ?>","url":"/returns/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'FAQ', 'frame' ); ?>","url":"/faq/","kind":"custom"} /-->

@@ -728,3 +728,7 @@ msgstr ""
 msgctxt "Template part name"
 msgid "Footer"
 msgstr ""
+
+#: patterns/header.php:16
+msgid "Main menu"
+msgstr "Головне меню"
