@@ -40,7 +40,7 @@ test.describe( 'demo gallery', () => {
 		page,
 	} ) => {
 		await page.goto( url );
-		const themes = [ 'Pure', 'Volt', 'Folio', 'Mart', 'Norm' ];
+		const themes = [ 'Pure', 'Volt', 'Folio', 'Mart', 'Norm', 'Frame' ];
 		for ( const theme of themes ) {
 			for ( const device of [ 'Desktop', 'Mobile' ] ) {
 				await page.getByRole( 'button', { name: theme } ).click();
