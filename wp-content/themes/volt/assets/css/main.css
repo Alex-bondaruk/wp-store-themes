@@ -452,7 +452,7 @@ a {
 	margin: 16px 0 32px;
 }
 
-.volt-search__field {
+input[type="search"].volt-search__field {
 	flex: 1;
 	min-width: 0;
 	min-height: 44px;
