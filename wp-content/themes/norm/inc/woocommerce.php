@@ -69,16 +69,25 @@ function category_pills(): void {
 		return;
 	}
 
+	// Top-level categories only, the busiest ones, so a catalog with hundreds of categories keeps a one-row strip.
+	// The list is then put in name order. Use the filter to show more or fewer.
+	$limit = max( 1, (int) apply_filters( 'norm_category_pills_limit', 12 ) );
 	$terms = get_terms(
 		array(
-			'taxonomy'   => 'product_cat',
-			'hide_empty' => true,
-			'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
+			'taxonomy'               => 'product_cat',
+			'hide_empty'             => true,
+			'parent'                 => 0,
+			'exclude'                => array( (int) get_option( 'default_product_cat' ) ),
+			'orderby'                => 'count',
+			'order'                  => 'DESC',
+			'number'                 => $limit,
+			'update_term_meta_cache' => false,
 		)
 	);
 	if ( ! is_array( $terms ) || array() === $terms ) {
 		return;
 	}
+	$terms = wp_list_sort( $terms, 'name' );
 
 	$current = is_product_category() ? get_queried_object_id() : 0;
 
