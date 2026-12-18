@@ -19,7 +19,7 @@
 <div class="wp-block-columns alignwide"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"frame-card","backgroundColor":"soft","layout":{"type":"constrained"}} -->
 <div class="wp-block-group frame-card has-soft-background-color has-background"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Series One', 'frame' ); ?></a></h3>
+<h3 class="wp-block-heading"><a href="<?php echo esc_url( \Frame\Theme\shop_url() ); ?>"><?php esc_html_e( 'Series One', 'frame' ); ?></a></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"muted"} -->
@@ -35,7 +35,7 @@
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"frame-card","backgroundColor":"soft","layout":{"type":"constrained"}} -->
 <div class="wp-block-group frame-card has-soft-background-color has-background"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Series Air', 'frame' ); ?></a></h3>
+<h3 class="wp-block-heading"><a href="<?php echo esc_url( \Frame\Theme\shop_url() ); ?>"><?php esc_html_e( 'Series Air', 'frame' ); ?></a></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"muted"} -->
@@ -51,7 +51,7 @@
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"frame-card","backgroundColor":"soft","layout":{"type":"constrained"}} -->
 <div class="wp-block-group frame-card has-soft-background-color has-background"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Series Pro', 'frame' ); ?></a></h3>
+<h3 class="wp-block-heading"><a href="<?php echo esc_url( \Frame\Theme\shop_url() ); ?>"><?php esc_html_e( 'Series Pro', 'frame' ); ?></a></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"muted"} -->

@@ -36,6 +36,16 @@ function setup(): void {
 add_action( 'after_setup_theme', __NAMESPACE__ . '\setup' );
 
 /**
+ * Address of the shop page. The patterns link here instead of a fixed /shop/, which stops working as soon as the
+ * owner changes the page's address (or WooCommerce is not active yet).
+ *
+ * @return string
+ */
+function shop_url(): string {
+	return function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+}
+
+/**
  * Returns the cache-busting version of a theme asset.
  *
  * With WP_DEBUG on (the local stack) it is the file mtime, so edits show at

@@ -24,7 +24,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:navigation {"overlayMenu":"never","ariaLabel":"<?php echo esc_attr__( 'Shop', 'frame' ); ?>","className":"frame-footer__menu","layout":{"type":"flex","orientation":"vertical"}} -->
-<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'All products', 'frame' ); ?>","url":"/shop/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'All products', 'frame' ); ?>","url":"<?php echo esc_url( \Frame\Theme\shop_url() ); ?>","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Cart', 'frame' ); ?>","url":"/cart/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'My account', 'frame' ); ?>","url":"/my-account/","kind":"custom"} /-->
 <!-- /wp:navigation --></div>
