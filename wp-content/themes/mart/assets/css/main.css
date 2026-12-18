@@ -199,13 +199,11 @@ a {
 	color: inherit;
 }
 
-/* Header */
+/* Header: utility strip, logo, wide search, tools, menu bar; not sticky. */
 .mart-header {
-	position: sticky;
-	top: 0;
+	position: relative;
 	z-index: 20;
-	background: rgb(255 255 255 / 90%);
-	backdrop-filter: saturate(180%) blur(12px);
+	background: var(--wp--preset--color--base);
 	border-bottom: 1px solid var(--wp--preset--color--line);
 }
 
@@ -340,7 +338,6 @@ a {
 .mart-footer__contacts {
 	margin-top: 16px;
 }
-
 
 .mart-footer__menu a {
 	color: inherit;
@@ -786,13 +783,6 @@ h4 {
 	line-height: 1.5;
 	background: var(--wp--preset--color--sale);
 	border-radius: var(--wp--custom--radius--pill);
-}
-
-/* Marketplace header: utility strip, logo + wide search + tools, menu bar. */
-.mart-header {
-	position: relative;
-	background: var(--wp--preset--color--base);
-	backdrop-filter: none;
 }
 
 .mart-topbar {
