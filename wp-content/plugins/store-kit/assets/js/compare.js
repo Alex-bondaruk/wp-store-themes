@@ -238,11 +238,20 @@
 			toggle(
 				parseInt( barRemove.dataset.storekitCompareBarRemove, 10 )
 			);
-			// The removed button is gone; keep keyboard focus inside the bar.
-			const next =
-				region.querySelector( '[data-storekit-compare-bar-remove]' ) ||
-				region.querySelector( '[data-storekit-compare-link]' );
-			next.focus();
+			// The removed button is gone; keep keyboard focus inside the bar, or, when the bar hides because
+			// the list is now empty, on the control of the product that was just removed.
+			const next = ids.length
+				? region.querySelector(
+						'[data-storekit-compare-bar-remove]'
+					) || region.querySelector( '[data-storekit-compare-link]' )
+				: document.querySelector(
+						'[data-storekit-compare="' +
+							barRemove.dataset.storekitCompareBarRemove +
+							'"]'
+					) || document.querySelector( '[data-storekit-compare]' );
+			if ( next ) {
+				next.focus();
+			}
 			return;
 		}
 		if ( event.target.closest( '[data-storekit-compare-clear]' ) ) {
@@ -250,6 +259,11 @@
 			message( '' );
 			store.write( KEY, ids );
 			sync();
+			// The bar hides with the focused button inside it: hand focus to the first control on the page.
+			const first = document.querySelector( '[data-storekit-compare]' );
+			if ( first ) {
+				first.focus();
+			}
 			return;
 		}
 		const button = event.target.closest( '[data-storekit-compare]' );
