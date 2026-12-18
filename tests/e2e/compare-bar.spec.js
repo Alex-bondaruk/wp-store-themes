@@ -262,3 +262,19 @@ test( 'S0026-AC7: the add-to-cart confirmation does not cover the compare bar an
 	expect( result.overlap ).toBe( false );
 	expect( result.clearance ).toBeGreaterThanOrEqual( 0 );
 } );
+
+test( 'keyboard focus is not lost when "Clear" or the last remove button hides the bar', async ( {
+	page,
+} ) => {
+	await page.goto( '/shop/' );
+	await page.locator( control ).nth( 0 ).click();
+	await page.locator( control ).nth( 1 ).click();
+	await page.locator( clear ).click();
+	await expect( page.locator( bar ) ).toBeHidden();
+	await expect( page.locator( control ).first() ).toBeFocused();
+
+	await page.locator( control ).nth( 1 ).click();
+	await page.locator( remove ).first().click();
+	await expect( page.locator( bar ) ).toBeHidden();
+	await expect( page.locator( control ).nth( 1 ) ).toBeFocused();
+} );
