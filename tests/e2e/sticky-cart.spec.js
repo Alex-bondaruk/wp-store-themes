@@ -45,6 +45,22 @@ test( 'S0016-AC2: the bar hides again when the real button is back in view', asy
 	await expect( page.locator( bar ) ).toBeHidden();
 } );
 
+test( 'the bar button stays usable when the browser refuses an invalid quantity', async ( {
+	page,
+} ) => {
+	await page.goto( simple );
+	await scrollToEnd( page );
+	await expect( page.locator( bar ) ).toBeVisible();
+	// A quantity of 0 is below the minimum: the browser blocks the submit, so the page never reloads.
+	await page.evaluate( () => {
+		document.querySelector( 'form.cart .qty' ).value = '0';
+	} );
+	const button = page.locator( `${ bar } [data-storekit-sticky-button]` );
+	await button.click();
+	await expect( button ).toBeEnabled();
+	await expect( button ).not.toHaveAttribute( 'aria-busy', 'true' );
+} );
+
 test( 'S0016-AC3: the bar button adds a simple product once and the cart count changes', async ( {
 	page,
 } ) => {
