@@ -189,6 +189,7 @@ add_filter( 'woocommerce_single_product_photoswipe_enabled', '__return_false', 9
  * Loads the main product image eagerly: it is the largest paint of the product page.
  *
  * WooCommerce marks it lazy with `sizes="auto"`, so the browser fetches it twice.
+ * Only the first image changes; thumbnails keep their lazy loading.
  *
  * @param string $html Gallery block markup.
  * @return string
@@ -197,12 +198,14 @@ function prioritise_main_product_image( string $html ): string {
 	$tags  = new \WP_HTML_Tag_Processor( $html );
 	$first = true;
 	while ( $tags->next_tag( array( 'tag_name' => 'img' ) ) ) {
+		// Thumbnails below the main image stay lazy.
+		if ( ! $first ) {
+			continue;
+		}
 		$tags->remove_attribute( 'loading' );
 		$tags->remove_attribute( 'sizes' );
-		if ( $first ) {
-			$tags->set_attribute( 'fetchpriority', 'high' );
-			$first = false;
-		}
+		$tags->set_attribute( 'fetchpriority', 'high' );
+		$first = false;
 	}
 	return $tags->get_updated_html();
 }
