@@ -8,6 +8,45 @@ const AxeBuilder = require( '@axe-core/playwright' ).default;
 const button = '.storekit-wishlist-button';
 const count = '[data-storekit-wishlist-count]';
 
+/**
+ * Logs the demo customer in and returns the page.
+ *
+ * @param {import('@playwright/test').BrowserContext} context Fresh browser context.
+ * @return {Promise<import('@playwright/test').Page>} The logged-in page.
+ */
+async function login( context ) {
+	const page = await context.newPage();
+	await page.goto( '/wp-login.php' );
+	await page.fill( '#user_login', 'demo-customer' );
+	await page.fill( '#user_pass', 'demo-customer-pass' );
+	await page.click( '#wp-submit' );
+	await page.waitForURL( /^(?!.*wp-login).*$/ );
+	return page;
+}
+
+/**
+ * True for the request that saves the account list; other admin-ajax calls do not count.
+ *
+ * @param {import('@playwright/test').Response} response A response.
+ * @return {boolean} Whether it answers a list save.
+ */
+function isListSave( response ) {
+	return isListSaveRequest( response.request() );
+}
+
+/**
+ * True for the request that saves the account list.
+ *
+ * @param {import('@playwright/test').Request} request A request.
+ * @return {boolean} Whether it saves the list.
+ */
+function isListSaveRequest( request ) {
+	return (
+		'POST' === request.method() &&
+		( request.postData() || '' ).includes( 'storekit_wishlist_save' )
+	);
+}
+
 test( 'S0011-AC1: a guest adds a product from the shop and the counter increases', async ( {
 	page,
 } ) => {
@@ -73,27 +112,17 @@ test( 'S0011-AC4: an empty wishlist shows an empty state with a link to the shop
 test( 'S0011-AC5: a logged-in customer keeps the list in the account across browsers', async ( {
 	browser,
 } ) => {
-	const login = async ( context ) => {
-		const page = await context.newPage();
-		await page.goto( '/wp-login.php' );
-		await page.fill( '#user_login', 'demo-customer' );
-		await page.fill( '#user_pass', 'demo-customer-pass' );
-		await page.click( '#wp-submit' );
-		await page.waitForURL( /^(?!.*wp-login).*$/ );
-		return page;
-	};
-
 	const first = await browser.newContext();
 	const one = await login( first );
 	await one.goto( '/product/demo-product-1/' );
 	const heart = one.locator( button ).first();
 	if ( ( await heart.getAttribute( 'aria-pressed' ) ) === 'true' ) {
+		const removed = one.waitForResponse( isListSave );
 		await heart.click();
+		await removed;
 		await expect( heart ).toHaveAttribute( 'aria-pressed', 'false' );
 	}
-	const saved = one.waitForResponse( ( r ) =>
-		r.url().includes( 'admin-ajax.php' )
-	);
+	const saved = one.waitForResponse( isListSave );
 	await heart.click();
 	await saved;
 	await first.close();
@@ -109,12 +138,53 @@ test( 'S0011-AC5: a logged-in customer keeps the list in the account across brow
 	await expect( two.locator( count ) ).toHaveText( '1' );
 
 	// Leave the account clean for the next run.
-	const cleared = two.waitForResponse( ( r ) =>
-		r.url().includes( 'admin-ajax.php' )
-	);
+	const cleared = two.waitForResponse( isListSave );
 	await two.locator( button ).first().click();
 	await cleared;
 	await second.close();
+} );
+
+test( 'two quick toggles leave the last choice in the account, even when the first save is slow', async ( {
+	browser,
+} ) => {
+	const context = await browser.newContext();
+	const page = await login( context );
+	await page.goto( '/product/demo-product-1/' );
+	const heart = page.locator( button ).first();
+	if ( ( await heart.getAttribute( 'aria-pressed' ) ) === 'true' ) {
+		const removed = page.waitForResponse( isListSave );
+		await heart.click();
+		await removed;
+	}
+
+	// The first save is held back; without a queue the second one would reach the server first.
+	let held = false;
+	await page.route( '**/admin-ajax.php', async ( route ) => {
+		if ( ! held && isListSaveRequest( route.request() ) ) {
+			held = true;
+			await new Promise( ( resolve ) => setTimeout( resolve, 800 ) );
+		}
+		await route.continue();
+	} );
+	let saves = 0;
+	page.on( 'response', ( response ) => {
+		if ( isListSave( response ) ) {
+			saves++;
+		}
+	} );
+	await heart.click(); // Added.
+	await heart.click(); // Removed again: the last choice.
+	await expect.poll( () => saves, { timeout: 10000 } ).toBe( 2 );
+	await context.close();
+
+	const other = await browser.newContext();
+	const check = await login( other );
+	await check.goto( '/product/demo-product-1/' );
+	await expect( check.locator( button ).first() ).toHaveAttribute(
+		'aria-pressed',
+		'false'
+	);
+	await other.close();
 } );
 
 test( 'S0011-AC6: the shop, product and a filled wishlist page have no serious axe violations and 44px targets', async ( {
