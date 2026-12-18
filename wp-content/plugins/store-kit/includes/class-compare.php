@@ -119,12 +119,31 @@ class Compare {
 	}
 
 	/**
+	 * Tells whether the current page is the Compare page, in any language.
+	 *
+	 * The translated page has its own slug (compare-en), so the slug alone only finds the default language.
+	 *
+	 * @return bool
+	 */
+	public static function is_compare_page(): bool {
+		if ( is_page( self::PAGE_SLUG ) ) {
+			return true;
+		}
+		$page = get_page_by_path( self::PAGE_SLUG );
+		if ( ! $page || ! function_exists( 'pll_get_post_translations' ) ) {
+			return false;
+		}
+
+		return is_page( array_map( 'intval', array_values( (array) pll_get_post_translations( $page->ID ) ) ) );
+	}
+
+	/**
 	 * Prints the compare bar once, when a control was rendered on the page.
 	 *
 	 * @return void
 	 */
 	public static function render_bar(): void {
-		if ( ! wp_script_is( self::HANDLE, 'enqueued' ) || is_page( self::PAGE_SLUG ) ) {
+		if ( ! wp_script_is( self::HANDLE, 'enqueued' ) || self::is_compare_page() ) {
 			return;
 		}
 		?>
