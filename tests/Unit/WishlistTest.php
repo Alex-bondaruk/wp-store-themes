@@ -59,6 +59,34 @@ final class WishlistTest extends TestCase {
 		$this->assertSame( array(), Wishlist::user_ids( 5 ) );
 	}
 
+	public function test_a_published_product_is_listable(): void {
+		Functions\when( 'get_post_type' )->justReturn( 'product' );
+		Functions\when( 'get_post_status' )->justReturn( 'publish' );
+		Functions\when( 'post_password_required' )->justReturn( false );
+		$this->assertTrue( Wishlist::is_listable( 7 ) );
+	}
+
+	public function test_a_password_protected_product_is_not_listable(): void {
+		Functions\when( 'get_post_type' )->justReturn( 'product' );
+		Functions\when( 'get_post_status' )->justReturn( 'publish' );
+		Functions\when( 'post_password_required' )->justReturn( true );
+		$this->assertFalse( Wishlist::is_listable( 7 ) );
+	}
+
+	public function test_a_variation_is_not_listable(): void {
+		Functions\when( 'get_post_type' )->justReturn( 'product_variation' );
+		Functions\when( 'get_post_status' )->justReturn( 'publish' );
+		Functions\when( 'post_password_required' )->justReturn( false );
+		$this->assertFalse( Wishlist::is_listable( 7 ) );
+	}
+
+	public function test_an_unpublished_product_is_not_listable(): void {
+		Functions\when( 'get_post_type' )->justReturn( 'product' );
+		Functions\when( 'get_post_status' )->justReturn( 'draft' );
+		Functions\when( 'post_password_required' )->justReturn( false );
+		$this->assertFalse( Wishlist::is_listable( 7 ) );
+	}
+
 	public function test_export_lists_the_products(): void {
 		Functions\when( 'get_user_by' )->justReturn( (object) array( 'ID' => 5 ) );
 		Functions\when( 'get_user_meta' )->justReturn( array( 7, 9 ) );

@@ -54,6 +54,21 @@ class Wishlist {
 	}
 
 	/**
+	 * Tells whether a product may be saved to a list and shown by the REST route.
+	 *
+	 * Only published products qualify: not variations or other posts, and not products
+	 * protected by a password, whose title, image and price must stay behind it.
+	 *
+	 * @param int $id Post ID.
+	 * @return bool
+	 */
+	public static function is_listable( int $id ): bool {
+		return 'product' === get_post_type( $id )
+			&& 'publish' === get_post_status( $id )
+			&& ! post_password_required( $id );
+	}
+
+	/**
 	 * Saves the list of the logged-in customer. Only IDs of published products are kept.
 	 *
 	 * @return void
@@ -68,7 +83,7 @@ class Wishlist {
 		$raw = isset( $_POST['ids'] ) ? sanitize_text_field( wp_unslash( $_POST['ids'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$ids = array();
 		foreach ( self::parse_ids( $raw ) as $id ) {
-			if ( 'product' === get_post_type( $id ) && 'publish' === get_post_status( $id ) ) {
+			if ( self::is_listable( $id ) ) {
 				$ids[] = $id;
 			}
 		}
@@ -356,7 +371,7 @@ class Wishlist {
 		$items = array();
 		foreach ( self::parse_ids( $request->get_param( 'ids' ) ) as $id ) {
 			$product = wc_get_product( $id );
-			if ( ! $product instanceof \WC_Product || 'publish' !== get_post_status( $id ) ) {
+			if ( ! self::is_listable( $id ) || ! $product instanceof \WC_Product ) {
 				continue;
 			}
 			$items[] = array(
