@@ -6,7 +6,7 @@ A chosen theme is later copied into a client project created from `wp-store-base
 
 ## Structure
 - `project.conf` - parameters (slugs, prefixes, languages, market) read by the scripts
-- `wp-content/themes/pure` - theme "Pure" (clean minimal; presentation only), namespace `Pure\Theme`, domain `pure`; more themes live next to it
+- `wp-content/themes/<slug>` - six themes, presentation only: classic `pure` (clean minimal), `volt`, `folio`, `mart`, `norm` and the block theme `frame`; each has namespace `<Theme>\Theme` (for example `Pure\Theme`) and a text domain equal to its slug
 - `wp-content/plugins/store-kit` - business logic, namespace `StoreKit`, domain `store-kit`
 - `.claude/agents` - subagents (architect, designer, theme/plugin-developer, code-reviewer, security-auditor, qa, devops, release)
 - `.claude/skills` - `wp-feature-flow` (every new feature), `wp-release-check` (release), `wp-plugin-core`, `wp-classic-theme`, `wp-rest-api`, `wp-phpstan`, `wp-ops`, `wp-performance`, `wp-plugin-vetting` (before any third-party plugin); source map in `docs/skills-map.md`
