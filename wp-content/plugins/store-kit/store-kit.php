@@ -69,9 +69,11 @@ add_action(
 	}
 );
 
+// Early on init: the settings fields are registered on acf/init (init priority 5) and need the translations.
 add_action(
 	'init',
 	static function (): void {
 		load_plugin_textdomain( 'store-kit', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-	}
+	},
+	1
 );
