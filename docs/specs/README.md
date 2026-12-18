@@ -25,9 +25,35 @@ decision (ADR) -> spec (docs/specs) -> tests (tests/) -> code -> check (CI) -> r
 2. Fill it with the `wp-architect` agent; unknowns go to "Open questions" for the owner.
 3. Set `Status: Approved` only after the owner agrees.
 4. Implement through the `wp-feature-flow` skill: tests first (with the criterion IDs), then code, then flip to `Implemented`.
+5. Add the spec to the index below and keep its status there equal to the file's.
 
 ## Index
 
 | Spec | Title | Status |
 |---|---|---|
-| [0001](0001-theme-pure.md) | Theme "Pure" (clean minimal), all pages | Approved |
+| [0001](0001-theme-pure.md) | Theme "Pure" (clean minimal), full page set | Implemented |
+| [0002](0002-theme-volt.md) | Theme "Volt" (dark immersive), full page set | Implemented |
+| [0003](0003-theme-folio.md) | Theme "Folio" (editorial lifestyle), full page set | Implemented |
+| [0004](0004-theme-mart.md) | Theme "Mart" (dense marketplace), full page set | Implemented |
+| [0005](0005-theme-norm.md) | Theme "Norm" (utility classic), full page set | Implemented |
+| [0006](0006-demo-gallery.md) | Demo gallery of the six themes | Implemented |
+| [0007](0007-contact-form.md) | Contact form | Implemented |
+| [0008](0008-smtp-and-mail-testing.md) | Outgoing email through SMTP and a local mail catcher | Implemented |
+| [0009](0009-comments-and-reviews.md) | Styled comments and product reviews | Implemented |
+| [0010](0010-block-theme.md) | Block theme "Frame" (full site editing on WooCommerce Blocks) | Approved |
+| [0011](0011-wishlist.md) | Wishlist | Implemented |
+| [0012](0012-compare.md) | Product comparison | Implemented |
+| [0013](0013-catalog-filters.md) | Catalog filters | Implemented |
+| [0014](0014-recently-viewed.md) | Recently viewed products | Implemented |
+| [0015](0015-search-suggestions.md) | Search suggestions | Implemented |
+| [0016](0016-sticky-add-to-cart.md) | Sticky add-to-cart bar | Implemented |
+| [0017](0017-stock-notice.md) | Stock notice | Implemented |
+| [0018](0018-sale-percentage.md) | Sale percentage badge | Implemented |
+| [0019](0019-free-shipping-progress.md) | Free shipping progress | Implemented |
+| [0020](0020-quantity-stepper.md) | Quantity stepper | Implemented |
+| [0021](0021-add-to-cart-confirmation.md) | Add-to-cart confirmation | Implemented |
+| [0022](0022-empty-cart-suggestions.md) | Empty cart suggestions | Implemented |
+| [0023](0023-product-image-lightbox.md) | Product image lightbox | Implemented |
+| [0024](0024-back-to-top.md) | Back-to-top button | Implemented |
+| [0025](0025-frame-image-lightbox.md) | Product image lightbox on Frame | Implemented |
+| [0026](0026-compare-bar-items.md) | Compare bar shows the chosen products | Implemented |
