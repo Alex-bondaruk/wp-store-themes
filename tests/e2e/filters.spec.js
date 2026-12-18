@@ -222,3 +222,18 @@ test( 'S0013-AC9: the filter labels and messages are Ukrainian in the Ukrainian 
 		'Жоден товар не відповідає цим фільтрам.'
 	);
 } );
+
+test( 'cleaning an empty filter field keeps the rating filter and campaign tags', async ( {
+	request,
+} ) => {
+	const response = await request.get(
+		'/shop/?min_price=&rating_filter=4&utm_source=mail&orderby=price',
+		{ maxRedirects: 0 }
+	);
+	expect( response.status() ).toBe( 302 );
+	const target = new URL( response.headers().location );
+	expect( target.searchParams.get( 'rating_filter' ) ).toBe( '4' );
+	expect( target.searchParams.get( 'utm_source' ) ).toBe( 'mail' );
+	expect( target.searchParams.get( 'orderby' ) ).toBe( 'price' );
+	expect( target.searchParams.has( 'min_price' ) ).toBe( false );
+} );
