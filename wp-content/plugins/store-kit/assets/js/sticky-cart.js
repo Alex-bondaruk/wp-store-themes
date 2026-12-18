@@ -50,9 +50,22 @@
 			}
 			return;
 		}
+		// The browser refuses to submit an invalid form (for example a quantity of 0). Show its message and keep
+		// the button usable: nothing is submitted, so nothing would ever switch it back on.
+		if ( ! form.reportValidity() ) {
+			return;
+		}
 		// The real button submits the form, so WooCommerce validation and notices stay in one place.
 		button.setAttribute( 'aria-busy', 'true' );
 		button.disabled = true;
 		target.click();
+	} );
+
+	// A page restored from the back-forward cache keeps the busy state of the click that left it.
+	window.addEventListener( 'pageshow', ( event ) => {
+		if ( event.persisted ) {
+			button.removeAttribute( 'aria-busy' );
+			button.disabled = false;
+		}
 	} );
 } )();
