@@ -88,6 +88,8 @@
 				controller = null;
 			}
 			panel.hidden = true;
+			// Empty list: the arrow keys and Enter look at its options, and a closed list has none to offer.
+			list.textContent = '';
 			field.setAttribute( 'aria-expanded', 'false' );
 			field.removeAttribute( 'aria-activedescendant' );
 			active = -1;
