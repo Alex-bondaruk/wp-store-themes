@@ -5,10 +5,15 @@ description: Custom REST endpoints of the store-kit plugin - routes, schemas, pe
 
 # REST API in store-kit
 
-There are no custom routes yet. This skill is needed once they appear (e.g. delivery-service lookups, search, comparison).
+## Existing routes
+Both are public, read-only GET routes in the namespace `store-kit/v1`, registered by `StoreKit\Wishlist` and `StoreKit\Suggest`:
+- `/wishlist-items?ids=1,2,3` returns catalog data of the listed products (also used by the compare bar and page). Only published products without a password pass `Wishlist::is_listable()`; at most `Wishlist::MAX_ITEMS` IDs.
+- `/search-suggestions?q=...` returns up to a few visible products for a query of two or more characters, cached for a minute.
+
+Front-end code must build their addresses with the URL API (`storekit-store`'s `withQuery()`), never by string concatenation: with plain permalinks `rest_url()` already contains a query (`/?rest_route=...`). A new route follows the rules below and gets a unit test of its permission and data rules.
 
 ## Registration
-- Namespace `store-themes/v1` (not `wp/*`, not `wc/*`). `register_rest_route()` on `rest_api_init`; anything non-trivial gets a controller class.
+- Namespace `store-kit/v1` (not `wp/*`, not `wc/*`). `register_rest_route()` on `rest_api_init`; anything non-trivial gets a controller class.
 - `permission_callback` is **mandatory**: a public route says `__return_true` explicitly (and ask whether it should really be public); a private one uses `current_user_can()` with a specific capability, not merely "logged in".
 - Methods are `WP_REST_Server::READABLE/CREATABLE/EDITABLE/DELETABLE`. Respond with `rest_ensure_response()` / `WP_REST_Response`; errors are `WP_Error` with a `status`; never `wp_send_json()`.
 
@@ -32,4 +37,4 @@ WC has its own REST (`wc/v3`) and Store API (`wc/store/v1`); this skill does not
 ## Diagnostics
 - 404: `rest_api_init` did not run / route error / pretty permalinks off (temporarily `?rest_route=`).
 - 401/403: missing nonce/authentication or an over-strict `permission_callback`.
-- Check: `curl http://localhost:8080/wp-json/store-themes/v1/...`; `OPTIONS` returns the schema; access rules are covered in `tests/Unit` (Brain Monkey) plus a manual anonymous/customer/admin check.
+- Check: `curl http://localhost:8080/wp-json/store-kit/v1/...` (port from `WP_PORT` in `.env`); `OPTIONS` returns the schema; access rules are covered in `tests/Unit` (Brain Monkey) plus a manual anonymous/customer/admin check.
