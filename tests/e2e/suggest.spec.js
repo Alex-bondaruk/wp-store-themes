@@ -238,3 +238,24 @@ test( 'S0015-AC9: the labels and messages are Ukrainian in the Ukrainian locale'
 		page.locator( `${ header } [data-storekit-suggest-none]` )
 	).toHaveText( 'Товарів не знайдено.' );
 } );
+
+test( 'arrow keys and Enter do nothing with the closed list', async ( {
+	page,
+} ) => {
+	await type( page, 'sample' );
+	await expect( page.locator( options ).first() ).toBeVisible();
+	await page.keyboard.press( 'Escape' );
+	await expect(
+		page.locator( `${ header } [data-storekit-suggest-panel]` )
+	).toBeHidden();
+
+	// The options of the closed list are not on screen, so the keys must not select or follow them.
+	await page.keyboard.press( 'ArrowDown' );
+	await expect( page.locator( field ) ).not.toHaveAttribute(
+		'aria-activedescendant',
+		/.+/
+	);
+	await page.keyboard.press( 'Enter' );
+	await page.waitForLoadState();
+	expect( new URL( page.url() ).pathname ).not.toMatch( /\/product\// );
+} );
