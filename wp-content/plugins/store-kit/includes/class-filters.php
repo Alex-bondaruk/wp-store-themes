@@ -124,10 +124,11 @@ class Filters {
 	 * Address that applies a state to the current list. Arguments WooCommerce reads, nothing else.
 	 *
 	 * @param array{min: string, max: string, cat: string, attrs: array<string, string[]>} $state Filters.
+	 * @param array<string, string>                                                        $carry Other arguments to keep.
 	 * @return string
 	 */
-	public static function url_for( array $state ): string {
-		$args = array();
+	public static function url_for( array $state, array $carry = array() ): string {
+		$args = $carry;
 		if ( '' !== $state['min'] ) {
 			$args['min_price'] = $state['min'];
 		}
@@ -150,6 +151,29 @@ class Filters {
 			$args['orderby'] = sanitize_key( wp_unslash( $_GET['orderby'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		}
 		return add_query_arg( $args, self::base_url() );
+	}
+
+	/**
+	 * The arguments of a request that a redirect to the clean address must keep: everything that is not a filter
+	 * argument this class rebuilds (price, category, attributes, page number, sorting). WooCommerce's own
+	 * arguments (the rating filter) and campaign tags (utm_*) are not ours to drop.
+	 *
+	 * @param array<mixed> $query The request arguments.
+	 * @return array<string, string>
+	 */
+	public static function carried_args( array $query ): array {
+		$own   = array( 'min_price', 'max_price', 'product_cat', 'paged', 'orderby' );
+		$carry = array();
+		foreach ( $query as $key => $value ) {
+			if ( ! is_string( $key ) || ! is_string( $value ) || in_array( $key, $own, true ) ) {
+				continue;
+			}
+			if ( 0 === strpos( $key, 'filter_' ) || 0 === strpos( $key, 'query_type_' ) ) {
+				continue;
+			}
+			$carry[ sanitize_key( $key ) ] = sanitize_text_field( wp_unslash( $value ) );
+		}
+		return $carry;
 	}
 
 	/**
@@ -212,7 +236,7 @@ class Filters {
 			}
 		}
 		if ( $dirty ) {
-			wp_safe_redirect( self::url_for( $state ), 302 );
+			wp_safe_redirect( self::url_for( $state, self::carried_args( $query ) ), 302 );
 			exit;
 		}
 	}

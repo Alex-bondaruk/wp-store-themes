@@ -75,4 +75,29 @@ final class FiltersTest extends TestCase {
 		);
 		$this->assertSame( 'https://example.test/shop/?max_price=50&orderby=price', Filters::url_for( $state ) );
 	}
+
+	public function test_a_redirect_keeps_arguments_that_are_not_filters(): void {
+		Functions\when( 'wp_unslash' )->returnArg();
+		Functions\when( 'sanitize_key' )->alias( static fn( $v ): string => strtolower( (string) $v ) );
+		Functions\when( 'sanitize_text_field' )->returnArg();
+		$query = array(
+			'min_price'         => '',
+			'max_price'         => '50',
+			'product_cat'       => 'laptops',
+			'paged'             => '2',
+			'orderby'           => 'price',
+			'filter_colour'     => 'red',
+			'query_type_colour' => 'or',
+			'rating_filter'     => '4',
+			'utm_source'        => 'mail',
+			'nested'            => array( 'a' => 'b' ),
+		);
+		$this->assertSame(
+			array(
+				'rating_filter' => '4',
+				'utm_source'    => 'mail',
+			),
+			Filters::carried_args( $query )
+		);
+	}
 }
