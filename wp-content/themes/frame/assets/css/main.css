@@ -1173,7 +1173,12 @@ body.storekit-sticky-on {
 	padding-bottom: calc(72px + var(--storekit-sticky-offset, 0px));
 }
 
+/*
+ * An anchor jump (a review link, a tab) lands below the 145px
+ * sticky header and above the sticky bar.
+ */
 html {
+	scroll-padding-top: 160px;
 	scroll-padding-bottom: 88px;
 }
 
