@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Spec traceability check: every acceptance criterion of an "Implemented" spec must be
-# referenced by a test (its ID appears under tests/) or be marked "manual: <reason>".
+# referenced by a test (its ID appears under tests/ as a whole word) or be marked "manual: <reason>".
+# An ID that only a comment mentions passes with a warning.
 # Also fails on duplicate criterion IDs and on specs without a valid Status line.
 # Usage: scripts/check-specs.sh
 set -euo pipefail
@@ -39,11 +40,16 @@ for spec in "${specs[@]}"; do
 		case "$verified" in
 			manual:*) echo "ok   $id (manual)"; continue ;;
 		esac
-		if grep -rqF -- "$id" tests/; then
-			echo "ok   $id"
-		else
+		# The ID must stand alone: S0001-AC1 is not covered by a mention of S0001-AC10.
+		mentions="$(grep -rhE -- "${id}([^0-9]|\$)" tests/ || true)"
+		if [ -z "$mentions" ]; then
 			echo "FAIL $id in $spec: no test under tests/ mentions it"
 			fail=1
+		elif ! printf '%s\n' "$mentions" | grep -qvE '^[[:space:]]*(//|\*|/\*|#)'; then
+			# Only comments name it: allowed (a shared test can verify several themes), but visible.
+			echo "warn $id (mentioned in comments only)"
+		else
+			echo "ok   $id"
 		fi
 	done < <(grep -E '^\| S[0-9]{4}-AC[0-9]+ ' "$spec")
 
