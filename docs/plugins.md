@@ -25,7 +25,7 @@ code when they are enough.
 | Delivery integration | Compare an existing integration with our own using the carrier API |
 | Payment acquirer | Depends on the owner's acquirer; must support HPOS |
 | SEO and schema | WooCommerce emits basic Product schema; check what is missing before adding a plugin |
-| Page cache / object cache | Depends on the hosting choice |
+| Page cache / object cache | Depends on the hosting choice. A page cache must bypass visitors with a cart (WooCommerce sets the `woocommerce_items_in_cart` cookie and cache plugins honour it): the cart count in the classic themes' header and the signed-in wishlist are rendered on the server, so a cached copy would show someone else's numbers. The cache must also skip the cart, checkout and account pages |
 | Backups | Depends on the hosting choice; restore must be tested |
 | Security hardening / firewall | Depends on the hosting choice |
 | Transactional email (SMTP) | Covered by `store-kit` through environment settings, no plugin (ADR 0007). The provider and DNS records (SPF, DKIM, DMARC) are chosen per client before launch |
