@@ -7,6 +7,7 @@
 
 namespace StoreKit\Tests\Unit;
 
+use Brain\Monkey\Functions;
 use PHPUnit\Framework\Attributes\DataProvider;
 use StoreKit\Stock;
 
@@ -48,5 +49,23 @@ final class StockTest extends TestCase {
 			),
 			Stock::state( $product )
 		);
+	}
+
+	public function test_the_default_line_is_dropped_for_a_product_on_an_opted_in_theme(): void {
+		Functions\when( 'current_theme_supports' )->justReturn( true );
+		$this->assertSame( '', Stock::drop_default_line( '<p>In stock</p>', \Mockery::mock( 'WC_Product' ) ) );
+	}
+
+	public function test_the_default_line_of_a_variation_is_kept(): void {
+		Functions\when( 'current_theme_supports' )->justReturn( true );
+		$this->assertSame(
+			'<p>Only 2 left</p>',
+			Stock::drop_default_line( '<p>Only 2 left</p>', \Mockery::mock( 'WC_Product_Variation' ) )
+		);
+	}
+
+	public function test_the_default_line_stays_on_a_theme_that_did_not_opt_in(): void {
+		Functions\when( 'current_theme_supports' )->justReturn( false );
+		$this->assertSame( '<p>In stock</p>', Stock::drop_default_line( '<p>In stock</p>', \Mockery::mock( 'WC_Product' ) ) );
 	}
 }

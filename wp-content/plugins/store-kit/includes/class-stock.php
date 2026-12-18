@@ -24,7 +24,7 @@ class Stock {
 	public static function init(): void {
 		add_shortcode( 'storekit_stock', array( self::class, 'render' ) );
 		add_action( 'woocommerce_single_product_summary', array( self::class, 'print_notice' ), 11 );
-		add_filter( 'woocommerce_get_stock_html', array( self::class, 'drop_default_line' ) );
+		add_filter( 'woocommerce_get_stock_html', array( self::class, 'drop_default_line' ), 10, 2 );
 	}
 
 	/**
@@ -39,10 +39,18 @@ class Stock {
 	/**
 	 * Hides WooCommerce's own stock line when the theme shows this notice, so there is one statement.
 	 *
-	 * @param string $html Stock line.
+	 * A variation keeps its line: the notice describes the product, while the line under the
+	 * variation selector is the only place that tells the stock of the chosen variation.
+	 *
+	 * @param string $html    Stock line.
+	 * @param mixed  $product Product the line is for.
 	 * @return string
 	 */
-	public static function drop_default_line( $html ): string {
+	public static function drop_default_line( $html, $product = null ): string {
+		if ( $product instanceof \WC_Product_Variation ) {
+			return (string) $html;
+		}
+
 		return current_theme_supports( self::THEME_SUPPORT ) ? '' : (string) $html;
 	}
 
