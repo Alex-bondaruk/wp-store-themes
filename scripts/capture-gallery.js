@@ -7,6 +7,8 @@ const { chromium } = require( '@playwright/test' );
 const theme = process.argv[ 2 ];
 const base = process.argv[ 3 ] || 'http://localhost:8103';
 if ( ! theme ) {
+	// A command line tool: usage goes to stderr.
+	// eslint-disable-next-line no-console
 	console.error( 'Usage: node scripts/capture-gallery.js <theme> [baseUrl]' );
 	process.exit( 1 );
 }
@@ -36,7 +38,10 @@ const devices = {
 		const page = await context.newPage();
 		// A product in the cart makes the cart and checkout screenshots meaningful.
 		await page.goto( base + '/shop/' );
-		await page.locator( '.add_to_cart_button.ajax_add_to_cart' ).first().click();
+		await page
+			.locator( '.add_to_cart_button.ajax_add_to_cart' )
+			.first()
+			.click();
 		await page.waitForTimeout( 1500 );
 		for ( const [ name, url ] of pages ) {
 			await page.goto( base + url );

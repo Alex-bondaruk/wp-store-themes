@@ -1,4 +1,5 @@
 // @ts-check
+/* eslint-disable @wordpress/no-global-active-element -- The page under test is read through page.evaluate, not an editor iframe. */
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
 const { isBlock } = require( './theme' );
@@ -197,10 +198,12 @@ test( 'S0024-AC7: the visible button has no serious axe violations, a name, 44px
 		const style = window.getComputedStyle(
 			document.querySelector( '[data-storekit-top]' )
 		);
-		const page = window.getComputedStyle( document.body ).backgroundColor;
+		const pageBackground = window.getComputedStyle(
+			document.body
+		).backgroundColor;
 		return {
 			icon: ratio( style.color, style.backgroundColor ),
-			page: ratio( style.backgroundColor, page ),
+			page: ratio( style.backgroundColor, pageBackground ),
 		};
 	} );
 	expect( ratios.icon ).toBeGreaterThanOrEqual( 3 );

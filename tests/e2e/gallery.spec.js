@@ -52,7 +52,7 @@ test.describe( 'demo gallery', () => {
 							imgs.map(
 								( img ) =>
 									new Promise( ( resolve ) => {
-										const probe = new Image();
+										const probe = new window.Image();
 										probe.onload = () => resolve( true );
 										probe.onerror = () => resolve( false );
 										probe.src =

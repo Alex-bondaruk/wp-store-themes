@@ -16,7 +16,7 @@ test.describe( 'hero motion', () => {
 		await page.goto( '/' );
 		const name = await page
 			.locator( animated[ prefix ] )
-			.evaluate( ( el ) => getComputedStyle( el ).animationName );
+			.evaluate( ( el ) => window.getComputedStyle( el ).animationName );
 		expect( name ).not.toBe( 'none' );
 	} );
 
@@ -33,8 +33,8 @@ test.describe( 'hero motion', () => {
 		const hero = page.locator( `.${ prefix }-hero` );
 		const names = await hero.evaluate( ( el ) =>
 			[ el, ...el.querySelectorAll( '*' ) ].flatMap( ( node ) => [
-				getComputedStyle( node ).animationName,
-				getComputedStyle( node, '::before' ).animationName,
+				window.getComputedStyle( node ).animationName,
+				window.getComputedStyle( node, '::before' ).animationName,
 			] )
 		);
 		expect( names.filter( ( n ) => n !== 'none' ) ).toEqual( [] );

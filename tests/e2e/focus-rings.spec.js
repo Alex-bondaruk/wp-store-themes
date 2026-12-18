@@ -1,4 +1,5 @@
 // @ts-check
+/* eslint-disable @wordpress/no-global-active-element -- The page under test is read through page.evaluate, not an editor iframe. */
 const { test, expect } = require( '@playwright/test' );
 const { selectors, isBlock } = require( './theme' );
 

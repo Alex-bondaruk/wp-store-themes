@@ -148,7 +148,7 @@ test( 'S0016-AC8: the script is deferred and local, there are no external reques
 	await expect( page.locator( bar ) ).toBeVisible();
 	const animation = await page
 		.locator( bar )
-		.evaluate( ( el ) => getComputedStyle( el ).animationName );
+		.evaluate( ( el ) => window.getComputedStyle( el ).animationName );
 	expect( animation ).toBe( 'none' );
 	expect( external ).toEqual( [] );
 	const cookies = ( await page.context().cookies() ).filter( ( cookie ) =>

@@ -1,4 +1,5 @@
 // @ts-check
+/* eslint-disable @wordpress/no-global-active-element -- The page under test is read through page.evaluate, not an editor iframe. */
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
 const { isBlock } = require( './theme' );
@@ -133,7 +134,7 @@ test( 'S0021-AC6: the live region exists before the add and its text is written 
 	await expect( page.locator( '[data-storekit-add-text]' ) ).toHaveText( '' );
 	await page.evaluate( () => {
 		window.__writes = 0;
-		new MutationObserver( ( list ) => {
+		new window.MutationObserver( ( list ) => {
 			window.__writes += list.length;
 		} ).observe( document.querySelector( '[data-storekit-add-text]' ), {
 			childList: true,

@@ -38,8 +38,8 @@ const selectors = isBlock
  * Clicks an add-to-cart button. The block theme updates the cart badge optimistically, so the test waits for the
  * Store API answer before it leaves the page; otherwise the request is cancelled and the cart stays empty.
  *
- * @param {import('@playwright/test').Page}    page    Page.
- * @param {import('@playwright/test').Locator} button  Button.
+ * @param {import('@playwright/test').Page}    page   Page.
+ * @param {import('@playwright/test').Locator} button Button.
  */
 async function addToCart( page, button ) {
 	const stored = isBlock

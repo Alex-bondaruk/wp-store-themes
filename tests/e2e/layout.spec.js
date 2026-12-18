@@ -35,7 +35,7 @@ for ( const path of pages ) {
 			els
 				.filter( ( el ) => {
 					const r = el.getBoundingClientRect();
-					const style = getComputedStyle( el );
+					const style = window.getComputedStyle( el );
 					return (
 						r.width > 0 &&
 						r.height > 0 &&

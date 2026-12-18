@@ -32,8 +32,9 @@ test.describe( 'catalog layout', () => {
 			.locator( 'ul.products' )
 			.evaluate(
 				( el ) =>
-					getComputedStyle( el ).gridTemplateColumns.split( ' ' )
-						.length
+					window
+						.getComputedStyle( el )
+						.gridTemplateColumns.split( ' ' ).length
 			);
 		expect( columns ).toBeGreaterThanOrEqual( 4 );
 	} );
@@ -87,8 +88,9 @@ test.describe( 'catalog pills', () => {
 			.locator( 'ul.products' )
 			.evaluate(
 				( el ) =>
-					getComputedStyle( el ).gridTemplateColumns.split( ' ' )
-						.length
+					window
+						.getComputedStyle( el )
+						.gridTemplateColumns.split( ' ' ).length
 			);
 		expect( columns ).toBeGreaterThanOrEqual( 4 );
 	} );
