@@ -2,7 +2,7 @@
 
 Source: [WordPress/agent-skills](https://github.com/WordPress/agent-skills) (GPL-2.0-or-later); all 19 skills were
 read in December 2026. The external skills are **not installed**: ours are rewritten, adapted to our stack
-(classic theme + WooCommerce plugin, Docker without wp-env) and extended with what they lack. Their content was
+(classic themes, one block theme and a WooCommerce plugin, Docker without wp-env) and extended with what they lack. Their content was
 gathered from summaries of SKILL.md/references; the `*.mjs` scripts and some references were not read, so verify
 against the original before relying on a specific detail.
 
@@ -23,7 +23,7 @@ against the original before relying on a specific detail.
 
 | External | Why not now | Revisit trigger |
 |---|---|---|
-| wp-block-themes, wp-patterns | The theme is classic, not block | Migration to a block theme |
+| wp-block-themes, wp-patterns | Five of the six themes are classic; Frame (block) was built from the WordPress and WooCommerce Blocks docs | The next substantial Frame work: then write a `wp-block-theme` skill from these |
 | wp-block-development, wp-interactivity-api | No custom blocks | The first custom block / Interactivity API interactivity |
 | wp-abilities-api, wp-ability-development, wp-abilities-audit, wp-abilities-verify | No agent/MCP scenario; first check what WooCommerce already provides | A need to expose the store to agents |
 | wp-env | We have our own Docker stack | Never, unless the environment changes; idea worth keeping: Xdebug port 9003 + pathMappings |
