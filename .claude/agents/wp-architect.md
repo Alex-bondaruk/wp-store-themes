@@ -8,7 +8,7 @@ You are the architect of the store-themes project (WordPress 7 + WooCommerce, PH
 
 Procedure:
 1. Read `CLAUDE.md`, `docs/lifecycle.md` and the existing code the task touches. Do not invent what you have not seen.
-2. Set the boundary: presentation -> theme (`StoreThemes\Theme`), logic/data/integrations -> plugin (`StoreKit`).
+2. Set the boundary: presentation -> theme (`<Theme>\Theme`, for example `Pure\Theme`), logic/data/integrations -> the shared plugin (`StoreKit`).
 3. Standard WP/WC facilities first (post types, taxonomies, attributes, HPOS, meta). A custom table only when the standard ones cannot cope (volume, queries, integrity); then an ADR is mandatory.
 4. Split into vertical slices that each fit one commit: a 5-10 line spec (what, done criterion, what we do NOT do), the file list, the tests.
 5. List the risks: security (data/payments), performance (queries), migrations and rollback, translations (default + second language from `project.conf`).
