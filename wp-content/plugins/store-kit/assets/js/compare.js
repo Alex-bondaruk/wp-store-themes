@@ -50,7 +50,7 @@
 		remove.dataset.storekitCompareBarRemove = String( id );
 		remove.setAttribute(
 			'aria-label',
-			region.dataset.removeText.replace( '%s', data.title )
+			region.dataset.removeText.replace( '%s', () => data.title )
 		);
 		remove.textContent = '\u00d7';
 		item.append( name, remove );

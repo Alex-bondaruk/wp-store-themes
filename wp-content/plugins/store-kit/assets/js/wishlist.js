@@ -128,7 +128,7 @@
 		remove.type = 'button';
 		remove.setAttribute(
 			'aria-label',
-			page.dataset.removeLabel.replace( '%s', item.title )
+			page.dataset.removeLabel.replace( '%s', () => item.title )
 		);
 		remove.addEventListener( 'click', function () {
 			ids = ids.filter( function ( id ) {

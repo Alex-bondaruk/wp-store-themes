@@ -23,7 +23,7 @@
 	}
 
 	function show( name ) {
-		text.textContent = config.added.replace( '%s', name );
+		text.textContent = config.added.replace( '%s', () => name );
 		link.hidden = false;
 		region.setAttribute( 'data-open', '' );
 		window.clearTimeout( timer );
