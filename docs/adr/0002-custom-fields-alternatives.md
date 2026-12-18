@@ -1,6 +1,6 @@
 # ADR 0002: Custom fields, free alternatives and a custom plugin
 
-- Status: **Proposed**
+- Status: **Superseded by ADR 0003**: the time-boxed spike it asked for was run, and the owner chose Secure Custom Fields on 2026-12-02
 - Date: 2026-12-02
 - Related: `docs/adr/0001-content-editing-model.md`; in `comp-net`, ADR 0002 (ACF accepted by the owner)
 

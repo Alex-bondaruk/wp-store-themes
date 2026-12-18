@@ -1,6 +1,6 @@
 # ADR 0001: How content managers edit content
 
-- Status: **Proposed** (the owner confirms the ACF Pro budget question below)
+- Status: **Accepted in part**: items 1 and 5 hold; items 2 to 4 (ACF Free, a settings page of our own, ACF Pro as the upgrade path) are superseded by ADR 0003, where the owner chose Secure Custom Fields on 2026-12-02
 - Date: 2026-12-02
 
 ## Context
