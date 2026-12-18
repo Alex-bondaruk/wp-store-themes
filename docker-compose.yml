@@ -56,6 +56,13 @@ services:
       STOREKIT_SMTP_PASSWORD: ${STOREKIT_SMTP_PASSWORD:-}
       STOREKIT_MAIL_FROM: ${STOREKIT_MAIL_FROM:-shop@store-themes.test}
       STOREKIT_MAIL_FROM_NAME: ${STOREKIT_MAIL_FROM_NAME:-Store Themes}
+    # Ready when Apache listens and the entrypoint has copied the core files into the shared volume;
+    # without it `up --wait` returns too early and the first WP-CLI call can find no WordPress.
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit( @fsockopen( '127.0.0.1', 80 ) && is_file( '/var/www/html/wp-includes/version.php' ) ? 0 : 1 );"]
+      interval: 5s
+      retries: 20
+      start_period: 10s
     volumes:
       - wp_core:/var/www/html
       - ./wp-content/themes:/var/www/html/wp-content/themes
