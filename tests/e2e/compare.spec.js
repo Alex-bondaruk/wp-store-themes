@@ -247,3 +247,20 @@ test( 'S0012-AC9: the control, the bar and the Compare page speak Ukrainian in t
 		'Показати лише відмінності'
 	);
 } );
+
+test( 'a comparison changed in two tabs keeps both choices', async ( {
+	context,
+} ) => {
+	const first = await context.newPage();
+	const second = await context.newPage();
+	await first.goto( '/shop/' );
+	await second.goto( '/shop/' );
+	await first.locator( control ).nth( 0 ).click();
+	await second.locator( control ).nth( 1 ).click();
+	await expect( second.locator( bar ) ).toContainText( '2' );
+	await expect( first.locator( bar ) ).toContainText( '2' );
+	await expect( first.locator( control ).nth( 1 ) ).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+} );

@@ -290,3 +290,22 @@ test( 'S0011-AC8: the wishlist script is deferred and makes no external requests
 	await expect( page.locator( '.storekit-wishlist__item' ) ).toHaveCount( 1 );
 	expect( external ).toEqual( [] );
 } );
+
+test( 'a guest list changed in two tabs keeps both choices and both tabs show them', async ( {
+	context,
+} ) => {
+	const first = await context.newPage();
+	const second = await context.newPage();
+	await first.goto( '/shop/' );
+	await second.goto( '/shop/' );
+	await first.locator( button ).nth( 0 ).click();
+	await second.locator( button ).nth( 1 ).click();
+	// The second tab started from the list it loaded with, yet must add to the first tab's choice.
+	await expect( second.locator( count ).first() ).toHaveText( '2' );
+	// The first tab learns about the second tab's choice without a reload.
+	await expect( first.locator( count ).first() ).toHaveText( '2' );
+	await expect( first.locator( button ).nth( 1 ) ).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+} );
