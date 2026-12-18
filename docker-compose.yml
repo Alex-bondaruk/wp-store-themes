@@ -45,6 +45,8 @@ services:
       WORDPRESS_DB_USER: ${DB_USER}
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
       WORDPRESS_DEBUG: "1"
+      # Marks this stack as local: the seed scripts refuse to run on an environment of type production.
+      WP_ENVIRONMENT_TYPE: local
       # Outgoing mail (see docs/adr/0007-smtp-without-plugin.md). Locally everything goes to the mail catcher;
       # on a real host set these in the host environment or wp-config.php, never in the repository.
       STOREKIT_SMTP_HOST: ${STOREKIT_SMTP_HOST:-mailpit}
@@ -67,6 +69,7 @@ services:
     user: "33:33"
     environment:
       HOME: /tmp
+      WP_ENVIRONMENT_TYPE: local
       WORDPRESS_DB_HOST: db
       WORDPRESS_DB_NAME: ${DB_NAME}
       WORDPRESS_DB_USER: ${DB_USER}

@@ -2,6 +2,12 @@
 // Generic demo products for development and the E2E test. Do NOT run on the live site.
 // Run via scripts/seed-demo.sh [--clean]. Idempotent (keyed by SKU).
 
+// The seed overwrites content. A real host reports the environment type "production" (the default), and the
+// local and CI stacks set "local" in docker-compose.yml, so this stops a seed run aimed at the wrong site.
+if ( 'production' === wp_get_environment_type() && ! getenv( 'STOREKIT_ALLOW_SEED' ) ) {
+	WP_CLI::error( 'Refusing to seed: the environment type is production. Set WP_ENVIRONMENT_TYPE=local on a development site, or STOREKIT_ALLOW_SEED=1 to override on purpose.' );
+}
+
 $clean = getenv( 'DEMO_CLEAN' );
 $meta  = '_' . getenv( 'CODE_PREFIX' ) . '_demo';
 
