@@ -341,7 +341,7 @@
 }
 
 .woocommerce-checkout #payment div.payment_box {
-	color: var(--wp--preset--color--muted);
+	color: var(--wp--preset--color--ink);
 	background: var(--wp--preset--color--line);
 	border-radius: var(--wp--custom--radius--small);
 }
