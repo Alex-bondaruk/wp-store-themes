@@ -17,9 +17,16 @@ parameters:
     level: 5
     paths:
         - wp-content/plugins/store-kit
-        - wp-content/themes/store-themes
+        # Add each new theme here.
+        - wp-content/themes/pure
+        - wp-content/themes/volt
+        - wp-content/themes/folio
+        - wp-content/themes/mart
+        - wp-content/themes/norm
+        - wp-content/themes/frame
     excludePaths:
-        - tests/
+        - wp-content/plugins/store-kit/languages
+        - wp-content/themes/*/languages
     bootstrapFiles:
         - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
 ```

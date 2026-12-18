@@ -1,26 +1,27 @@
 ---
 name: wp-classic-theme
-description: Rules for the store-themes classic (non-block) theme - template hierarchy, assets, escaping, WooCommerce templates, responsiveness, accessibility. Use for any change in wp-content/themes/store-themes.
+description: Rules for the classic (non-block) store themes pure, volt, folio, mart and norm - template hierarchy, assets, escaping, WooCommerce templates, responsiveness, accessibility. Use for any change in wp-content/themes/<slug> of a classic theme.
 ---
 
-# store-themes theme (classic, PHP)
+# Classic store themes (PHP)
 
-The external WordPress skills describe block themes (`theme.json`, `templates/*.html`); that does **not** apply to us. These are the rules for a classic theme.
+Pure, Volt, Folio, Mart and Norm are classic themes (PHP templates). Frame is a block theme (`theme.json`, `templates/*.html`, `patterns/`): the template and hooks rules below do not apply to it, the security, i18n, assets and accessibility rules do.
 
 ## Boundaries
 - Theme = presentation. Business logic, data and integrations live in the `store-kit` plugin. Calls into the plugin are always guarded by `class_exists()` / `function_exists()`: the site must not crash without the plugin.
-- Namespace `StoreThemes\Theme`, text domain `store-themes`, functions in `inc/*.php`; template files (`front-page.php`, `header.php`...) stay thin: markup plus function calls.
+- Namespace `<Theme>\Theme` (for example `Pure\Theme`), text domain equal to the theme slug, functions in `inc/*.php`; template files (`front-page.php`, `header.php`...) stay thin: markup plus function calls.
 
 ## Templates
 - Hierarchy: `front-page.php` (home); `woocommerce/*.php` only for genuine WC template overrides (keep to a minimum, they must be maintained across WC updates); everything else through hooks (`woocommerce_after_shop_loop_item_title`, ...) in `inc/woocommerce.php`.
 - Global variables in template files are rejected by PHPCS: move them into functions in `inc/`.
 
 ## Assets
-- Only `wp_enqueue_style/script` with a `filemtime` version; fonts are self-hosted (`assets/fonts`, check the font license), no CDN; styles use `--pure-*` CSS variables.
+- Only `wp_enqueue_style/script`, versioned through the theme's `asset_version()`: the theme version in production (identical on every node, so a deploy keeps one asset URL), the file mtime only with `WP_DEBUG`. Bump `Version` in `style.css` when a release changes an asset.
+- Fonts follow ADR 0004: the system stack, at most one self-hosted WOFF2 text font within its budget, no CDN. Styles read the `theme.json` tokens (`var(--wp--preset--color--ink)`, `var(--wp--custom--radius--small)`).
 - Minimal JS, no jQuery when it can be avoided.
 
 ## Security and i18n
-- All output is escaped (`esc_html`, `esc_url`, `esc_attr`, `wp_kses_post`); strings use `__()` / `esc_html__()` with the `store-themes` domain, **English source** and translations in `languages/<locale>.po` (`scripts/i18n.sh`); `printf` with a `/* translators: */` comment.
+- All output is escaped (`esc_html`, `esc_url`, `esc_attr`, `wp_kses_post`); strings use `__()` / `esc_html__()` with the theme's own domain, **English source** and translations in `languages/<locale>.po` (`scripts/i18n.sh`); `printf` with a `/* translators: */` comment.
 
 ## Look and quality
 - Tokens come from the design file (`FIGMA_FILE_KEY` in `project.conf`, documented in `docs/`).
