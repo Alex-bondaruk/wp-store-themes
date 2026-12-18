@@ -190,10 +190,12 @@ class Compare {
 				<?php if ( 1 === count( $products ) ) : ?>
 					<p class="storekit-compare__hint"><?php esc_html_e( 'Add at least one more product to compare.', 'store-kit' ); ?></p>
 				<?php endif; ?>
-				<label class="storekit-compare__diff">
-					<input type="checkbox" data-storekit-compare-diff>
-					<?php esc_html_e( 'Show only differences', 'store-kit' ); ?>
-				</label>
+				<?php if ( count( $products ) > 1 ) : ?>
+					<label class="storekit-compare__diff">
+						<input type="checkbox" data-storekit-compare-diff>
+						<?php esc_html_e( 'Show only differences', 'store-kit' ); ?>
+					</label>
+				<?php endif; ?>
 				<?php echo self::table( $products ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in table(). ?>
 			<?php endif; ?>
 			<noscript><p><?php esc_html_e( 'The comparison needs JavaScript to remember your products.', 'store-kit' ); ?></p></noscript>
