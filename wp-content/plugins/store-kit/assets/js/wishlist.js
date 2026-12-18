@@ -18,17 +18,41 @@
 		return window.storekitStore.read( KEY );
 	}
 
-	function write( list ) {
-		if ( config.loggedIn ) {
-			const body = new window.FormData();
-			body.append( 'action', config.action );
-			body.append( 'nonce', config.nonce );
-			body.append( 'ids', list.join( ',' ) );
-			window.fetch( config.ajaxUrl, {
+	// Saves of a signed-in list go one at a time: each request carries the whole list, so two in flight
+	// could reach the server in the wrong order and leave an older list behind. Only the latest waits.
+	let saving = false;
+	let queued = null;
+
+	function flush() {
+		if ( saving || null === queued ) {
+			return;
+		}
+		const list = queued;
+		queued = null;
+		saving = true;
+		const body = new window.FormData();
+		body.append( 'action', config.action );
+		body.append( 'nonce', config.nonce );
+		body.append( 'ids', list.join( ',' ) );
+		window
+			.fetch( config.ajaxUrl, {
 				method: 'POST',
 				credentials: 'same-origin',
+				// The request outlives the page when the visitor leaves right after a click.
+				keepalive: true,
 				body,
+			} )
+			.catch( function () {} )
+			.then( function () {
+				saving = false;
+				flush();
 			} );
+	}
+
+	function write( list ) {
+		if ( config.loggedIn ) {
+			queued = list;
+			flush();
 			return;
 		}
 		window.storekitStore.write( KEY, list );
