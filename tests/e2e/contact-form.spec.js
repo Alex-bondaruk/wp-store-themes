@@ -5,6 +5,8 @@ const AxeBuilder = require( '@axe-core/playwright' ).default;
 // Spec: docs/specs/0007-contact-form.md (S0007-AC1, S0007-AC2, S0007-AC4, S0007-AC6, S0007-AC7).
 // A valid submission counts against the per-address rate limit, so sending is checked once per run in
 // tests/e2e/mail.spec.js (with the mail catcher) and by unit tests; this file covers everything else.
+// The local and CI stacks send all mail to Mailpit; MAILPIT_URL overrides its address.
+const mailpit = process.env.MAILPIT_URL || 'http://localhost:8025';
 const pages = [
 	[ 'uk', '/contacts/', /Ваше ім.я/ ],
 	[ 'en', '/en/contacts-en/', /Your name/ ],
@@ -50,10 +52,12 @@ for ( const [ lang, path, nameLabel ] of pages ) {
 
 		test( `S0007-AC4: ${ path } shows the normal answer to a bot and sends nothing`, async ( {
 			page,
+			request,
 		} ) => {
+			const botName = `Bot ${ lang } ${ Date.now() }`;
 			await page.goto( path );
 			const form = page.locator( 'form.storekit-form' );
-			await form.locator( '#storekit-name' ).fill( 'Bot Bot' );
+			await form.locator( '#storekit-name' ).fill( botName );
 			await form.locator( '#storekit-email' ).fill( 'bot@example.com' );
 			await form
 				.locator( 'textarea' )
@@ -73,6 +77,18 @@ for ( const [ lang, path, nameLabel ] of pages ) {
 			await expect(
 				page.locator( '.storekit-form__message[role="status"]' )
 			).toBeVisible();
+
+			// The answer is the same for a bot and a visitor, so only the mail catcher shows that nothing was sent.
+			// The form sends before it redirects; the short wait covers a slow catcher.
+			await page.waitForTimeout( 1500 );
+			const list = await (
+				await request.get( `${ mailpit }/api/v1/messages` )
+			).json();
+			const sent = list.messages.filter(
+				( /** @type {{ Subject: string }} */ m ) =>
+					m.Subject.includes( botName )
+			);
+			expect( sent ).toHaveLength( 0 );
 		} );
 	} );
 }
