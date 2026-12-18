@@ -35,7 +35,7 @@ discount on cart lines.
 | S0018-AC2 | Given a variable product with discounted variations, when its card or page is shown, then the badge reads "Up to -N%" with the largest discount | `tests/e2e/sale-badge.spec.js` |
 | S0018-AC3 | Given a discount that rounds to 0 percent, when the product is shown, then the badge reads "Sale" | `tests/e2e/sale-badge.spec.js` |
 | S0018-AC4 | Given a product without a sale, when it is shown, then no badge is printed | `tests/e2e/sale-badge.spec.js` |
-| S0018-AC5 | Given any discount, when the percentage is computed, then it is an integer from 1 to 99 and never negative or above 99 | `tests/Unit/SalePercentTest.php` |
+| S0018-AC5 | Given any discount, when the percentage is computed, then it is an integer from 1 to 99 and never negative or above 99 | `tests/Unit/SaleBadgeTest.php` |
 | S0018-AC6 | Given any theme, when a card and a product page with the badge are scanned with axe, then there are zero serious or critical violations and the badge text has 4.5:1 contrast | `tests/e2e/sale-badge.spec.js` |
 | S0018-AC7 | Given any theme at 390 px, when the badge is shown on a card, then it does not overlap the product title or cause horizontal scroll | `tests/e2e/sale-badge.spec.js` |
 | S0018-AC8 | Given the feature, when a page loads, then no script, external request or cookie is added | `tests/e2e/sale-badge.spec.js` |

@@ -62,7 +62,7 @@ a `noindex` hint.
 
 ## Data, hooks and interfaces
 - Plugin `store-kit`, class `Filters`: shortcode `[storekit_filters]` and a function that returns the markup; the
-  theme prints it with `woocommerce_before_shop_loop` (classic themes, priority 15) after opting in with
+  plugin prints it with `woocommerce_before_shop_loop` (priority 5) after opting in with
   `add_theme_support( 'storekit-filters' )`.
 - The form submits WooCommerce's own arguments (`min_price`, `max_price`, `product_cat`, `filter_<slug>` with
   `query_type_<slug>=or`), so no custom query code is needed for the result list.

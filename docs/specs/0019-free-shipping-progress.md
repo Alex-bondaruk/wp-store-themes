@@ -54,7 +54,7 @@ WooCommerce already picks, a checkout banner, changing shipping methods.
 
 ## Data, hooks and interfaces
 - Plugin `store-kit`, class `ShippingProgress`: pure `share( $subtotal, $threshold )` and `remaining(...)`, plus the
-  threshold lookup; hooked to `woocommerce_before_cart` and the mini cart hook when the theme has
+  threshold lookup; hooked to `woocommerce_before_cart_table` when the theme has
   `add_theme_support( 'storekit-shipping-progress' )`. Shortcode `[storekit_shipping_progress]`.
 - Frame (block theme): the cart is a block that updates in the browser. A shortcode block in the cart template prints
   the first state; `assets/js/shipping-progress.js` (loaded only for block themes) then repaints it from the

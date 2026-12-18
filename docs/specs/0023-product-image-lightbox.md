@@ -65,8 +65,8 @@ lightbox on the catalog cards, changing the gallery layout or the thumbnail stri
 No data stored or sent. PhotoSwipe is WooCommerce's own bundled copy; nothing is fetched from a CDN.
 
 ## Languages
-PhotoSwipe's labels (Close, Next, Previous, Zoom) come from WooCommerce's translations. If the Ukrainian ones are
-missing or wrong, a filter on `woocommerce_single_product_photoswipe_options` supplies them from the theme (slice 3).
+PhotoSwipe's labels (Close, Next, Previous, Zoom) come from WooCommerce's own translations; AC10 verifies the
+Ukrainian ones, so no filter on `woocommerce_single_product_photoswipe_options` was needed.
 
 ## Performance
 WooCommerce loads PhotoSwipe on product pages only; the cost is measured with Lighthouse on Frame before the slice

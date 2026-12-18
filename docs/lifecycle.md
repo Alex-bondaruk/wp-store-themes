@@ -19,7 +19,7 @@ update the statuses as the project advances.
 
 | What | Gate | Owner | Status |
 |---|---|---|---|
-| Tokens (colors, radii, font), components | Design file (`FIGMA_FILE_KEY`); tokens = CSS variables `--<css-prefix>-*` | wp-designer | ⬜ |
+| Tokens (colors, radii, font), components | Design file (`FIGMA_FILE_KEY`); tokens = `theme.json` presets and custom values (`--wp--preset--*`, `--wp--custom--*`) | wp-designer | ⬜ |
 | Mobile and desktop screens: home, catalog, product, cart, checkout | Mockups, or verified theme screenshots | wp-designer | ⬜ |
 | Accessibility: contrast >= 4.5:1, focus, touch targets >= 44px | Screenshot/axe checks | wp-designer, wp-qa | ⬜ |
 | Real photos and logo | Files from the owner | human | ⬜ |
