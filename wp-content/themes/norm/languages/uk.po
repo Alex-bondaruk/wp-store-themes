@@ -237,10 +237,6 @@ msgstr "Напишіть нам"
 msgid "Tell us about your order or question and we will get back to you as soon as possible."
 msgstr "Розкажіть про замовлення чи запитання, і ми відповімо якнайшвидше."
 
-#: patterns/company-contacts.php:78
-msgid "Send an email"
-msgstr "Написати листа"
-
 #: patterns/company-delivery.php
 msgctxt "Pattern title"
 msgid "Company: delivery and payment"

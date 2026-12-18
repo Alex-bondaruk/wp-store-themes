@@ -221,10 +221,6 @@ msgstr ""
 msgid "Tell us about your order or question and we will get back to you as soon as possible."
 msgstr ""
 
-#: patterns/company-contacts.php:78
-msgid "Send an email"
-msgstr ""
-
 #: patterns/company-delivery.php
 msgctxt "Pattern title"
 msgid "Company: delivery and payment"
