@@ -36,7 +36,25 @@ function setup(): void {
 add_action( 'after_setup_theme', __NAMESPACE__ . '\setup' );
 
 /**
- * Enqueues the theme stylesheet. The version is the file mtime so caches refresh on change.
+ * Returns the cache-busting version of a theme asset.
+ *
+ * With WP_DEBUG on (the local stack) it is the file mtime, so edits show at
+ * once. Elsewhere it is the theme version: identical on every node of a
+ * cluster, so a deploy does not give each node its own asset URL and CDN entry.
+ * Bump the version in style.css when a release changes an asset.
+ *
+ * @param string $path Absolute path of the asset file.
+ */
+function asset_version( string $path ): string {
+	if ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_file( $path ) ) {
+		return (string) filemtime( $path );
+	}
+
+	return (string) wp_get_theme()->get( 'Version' );
+}
+
+/**
+ * Enqueues the theme stylesheet. Versions come from asset_version().
  */
 function enqueue_assets(): void {
 	$path = get_template_directory() . '/assets/css/main.css';
@@ -44,7 +62,7 @@ function enqueue_assets(): void {
 		'frame-main',
 		get_template_directory_uri() . '/assets/css/main.css',
 		array(),
-		(string) filemtime( $path )
+		asset_version( $path )
 	);
 
 	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
@@ -53,7 +71,7 @@ function enqueue_assets(): void {
 			'frame-account',
 			get_template_directory_uri() . '/assets/css/account.css',
 			array( 'frame-main' ),
-			(string) filemtime( $account )
+			asset_version( $account )
 		);
 	}
 }

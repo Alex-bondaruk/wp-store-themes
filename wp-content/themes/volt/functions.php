@@ -46,7 +46,25 @@ function setup(): void {
 add_action( 'after_setup_theme', __NAMESPACE__ . '\setup' );
 
 /**
- * Enqueues theme assets. The version is the file mtime so caches refresh on change.
+ * Returns the cache-busting version of a theme asset.
+ *
+ * With WP_DEBUG on (the local stack) it is the file mtime, so edits show at
+ * once. Elsewhere it is the theme version: identical on every node of a
+ * cluster, so a deploy does not give each node its own asset URL and CDN entry.
+ * Bump the version in style.css when a release changes an asset.
+ *
+ * @param string $path Absolute path of the asset file.
+ */
+function asset_version( string $path ): string {
+	if ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_file( $path ) ) {
+		return (string) filemtime( $path );
+	}
+
+	return (string) wp_get_theme()->get( 'Version' );
+}
+
+/**
+ * Enqueues theme assets. Versions come from asset_version().
  */
 function enqueue_assets(): void {
 	$path = get_template_directory() . '/assets/css/main.css';
@@ -54,7 +72,7 @@ function enqueue_assets(): void {
 		'volt-main',
 		get_template_directory_uri() . '/assets/css/main.css',
 		array(),
-		(string) filemtime( $path )
+		asset_version( $path )
 	);
 
 	if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
@@ -63,7 +81,7 @@ function enqueue_assets(): void {
 			'volt-shop',
 			get_template_directory_uri() . '/assets/css/shop.css',
 			array( 'volt-main' ),
-			(string) filemtime( $shop )
+			asset_version( $shop )
 		);
 	}
 
@@ -73,7 +91,7 @@ function enqueue_assets(): void {
 			'volt-product',
 			get_template_directory_uri() . '/assets/css/product.css',
 			array( 'volt-shop' ),
-			(string) filemtime( $product_css )
+			asset_version( $product_css )
 		);
 	}
 
@@ -83,7 +101,7 @@ function enqueue_assets(): void {
 			'volt-checkout',
 			get_template_directory_uri() . '/assets/css/checkout.css',
 			array( 'volt-shop' ),
-			(string) filemtime( $checkout_css )
+			asset_version( $checkout_css )
 		);
 	}
 
@@ -93,7 +111,7 @@ function enqueue_assets(): void {
 			'volt-account',
 			get_template_directory_uri() . '/assets/css/account.css',
 			array( 'volt-checkout' ),
-			(string) filemtime( $account_css )
+			asset_version( $account_css )
 		);
 	}
 
@@ -102,7 +120,7 @@ function enqueue_assets(): void {
 		'volt-navigation',
 		get_template_directory_uri() . '/assets/js/navigation.js',
 		array(),
-		(string) filemtime( $script ),
+		asset_version( $script ),
 		array(
 			'in_footer' => true,
 			'strategy'  => 'defer',
