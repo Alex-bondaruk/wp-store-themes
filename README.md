@@ -62,7 +62,7 @@ generated; do not edit them in the theme folders. Edit the sources in `src/class
 - `/* {{slot:name}} */` in a shared file marks a place where a theme may add rules in the middle of the cascade, from
   `<theme>/<file>.<name>.css`.
 
-Then run `npm run build:css` and commit the generated files with the sources. `npm run check:css` (the pre-commit hook
+Then run `npm run build:themes` and commit the generated files with the sources. `npm run check:themes` (the pre-commit hook
 and CI run it) fails when a generated file is out of date. Mart, Norm and Frame have their own layouts and CSS.
 
 ## Outgoing email

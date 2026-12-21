@@ -63,7 +63,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm run check:css
+      - run: npm run check:themes
       - run: npm run test:build
 
   audit:

@@ -15,7 +15,7 @@ if [ -n "$(staged '\.(js|css)$')" ]; then
 	npm run --silent lint
 fi
 
-if [ -n "$(staged '^(src/classic-css/|wp-content/themes/(pure|volt|folio)/assets/css/)')" ]; then
-	echo "→ shared theme CSS is up to date"
-	npm run --silent check:css
+if [ -n "$(staged '^(src/classic(-css)?/|scripts/build-theme-files\.js|wp-content/themes/(pure|volt|folio|mart|norm)/)')" ]; then
+	echo "→ generated theme files are up to date"
+	npm run --silent check:themes
 fi
