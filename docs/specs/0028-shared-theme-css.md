@@ -1,6 +1,6 @@
 # Spec 0028: One source for the CSS that Pure, Volt and Folio share
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-21
 - Approved: 2026-12-21 by the project owner (recommendations in the open questions accepted)
@@ -122,3 +122,5 @@ The visitor receives the same CSS as before, byte for byte after the header comm
   the old and the new CSS on the same data: identical apart from the random related products on the product page.
   Layout, catalog layout, a11y, focus ring, checkout contrast, motion, anchor offset, custom logo, search field, sale
   badge, stock notice, shipping progress and pages specs: 153 (Pure), 156 (Volt), 155 (Folio) passed.
+- 2026-12-21: slice 5 done: README section "Editing the CSS of Pure, Volt and Folio". Spec implemented. Not done on
+  purpose: the duplicated `navigation.js` and PHP helpers (non-goal).

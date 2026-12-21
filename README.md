@@ -52,6 +52,19 @@ name (spec 0027). The name stays as the image's alt text. The header caps the lo
 upload an image about 88 px tall for sharp screens. Volt has a dark header: upload a light logo. Frame, the block
 theme, uses the Site Logo block in the Site Editor.
 
+## Editing the CSS of Pure, Volt and Folio
+
+The stylesheets `main.css`, `shop.css`, `product.css`, `checkout.css` and `account.css` of Pure, Volt and Folio are
+generated; do not edit them in the theme folders. Edit the sources in `src/classic-css/` (spec 0028):
+
+- `shared/<file>.css` is written once for all three themes, with `{{p}}` where the class prefix goes (`.{{p}}-header`).
+- `<theme>/<file>.css` holds what only that theme has or changes; it is added after the shared rules, so it wins.
+- `/* {{slot:name}} */` in a shared file marks a place where a theme may add rules in the middle of the cascade, from
+  `<theme>/<file>.<name>.css`.
+
+Then run `npm run build:css` and commit the generated files with the sources. `npm run check:css` (the pre-commit hook
+and CI run it) fails when a generated file is out of date. Mart, Norm and Frame have their own layouts and CSS.
+
 ## Outgoing email
 
 Locally and in CI every message goes to **Mailpit** (service `mailpit`; web interface at http://localhost:8025). On a real
