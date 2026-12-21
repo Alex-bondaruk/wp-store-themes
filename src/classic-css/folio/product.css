@@ -1,0 +1,4 @@
+/* Folio shows product images in a 4:5 portrait frame, not a square. */
+.woocommerce div.product .woocommerce-product-gallery img {
+	aspect-ratio: 4 / 5;
+}
