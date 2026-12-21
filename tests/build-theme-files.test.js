@@ -307,3 +307,35 @@ test( 'S0029-AC5: a generated file keeps its opening tag and docblock and says i
 		/no \{\{generated\}\} line/
 	);
 } );
+
+// ---- Spec 0030: the editor stylesheets of the classic themes ----
+
+test( 'S0030-AC5: each editor stylesheet is small and holds no rule for the site chrome', () => {
+	const themesDir = path.resolve( __dirname, '..', 'wp-content', 'themes' );
+	for ( const theme of classic ) {
+		const file = path.join(
+			themesDir,
+			theme,
+			'assets',
+			'css',
+			'editor.css'
+		);
+		const css = fs.readFileSync( file, 'utf8' );
+		assert.ok(
+			css.length <= 30 * 1024,
+			`${ theme } editor.css is too big`
+		);
+		// Selectors only: drop comments and declaration blocks.
+		const selectors = css
+			.replace( /\/\*[\s\S]*?\*\//g, '' )
+			.replace( /\{[^{}]*\}/g, ';' )
+			.split( ';' )
+			.join( '\n' );
+		assert.ok(
+			! new RegExp(
+				`\\.${ theme }-(header|footer|cart|search|menu|lang|breadcrumb)`
+			).test( selectors ),
+			`${ theme } editor.css styles the site chrome`
+		);
+	}
+} );

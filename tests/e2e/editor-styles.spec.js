@@ -7,8 +7,8 @@ const {
 	LOGIN,
 } = require( './editor' );
 
-// Spec: docs/specs/0030-editor-styles.md (S0030-AC1 to S0030-AC4). The seeded front page (built from the theme's home patterns) is
-// opened on the front end and in the block editor; computed styles are compared. S0030-AC6 is checked by hand.
+// Spec: docs/specs/0030-editor-styles.md (S0030-AC1 to S0030-AC4 and AC6). The seeded front page (built from the theme's home patterns) is
+// opened on the front end and in the block editor; computed styles are compared.
 // Frame styles its editor already (spec 0010) and is skipped. Needs the compose stack for WP-CLI.
 
 test.skip( isBlock, 'Frame loads its stylesheet in the editor already' );
@@ -82,11 +82,16 @@ async function openEditor( page ) {
 	return frame;
 }
 
+// The hero is built differently in each theme (Norm has a mosaic of tiles and no button), so the heading is the
+// first heading in the hero and the button is any button the page holds; a probe the site does not have is skipped.
 const probes = [
 	[ hero, [ 'background-color', 'color' ] ],
-	[ `${ hero } h1`, [ 'font-family', 'font-size', 'font-weight', 'color' ] ],
 	[
-		`${ hero } .wp-block-button__link`,
+		`${ hero } .wp-block-heading`,
+		[ 'font-family', 'font-size', 'font-weight', 'color' ],
+	],
+	[
+		'.wp-block-button__link',
 		[
 			'background-color',
 			'color',
@@ -104,10 +109,13 @@ test( 'S0030-AC1: hero colours, heading and button look the same in the editor a
 	const front = {};
 	for ( const [ sel, props ] of probes ) {
 		front[ sel ] = await styles( page.mainFrame(), sel, props );
-		expect( front[ sel ], `${ sel } on the site` ).not.toBeNull();
 	}
+	expect( front[ hero ], 'the hero on the site' ).not.toBeNull();
 	const canvas = await openEditor( page );
 	for ( const [ sel, props ] of probes ) {
+		if ( front[ sel ] === null ) {
+			continue;
+		}
 		expect(
 			await styles( canvas, sel, props ),
 			`${ sel } in the editor`
@@ -172,4 +180,12 @@ test( 'S0030-AC4: a public page does not request an editor stylesheet', async ( 
 	await page.goto( fixture.url );
 	await page.waitForLoadState( 'networkidle' );
 	expect( requested ).toEqual( [] );
+} );
+
+test( 'S0030-AC6: the pattern blocks show no invalid-content warning in the editor', async ( {
+	page,
+} ) => {
+	await page.goto( fixture.url );
+	const canvas = await openEditor( page );
+	expect( await canvas.locator( '.block-editor-warning' ).count() ).toBe( 0 );
 } );
