@@ -1,0 +1,43 @@
+/* Volt has a dark scheme: its error colours and payment box text differ. */
+.woocommerce-error {
+	border-left-color: #ff7b72;
+}
+
+.woocommerce form .form-row .required {
+	color: #ff7b72;
+}
+
+.woocommerce form .form-row.woocommerce-invalid input.input-text,
+.woocommerce form .form-row.woocommerce-invalid .select2-selection {
+	border-color: #ff7b72;
+}
+
+.woocommerce-checkout #payment div.payment_box {
+	color: var(--wp--preset--color--muted);
+}
+
+
+/* Dark scheme: selects, textareas and Select2 keep WooCommerce's white. */
+.woocommerce form .form-row textarea.input-text,
+.woocommerce form .form-row select,
+.woocommerce form .form-row .select2-container .select2-selection,
+.woocommerce form .form-row .select2-container .select2-selection__rendered {
+	color: var(--wp--preset--color--ink);
+	background-color: var(--wp--preset--color--base);
+}
+
+.select2-dropdown {
+	color: var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--soft);
+	border-color: var(--wp--preset--color--line);
+}
+
+.select2-container--default .select2-results__option--highlighted {
+	color: var(--wp--preset--color--base);
+	background: var(--wp--preset--color--accent);
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+	color: var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--base);
+}
