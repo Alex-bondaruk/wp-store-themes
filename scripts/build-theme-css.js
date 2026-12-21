@@ -13,6 +13,36 @@ const path = require( 'node:path' );
 
 const THEMES = [ 'pure', 'volt', 'folio' ];
 
+// A slot marks a place in a shared file where a theme may add rules in the middle of the cascade: the line
+// /* {{slot:name}} */ is replaced by <theme>/<file>.<name>.css, or by nothing when the theme has no such file.
+const SLOT = /\/\* \{\{slot:([a-z0-9-]+)\}\} \*\/\n\n?/g;
+
+/**
+ * Fails when a theme has a slot file that no shared file marks, which would silently drop its rules.
+ *
+ * @param {string}      srcDir Sources directory.
+ * @param {string}      theme  Theme slug.
+ * @param {string}      file   Shared file name.
+ * @param {Set<string>} slots  Slots the shared file marks.
+ */
+function assertNoOrphanSlots( srcDir, theme, file, slots ) {
+	const dir = path.join( srcDir, theme );
+	if ( ! fs.existsSync( dir ) ) {
+		return;
+	}
+	const base = file.replace( /\.css$/, '' );
+	for ( const found of fs.readdirSync( dir ) ) {
+		const match = found.match(
+			new RegExp( `^${ base }\\.([a-z0-9-]+)\\.css$` )
+		);
+		if ( match && ! slots.has( match[ 1 ] ) ) {
+			throw new Error(
+				`${ theme }/${ found } fills a slot that ${ file } does not mark`
+			);
+		}
+	}
+}
+
 /**
  * Builds the text of one generated stylesheet.
  *
@@ -23,9 +53,22 @@ const THEMES = [ 'pure', 'volt', 'folio' ];
  * @return {string} The stylesheet.
  */
 function render( srcDir, theme, file, hasOwn ) {
+	const slots = new Set();
 	const shared = fs
 		.readFileSync( path.join( srcDir, 'shared', file ), 'utf8' )
-		.replaceAll( '{{p}}', theme );
+		.replaceAll( '{{p}}', theme )
+		.replace( SLOT, ( match, name ) => {
+			slots.add( name );
+			const slotFile = path.join(
+				srcDir,
+				theme,
+				file.replace( /\.css$/, `.${ name }.css` )
+			);
+			return fs.existsSync( slotFile )
+				? fs.readFileSync( slotFile, 'utf8' ).replace( /\n*$/, '\n\n' )
+				: '';
+		} );
+	assertNoOrphanSlots( srcDir, theme, file, slots );
 	const sources = [
 		`src/classic-css/shared/${ file }`,
 		...( hasOwn ? [ `src/classic-css/${ theme }/${ file }` ] : [] ),

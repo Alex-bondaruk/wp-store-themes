@@ -42,6 +42,7 @@ step on the host and no change in what the visitor sees.
 | S0028-AC3 | Given the per-theme file of a theme, when the build runs, then its rules come after the shared rules and win over them | `tests/build-theme-css.test.js` |
 | S0028-AC4 | Given a generated file edited by hand (or a source changed without a rebuild), when the check runs, then it fails and names the file | `tests/build-theme-css.test.js` |
 | S0028-AC5 | Given a generated file, when it is opened, then its first lines say it is generated and name the sources | `tests/build-theme-css.test.js` |
+| S0028-AC9 | Given a shared file with a slot marker, when a theme has a file for that slot, then its rules appear at the marker, and a theme without one gets nothing; a slot file no shared file marks is an error | `tests/build-theme-css.test.js` |
 | S0028-AC6 | Given the migration, when the old and the new stylesheets of each theme are compared rule by rule (comments and whitespace ignored), then no rule is added, lost or changed | `manual: one-off comparison script run at each migration step, result recorded in the change log` |
 | S0028-AC7 | Given the migrated themes, when the layout, accessibility, focus ring, checkout contrast and responsive specs run on Pure, Volt and Folio, then they pass as before | `manual: the existing E2E specs are the evidence, run per theme at each step and again in CI` |
 
@@ -50,6 +51,9 @@ step on the host and no change in what the visitor sees.
   `<theme>/<file>.css` for what only that theme has or changes. The generator writes
   `wp-content/themes/<theme>/assets/css/<file>.css` as the shared file (prefix filled in) followed by the theme's own
   file, so the theme's rules come later and win at equal specificity.
+- Slots: a theme sometimes needs rules in the middle of the cascade (Volt's dark-scheme element rules must come before
+  the component rules that override them). A shared file can carry a marker line `/* {{slot:name}} */`; the generator
+  replaces it with `<theme>/<file>.<name>.css`, or with nothing. A slot file with no marker is an error.
 - Rules that exist in all three themes but with different declarations stay in the shared file in their most common
   form; the odd theme overrides them in its own file. Nothing is merged by guesswork: each override is a rule the
   maintainer can see.
@@ -108,3 +112,13 @@ The visitor receives the same CSS as before, byte for byte after the header comm
   `checkout.css` (Volt: error colours, payment box text, the dark-scheme and Select2 block) are shared with per-theme
   files. Comparison "same" for all six files; layout, catalog layout, a11y, focus ring, checkout, checkout contrast,
   catalog cart, comments, gallery, lightbox, pages and sticky cart specs: 148 passed on Pure, 143 on Volt and Folio.
+- 2026-12-21: slice 4 design change found by a computed-style snapshot: Volt's dark-scheme block cannot be appended at
+  the end (it then beats component rules of equal specificity that used to come later). Added slots (AC9). The slot
+  `theme-extras` in `main.css` sits where Volt's dark block and Folio's editorial header block used to be.
+- 2026-12-21: slice 4 done in one step instead of three parts: the differences in `main.css` are small (Volt: hero glow,
+  header background, search field, dark-scheme block, status colours; Folio: editorial hero and header, breadcrumb
+  colour), so each theme's changes sit in its own `main.css` plus the `theme-extras` slot file. AC6 was checked with
+  a computed-style snapshot (about 70 properties of every element, 15 pages, 1280 and 390 px, three themes) taken from
+  the old and the new CSS on the same data: identical apart from the random related products on the product page.
+  Layout, catalog layout, a11y, focus ring, checkout contrast, motion, anchor offset, custom logo, search field, sale
+  badge, stock notice, shipping progress and pages specs: 153 (Pure), 156 (Volt), 155 (Folio) passed.

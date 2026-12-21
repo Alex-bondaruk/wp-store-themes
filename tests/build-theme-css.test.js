@@ -117,3 +117,34 @@ test( 'S0028-AC5: a generated file starts by saying it is generated and names it
 	const pure = read( out, 'pure', 'main.css' );
 	assert.ok( ! pure.slice( 0, 250 ).includes( 'classic-css/pure' ) );
 } );
+
+test( 'S0028-AC9: a slot is filled by the theme file of that name, or by nothing', () => {
+	const { src, out } = sandbox();
+	fs.writeFileSync(
+		path.join( src, 'shared', 'main.css' ),
+		'.{{p}}-a {\n\tcolor: red;\n}\n\n/* {{slot:extras}} */\n\n.{{p}}-b {\n\tcolor: blue;\n}\n'
+	);
+	fs.writeFileSync(
+		path.join( src, 'volt', 'main.extras.css' ),
+		'.volt-mid {\n\tcolor: green;\n}\n'
+	);
+	build( { srcDir: src, themesDir: out, themes } );
+	const volt = read( out, 'volt', 'main.css' );
+	assert.ok( volt.indexOf( '.volt-a' ) < volt.indexOf( '.volt-mid' ) );
+	assert.ok( volt.indexOf( '.volt-mid' ) < volt.indexOf( '.volt-b' ) );
+	// No theme keeps the marker; a theme without the file gets nothing in its place.
+	for ( const theme of themes ) {
+		assert.ok( ! read( out, theme, 'main.css' ).includes( 'slot:' ) );
+	}
+	assert.ok( ! read( out, 'pure', 'main.css' ).includes( '-mid' ) );
+	// A slot file that no shared file marks is an error, not a silent drop.
+	fs.mkdirSync( path.join( src, 'folio' ), { recursive: true } );
+	fs.writeFileSync(
+		path.join( src, 'folio', 'main.nowhere.css' ),
+		'.x {}\n'
+	);
+	assert.throws(
+		() => build( { srcDir: src, themesDir: out, themes } ),
+		/does not mark/
+	);
+} );
