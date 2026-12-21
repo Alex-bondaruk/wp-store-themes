@@ -57,4 +57,4 @@ decision (ADR) -> spec (docs/specs) -> tests (tests/) -> code -> check (CI) -> r
 | [0024](0024-back-to-top.md) | Back-to-top button | Implemented |
 | [0025](0025-frame-image-lightbox.md) | Product image lightbox on Frame | Implemented |
 | [0026](0026-compare-bar-items.md) | Compare bar shows the chosen products | Implemented |
-| [0027](0027-custom-logo.md) | Site logo from the Customizer | Approved |
+| [0027](0027-custom-logo.md) | Site logo from the Customizer | Implemented |
