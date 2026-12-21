@@ -114,3 +114,12 @@ Identical files at run time apart from one extra docblock line per PHP file.
   random order. AC7: layout, a11y, pages, comments, catalog cart, contact form, plain permalinks, search field and
   responsive specs: 133 to 135 passed on each of the five themes; `composer lint`, `composer phpstan` and `npm run
   lint` pass. `home-picks.php` stays for slice 4 (Mart and Norm differ).
+- 2026-12-21: slice 3 done. `searchform.php` and `functions.php` are shared by all five themes (the condition for the
+  shop stylesheet is now `needs_shop_styles()`, which Mart and Norm extend through a slot to include the home page; an
+  earlier idea, a flag variable, was rejected by PHPStan as a constant condition). `header.php` and `inc/woocommerce.php`
+  are shared by Pure, Volt and Folio (Volt and Folio fill a slot with their placeholder image filter) and overridden
+  whole in Mart and Norm. Small harmless normalisations: the `html5` support line sits in the same place in every
+  theme, the logo filter string is written the same way, the search form docblock has one wording. AC6: server HTML of
+  22 pages after a fresh seed is identical for all five themes. AC7: layout, a11y, pages, comments, catalog cart,
+  contact form, search field, suggest, custom logo and responsive specs: 149 to 151 passed on each theme; PHP lint,
+  PHPStan and ESLint pass.
