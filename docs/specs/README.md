@@ -59,3 +59,4 @@ decision (ADR) -> spec (docs/specs) -> tests (tests/) -> code -> check (CI) -> r
 | [0026](0026-compare-bar-items.md) | Compare bar shows the chosen products | Implemented |
 | [0027](0027-custom-logo.md) | Site logo from the Customizer | Implemented |
 | [0028](0028-shared-theme-css.md) | One source for the CSS shared by Pure, Volt and Folio | Implemented |
+| [0029](0029-shared-theme-php-js.md) | One source for the PHP and JavaScript shared by the classic themes | Draft |
