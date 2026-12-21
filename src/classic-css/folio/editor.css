@@ -1,0 +1,23 @@
+/* Folio's hero: two columns with an image beside the text. */
+.folio-hero {
+	padding-bottom: 96px;
+	text-align: inherit;
+}
+
+.folio-hero h1 {
+	letter-spacing: -0.01em;
+}
+
+.folio-hero .wp-block-buttons {
+	margin: 32px 0 0;
+}
+
+.folio-hero__image {
+	margin: 0;
+	overflow: hidden;
+}
+
+.folio-hero__image img {
+	aspect-ratio: 4 / 5;
+	border-radius: var(--wp--custom--radius--medium);
+}

@@ -18,6 +18,8 @@ function setup(): void {
 	load_theme_textdomain( 'mart', get_template_directory() . '/languages' );
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'assets/css/editor.css' );
 	add_theme_support(
 		'custom-logo',
 		array(
