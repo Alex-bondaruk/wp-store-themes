@@ -7,6 +7,9 @@
     "lint:css": "wp-scripts lint-style \"wp-content/{plugins/store-kit,themes/pure,themes/volt,themes/folio,themes/mart,themes/norm,themes/frame}/**/*.css\" --allow-empty-input",
     "lint": "npm run lint:js && npm run lint:css",
     "format": "wp-scripts format wp-content/plugins/store-kit wp-content/themes/pure wp-content/themes/volt wp-content/themes/folio wp-content/themes/mart wp-content/themes/norm wp-content/themes/frame",
+    "build:css": "node scripts/build-theme-css.js",
+    "check:css": "node scripts/build-theme-css.js --check",
+    "test:build": "node --test tests/build-theme-css.test.js",
     "test:e2e": "playwright test",
 		"test:lighthouse": "lhci autorun",
     "prepare": "git config core.hooksPath .githooks || true"
