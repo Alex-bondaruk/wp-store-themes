@@ -58,3 +58,4 @@ decision (ADR) -> spec (docs/specs) -> tests (tests/) -> code -> check (CI) -> r
 | [0025](0025-frame-image-lightbox.md) | Product image lightbox on Frame | Implemented |
 | [0026](0026-compare-bar-items.md) | Compare bar shows the chosen products | Implemented |
 | [0027](0027-custom-logo.md) | Site logo from the Customizer | Implemented |
+| [0028](0028-shared-theme-css.md) | One source for the CSS shared by Pure, Volt and Folio | Draft |
