@@ -45,9 +45,13 @@ $norm_cart_count = cart_count();
 	</div>
 
 	<div class="norm-container norm-header__inner">
-		<a class="norm-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php bloginfo( 'name' ); ?>
-		</a>
+		<?php if ( has_custom_logo() ) : ?>
+			<div class="norm-header__logo norm-header__logo--image"><?php the_custom_logo(); ?></div>
+		<?php else : ?>
+			<a class="norm-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<?php bloginfo( 'name' ); ?>
+			</a>
+		<?php endif; ?>
 
 		<?php get_search_form(); ?>
 
