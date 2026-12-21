@@ -1,0 +1,97 @@
+/* Hero: positioned for the animated glow behind it. */
+.volt-hero {
+	position: relative;
+	isolation: isolate;
+}
+
+/* Animated glow behind the hero (CSS only, off with reduced motion). */
+.volt-hero::before {
+	position: absolute;
+	inset: -30% -10% auto;
+	z-index: -1;
+	height: 90%;
+	content: "";
+	background:
+		radial-gradient(40% 55% at 30% 40%, #b6ff3c38, transparent 70%),
+		radial-gradient(35% 50% at 72% 55%, #5078ff33, transparent 70%);
+	animation: volt-glow 14s ease-in-out infinite alternate;
+}
+
+.volt-hero > * {
+	animation: volt-rise 0.8s ease-out both;
+}
+
+.volt-hero > :nth-child(2) {
+	animation-delay: 0.1s;
+}
+
+.volt-hero > :nth-child(3) {
+	animation-delay: 0.2s;
+}
+
+.volt-hero > :nth-child(4) {
+	animation-delay: 0.3s;
+}
+
+.volt-hero > :nth-child(5) {
+	animation-delay: 0.45s;
+}
+
+@keyframes volt-glow {
+
+	from {
+		transform: translate3d(-4%, 0, 0) scale(1);
+	}
+
+	to {
+		transform: translate3d(4%, 6%, 0) scale(1.12);
+	}
+}
+
+@keyframes volt-rise {
+
+	from {
+		opacity: 0;
+		transform: translate3d(0, 16px, 0);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Header: a solid dark base with a translucent mix where supported. */
+.volt-header {
+	background: var(--wp--preset--color--base);
+	background: color-mix(in srgb, var(--wp--preset--color--base) 88%, #0000);
+}
+
+/* The search field must beat the dark-scheme input rules (theme-extras). */
+input[type="search"].volt-search__field {
+	flex: 1;
+	min-width: 0;
+	min-height: 44px;
+	padding: 0 16px;
+	font: inherit;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--pill);
+}
+
+/* Status colours that read on a dark background. */
+.storekit-stock--in-stock {
+	color: #5fd38a;
+}
+
+.storekit-stock--low,
+.storekit-stock--backorder {
+	color: #ffb454;
+}
+
+.storekit-stock--out {
+	color: #ff8a80;
+}
+
+.storekit-shipping--reached .storekit-shipping__fill {
+	background: #5fd38a;
+}
