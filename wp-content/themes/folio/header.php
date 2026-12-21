@@ -23,9 +23,13 @@ $folio_has_search_panel = class_exists( '\StoreKit\Suggest' ) && current_theme_s
 <a class="screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'folio' ); ?></a>
 <header class="folio-header">
 	<div class="folio-container folio-header__inner">
-		<a class="folio-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php bloginfo( 'name' ); ?>
-		</a>
+		<?php if ( has_custom_logo() ) : ?>
+			<div class="folio-header__logo folio-header__logo--image"><?php the_custom_logo(); ?></div>
+		<?php else : ?>
+			<a class="folio-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<?php bloginfo( 'name' ); ?>
+			</a>
+		<?php endif; ?>
 
 		<nav id="folio-nav" class="folio-header__nav" aria-label="<?php esc_attr_e( 'Main menu', 'folio' ); ?>">
 			<?php
