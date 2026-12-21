@@ -23,9 +23,13 @@ $pure_has_search_panel = class_exists( '\StoreKit\Suggest' ) && current_theme_su
 <a class="screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'pure' ); ?></a>
 <header class="pure-header">
 	<div class="pure-container pure-header__inner">
-		<a class="pure-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php bloginfo( 'name' ); ?>
-		</a>
+		<?php if ( has_custom_logo() ) : ?>
+			<div class="pure-header__logo pure-header__logo--image"><?php the_custom_logo(); ?></div>
+		<?php else : ?>
+			<a class="pure-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<?php bloginfo( 'name' ); ?>
+			</a>
+		<?php endif; ?>
 
 		<nav id="pure-nav" class="pure-header__nav" aria-label="<?php esc_attr_e( 'Main menu', 'pure' ); ?>">
 			<?php
