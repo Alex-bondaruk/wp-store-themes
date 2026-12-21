@@ -45,6 +45,13 @@ THEME_SLUG=volt npm run test:e2e
 
 CI runs the whole E2E suite and Lighthouse for every theme (matrix in `.github/workflows/ci.yml`).
 
+## Site logo
+
+The five classic themes show a logo uploaded in Appearance > Customize > Site Identity > Logo in place of the site
+name (spec 0027). The name stays as the image's alt text. The header caps the logo at 40 px tall (32 px on phones), so
+upload an image about 88 px tall for sharp screens. Volt has a dark header: upload a light logo. Frame, the block
+theme, uses the Site Logo block in the Site Editor.
+
 ## Outgoing email
 
 Locally and in CI every message goes to **Mailpit** (service `mailpit`; web interface at http://localhost:8025). On a real
