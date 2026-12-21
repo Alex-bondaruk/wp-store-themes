@@ -1,6 +1,6 @@
 # Spec 0029: One source for the PHP and JavaScript that the classic themes share
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-21
 - Approved: 2026-12-21 by the project owner (recommendations in the open questions accepted)
@@ -123,3 +123,9 @@ Identical files at run time apart from one extra docblock line per PHP file.
   22 pages after a fresh seed is identical for all five themes. AC7: layout, a11y, pages, comments, catalog cart,
   contact form, search field, suggest, custom logo and responsive specs: 149 to 151 passed on each theme; PHP lint,
   PHPStan and ESLint pass.
+- 2026-12-21: slice 4 done in a narrower form (agreed with the owner): `home-picks.php` is shared by Pure, Volt and
+  Folio and overridden in Mart and Norm; `home-highlights.php` is shared by Pure, Folio and Norm and overridden in Volt
+  and Mart (only the tile colour differs). `home-hero.php` stays per theme: each theme has its own hero design, so
+  sharing it would remove no duplication. Server HTML of 22 pages identical on all five themes; layout, a11y, pages,
+  responsive and catalog layout specs: 116 to 118 passed on each theme. Slice 5 done: README section "Editing the
+  shared theme files". Spec implemented.

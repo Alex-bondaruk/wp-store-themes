@@ -52,18 +52,26 @@ name (spec 0027). The name stays as the image's alt text. The header caps the lo
 upload an image about 88 px tall for sharp screens. Volt has a dark header: upload a light logo. Frame, the block
 theme, uses the Site Logo block in the Site Editor.
 
-## Editing the CSS of Pure, Volt and Folio
+## Editing the shared theme files
 
-The stylesheets `main.css`, `shop.css`, `product.css`, `checkout.css` and `account.css` of Pure, Volt and Folio are
-generated; do not edit them in the theme folders. Edit the sources in `src/classic-css/` (spec 0028):
+Much of the classic themes is generated; do not edit the generated files in the theme folders. Edit the sources
+(specs 0028 and 0029):
 
-- `shared/<file>.css` is written once for all three themes, with `{{p}}` where the class prefix goes (`.{{p}}-header`).
-- `<theme>/<file>.css` holds what only that theme has or changes; it is added after the shared rules, so it wins.
-- `/* {{slot:name}} */` in a shared file marks a place where a theme may add rules in the middle of the cascade, from
-  `<theme>/<file>.<name>.css`.
+- **CSS of Pure, Volt and Folio** (`main.css`, `shop.css`, `product.css`, `checkout.css`, `account.css`): sources in
+  `src/classic-css/`. `shared/<file>.css` is written once, with `{{p}}` where the class prefix goes
+  (`.{{p}}-header`); `<theme>/<file>.css` holds what only that theme has or changes and is added after the shared
+  rules, so it wins.
+- **PHP and JavaScript of all five classic themes** (templates, template parts, `inc/`, `searchform.php`,
+  `header.php`, `functions.php`, patterns, `navigation.js`): sources in `src/classic/`, mirroring the theme folder.
+  `{{p}}` is the slug, `{{P}}` the capitalised name (namespace `{{P}}\Theme`), and every source carries a
+  `{{generated}}` line in its first docblock. A file `src/classic/<theme>/<path>` replaces the shared file of the same
+  path for that theme (Mart and Norm do this for their own header and WooCommerce functions).
+- `/* {{slot:name}} */` alone on a line of a shared file marks a place where a theme may add code: it is replaced by
+  `<theme>/<file>.<name>.<ext>`, or by nothing.
 
-Then run `npm run build:themes` and commit the generated files with the sources. `npm run check:themes` (the pre-commit hook
-and CI run it) fails when a generated file is out of date. Mart, Norm and Frame have their own layouts and CSS.
+Run `npm run build:themes` and commit the generated files with the sources. `npm run check:themes` (the pre-commit hook
+and CI run it) fails when a generated file is out of date. Not generated: `style.css`, `theme.json`, `languages/`,
+images, the `home-hero.php` patterns, and the CSS of Mart, Norm and Frame, which have their own layouts.
 
 ## Outgoing email
 
