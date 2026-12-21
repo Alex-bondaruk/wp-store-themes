@@ -52,9 +52,13 @@ $mart_cart_count = cart_count();
 	</div>
 
 	<div class="mart-container mart-header__inner">
-		<a class="mart-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php bloginfo( 'name' ); ?>
-		</a>
+		<?php if ( has_custom_logo() ) : ?>
+			<div class="mart-header__logo mart-header__logo--image"><?php the_custom_logo(); ?></div>
+		<?php else : ?>
+			<a class="mart-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<?php bloginfo( 'name' ); ?>
+			</a>
+		<?php endif; ?>
 
 		<?php get_search_form(); ?>
 
