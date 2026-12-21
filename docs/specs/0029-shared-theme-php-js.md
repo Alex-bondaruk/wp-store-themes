@@ -1,8 +1,9 @@
 # Spec 0029: One source for the PHP and JavaScript that the classic themes share
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-21
+- Approved: 2026-12-21 by the project owner (recommendations in the open questions accepted)
 - Related: spec 0028 (same idea for CSS, and the generator this spec extends), specs 0001 to 0005 (the classic themes)
 
 ## Context
@@ -103,3 +104,4 @@ Identical files at run time apart from one extra docblock line per PHP file.
 ## Change log
 - 2026-12-21: drafted after measuring the duplication; waiting for the owner's approval of the open-question
   recommendations.
+- 2026-12-21: approved with all six recommendations.
