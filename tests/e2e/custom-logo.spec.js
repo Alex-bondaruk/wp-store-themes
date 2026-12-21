@@ -14,6 +14,42 @@ test.describe.configure( { mode: 'serial' } );
 const logo = `.${ prefix }-header__logo`;
 const logoLink = `${ logo } a`;
 
+/**
+ * Header controls that sit outside the viewport. Elements inside a strip that scrolls by design (Norm's category
+ * pills) are not controls the visitor expects to see without scrolling, so they are left out.
+ *
+ * @param {import('@playwright/test').Page} page Page.
+ * @return {Promise<string[]>} Descriptions of the offenders.
+ */
+function controlsOutside( page ) {
+	return page.evaluate( () => {
+		const scrolls = ( el ) => {
+			for ( let n = el.parentElement; n; n = n.parentElement ) {
+				const overflow = window.getComputedStyle( n ).overflowX;
+				if ( overflow === 'auto' || overflow === 'scroll' ) {
+					return true;
+				}
+			}
+			return false;
+		};
+		return [
+			...document
+				.querySelector( 'header' )
+				.querySelectorAll( 'a, button' ),
+		]
+			.filter( ( el ) => {
+				const r = el.getBoundingClientRect();
+				return (
+					r.width > 0 &&
+					r.height > 0 &&
+					( r.right > window.innerWidth + 1 || r.left < -1 ) &&
+					! scrolls( el )
+				);
+			} )
+			.map( ( el ) => el.className || el.tagName );
+	} );
+}
+
 test.beforeAll( () => removeLogo() );
 test.afterAll( () => removeLogo() );
 
@@ -64,19 +100,7 @@ test.describe( 'with a logo', () => {
 			);
 			expect( scrolls ).toBe( false );
 			// Every header control stays inside the viewport.
-			const outside = await page.evaluate( ( w ) => {
-				const header = document.querySelector( 'header' );
-				return [ ...header.querySelectorAll( 'a, button' ) ]
-					.filter( ( el ) => {
-						const r = el.getBoundingClientRect();
-						return (
-							r.width > 0 &&
-							r.height > 0 &&
-							( r.right > w + 1 || r.left < -1 )
-						);
-					} )
-					.map( ( el ) => el.className );
-			}, width );
+			const outside = await controlsOutside( page );
 			expect( outside ).toEqual( [] );
 		} );
 	}
@@ -170,19 +194,7 @@ test( 'S0027-AC5: a very wide logo shrinks to the space available at 390px', asy
 	expect( box ).not.toBeNull();
 	expect( box?.height ).toBeLessThanOrEqual( 44 );
 	// The controls that follow the logo stay inside the viewport.
-	const outside = await page.evaluate( () => {
-		const header = document.querySelector( 'header' );
-		return [ ...header.querySelectorAll( 'a, button' ) ]
-			.filter( ( el ) => {
-				const r = el.getBoundingClientRect();
-				return (
-					r.width > 0 &&
-					r.height > 0 &&
-					( r.right > window.innerWidth + 1 || r.left < -1 )
-				);
-			} )
-			.map( ( el ) => el.className );
-	} );
+	const outside = await controlsOutside( page );
 	expect( outside ).toEqual( [] );
 } );
 
