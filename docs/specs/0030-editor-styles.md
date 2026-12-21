@@ -98,3 +98,10 @@ No front-end effect (AC4). The editor loads one extra stylesheet of at most 30 K
 ## Change log
 - 2026-12-21: drafted; waiting for the owner's approval of the open-question recommendations.
 - 2026-12-21: approved with all five recommendations.
+- 2026-12-21: slices 1 and 2 done together. Measured on Pure before the stylesheet existed: the hero background, heading
+  font and colours and the page colours already matched (they come from `theme.json`); the button (grey instead of the
+  theme accent) and the section padding (0 instead of 96 px) did not. The test compares the seeded front page, because
+  the home patterns are meant for `front-page.php` (no container); a page that uses `page.php` sits inside a 1200 px
+  container with padding, which the editor canvas cannot know. With `editor.css` AC1 to AC4 pass on Pure, Volt and Folio
+  (shared source, Folio hero override); without it AC1 and AC2 fail. The front-end HTML of 22 pages is unchanged on all
+  five themes. Mart and Norm have a placeholder `editor.css` (slice 3).
