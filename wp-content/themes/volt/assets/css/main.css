@@ -732,6 +732,33 @@ input[type="search"].volt-search__field {
 	text-overflow: ellipsis;
 }
 
+/* An uploaded logo: capped height, width follows the ratio and may shrink. */
+.volt-header__logo--image {
+	line-height: 0;
+}
+
+.volt-header__logo--image .custom-logo-link {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+}
+
+.volt-header__logo--image .custom-logo {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: 40px;
+	object-fit: contain;
+}
+
+@media (max-width: 480px) {
+
+	.volt-header__logo--image .custom-logo {
+		max-height: 32px;
+	}
+}
+
 .volt-lang a {
 	padding: 0 6px;
 }

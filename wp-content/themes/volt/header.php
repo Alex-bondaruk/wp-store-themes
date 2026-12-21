@@ -23,9 +23,13 @@ $volt_has_search_panel = class_exists( '\StoreKit\Suggest' ) && current_theme_su
 <a class="screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'volt' ); ?></a>
 <header class="volt-header">
 	<div class="volt-container volt-header__inner">
-		<a class="volt-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php bloginfo( 'name' ); ?>
-		</a>
+		<?php if ( has_custom_logo() ) : ?>
+			<div class="volt-header__logo volt-header__logo--image"><?php the_custom_logo(); ?></div>
+		<?php else : ?>
+			<a class="volt-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<?php bloginfo( 'name' ); ?>
+			</a>
+		<?php endif; ?>
 
 		<nav id="volt-nav" class="volt-header__nav" aria-label="<?php esc_attr_e( 'Main menu', 'volt' ); ?>">
 			<?php

@@ -16,6 +16,16 @@ function setup(): void {
 	load_theme_textdomain( 'volt', get_template_directory() . '/languages' );
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'               => 88,
+			'width'                => 320,
+			'flex-height'          => true,
+			'flex-width'           => true,
+			'unlink-homepage-logo' => false,
+		)
+	);
 	add_theme_support( 'html5', array( 'search-form', 'comment-list', 'comment-form', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support( 'storekit-wishlist' );
 	add_theme_support( 'storekit-compare' );
@@ -44,6 +54,19 @@ function setup(): void {
 	);
 }
 add_action( 'after_setup_theme', __NAMESPACE__ . '\setup' );
+
+/**
+ * Keeps the header logo eager: it is above the fold, so lazy loading would delay the largest paint.
+ *
+ * @param array $attr Image attributes.
+ * @return array
+ */
+function logo_attributes( array $attr ): array {
+	$attr['loading']       = 'eager';
+	$attr['fetchpriority'] = 'high';
+	return $attr;
+}
+add_filter( 'get_custom_logo_image_attributes', __NAMESPACE__ . '\\logo_attributes' );
 
 /**
  * Returns the cache-busting version of a theme asset.
