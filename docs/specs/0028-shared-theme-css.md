@@ -99,3 +99,8 @@ The visitor receives the same CSS as before, byte for byte after the header comm
 - 2026-12-21: drafted after measuring the duplication; waiting for the owner's approval of the open-question
   recommendations.
 - 2026-12-21: approved with all five recommendations.
+- 2026-12-21: slice 1 done (generator, tests, hook, CI). Slice 2 done: `account.css` is one shared source (identical in
+  the three themes); `shop.css` is shared with one Folio override (product image ratio 4 / 5 instead of 1). AC6 is
+  checked on effective declarations per selector and media context (a rule that only moved or merged does not count as
+  a change); the comparison script is not committed, the result is "same" for all six files. Layout, catalog layout,
+  a11y, focus ring, checkout contrast, catalog cart and pages specs: 119 passed on each of the three themes.
