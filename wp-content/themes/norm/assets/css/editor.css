@@ -1,4 +1,229 @@
 /*
- * Block editor styles (spec 0030): filled in for this theme in a later
- * slice; the file exists so the editor can load it.
+ * Block editor styles (spec 0030): the content rules of the theme, so
+ * patterns look in the editor as they do on the site. Colours, fonts and
+ * widths come from theme.json. WordPress scopes this file to the editor.
+ * Copied from main.css by hand: keep the two in step.
  */
+
+/* Sections and blocks (home patterns) */
+.norm-section {
+	padding: 32px 24px 0;
+}
+
+.norm-section h2 {
+	margin: 0 0 16px;
+}
+
+/* Hero: a photo-style mosaic, one large tile and four small ones. */
+.norm-mosaic {
+	display: grid;
+	grid-template-columns: 2fr repeat(2, 1fr);
+	grid-template-rows: repeat(2, 240px);
+	gap: 8px;
+}
+
+.norm-mosaic .norm-tile {
+	text-align: left;
+	display: flex;
+	min-height: 0;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 20px;
+	color: var(--wp--preset--color--base);
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.norm-mosaic .norm-tile--big {
+	grid-row: span 2;
+	padding: 32px;
+}
+
+.norm-mosaic .norm-tile > * {
+	margin: 0;
+}
+
+.norm-mosaic .norm-tile h1,
+.norm-mosaic .norm-tile h2 {
+	line-height: 1.15;
+}
+
+.norm-mosaic .norm-tile h1 a,
+.norm-mosaic .norm-tile h2 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.norm-tile__tag {
+	align-self: flex-start;
+	margin-bottom: 8px;
+	padding: 3px 8px;
+	color: var(--wp--preset--color--ink);
+	font-size: 0.75rem;
+	font-weight: 700;
+	background: #fbd914;
+	border-radius: var(--wp--custom--radius--small);
+}
+
+.norm-mosaic .norm-tile:nth-child(1) {
+	background-image: linear-gradient(135deg, #6b4a2a, #4a3219);
+}
+
+.norm-mosaic .norm-tile:nth-child(2) {
+	background-image: linear-gradient(135deg, #3f5b3a, #2c4228);
+}
+
+.norm-mosaic .norm-tile:nth-child(3) {
+	background-image: linear-gradient(135deg, #7a4b1c, #5a3510);
+}
+
+.norm-mosaic .norm-tile:nth-child(4) {
+	background-image: linear-gradient(135deg, #3b4f68, #29394d);
+}
+
+.norm-mosaic .norm-tile:nth-child(5) {
+	background-image: linear-gradient(135deg, #5e5340, #433a2c);
+}
+
+.wp-block-button__link {
+	padding: 12px 24px;
+	color: var(--wp--preset--color--base);
+	text-decoration: none;
+	background: var(--wp--preset--color--accent);
+	border-radius: var(--wp--custom--radius--pill);
+}
+
+.wp-block-button__link:hover {
+	color: var(--wp--preset--color--base);
+	background: var(--wp--preset--color--accent-dark);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link {
+	color: var(--wp--preset--color--accent);
+	background: none;
+	border: 1px solid currentcolor;
+}
+
+.norm-card,
+.norm-tile {
+	height: 100%;
+	border-radius: var(--wp--custom--radius--medium);
+}
+
+.norm-card {
+	padding: 28px 28px 0;
+	overflow: hidden;
+}
+
+.norm-card h3 {
+	margin: 0 0 4px;
+}
+
+.norm-card h3 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.norm-card .wp-block-image {
+	margin: 24px 0 0;
+}
+
+.norm-card img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: var(--wp--custom--radius--small) var(--wp--custom--radius--small) 0 0;
+}
+
+.norm-tile {
+	min-height: 360px;
+	padding: 48px;
+}
+
+.norm-tile h2 {
+	margin-top: 0;
+}
+
+.norm-tile a {
+	color: inherit;
+}
+
+/* Generic pages and company page patterns */
+.norm-page {
+	padding-top: 40px;
+}
+
+.norm-page__title {
+	margin: 0 0 24px;
+	font-size: var(--wp--preset--font-size--xx-large);
+	letter-spacing: -0.03em;
+}
+
+.norm-company {
+	max-width: 960px;
+}
+
+.norm-company > * + * {
+	margin-top: 24px;
+}
+
+.norm-company h2 {
+	margin-top: 48px;
+	font-size: var(--wp--preset--font-size--x-large);
+	letter-spacing: -0.02em;
+}
+
+.norm-card-plain {
+	height: 100%;
+	padding: 28px;
+	border-radius: var(--wp--custom--radius--medium);
+}
+
+.norm-card-plain > * + * {
+	margin-top: 8px;
+}
+
+.norm-card-plain h3 {
+	margin: 0 0 8px;
+}
+
+.norm-company .wp-block-table table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.norm-company .wp-block-table thead {
+	border-bottom: 0;
+}
+
+.norm-company .wp-block-table th,
+.norm-company .wp-block-table td {
+	padding: 12px 16px;
+	text-align: left;
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.norm-company .wp-block-table th {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.wp-block-details {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-details summary {
+	padding: 16px 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.wp-block-details[open] summary {
+	padding-bottom: 8px;
+}
+
+.wp-block-details > :not(summary) {
+	margin: 0 0 16px;
+	color: var(--wp--preset--color--muted);
+}

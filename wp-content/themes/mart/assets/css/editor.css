@@ -1,4 +1,223 @@
 /*
- * Block editor styles (spec 0030): filled in for this theme in a later
- * slice; the file exists so the editor can load it.
+ * Block editor styles (spec 0030): the content rules of the theme, so
+ * patterns look in the editor as they do on the site. Colours, fonts and
+ * widths come from theme.json. WordPress scopes this file to the editor.
+ * Copied from main.css by hand: keep the two in step.
  */
+
+/* Sections and blocks (home patterns) */
+.mart-section {
+	padding: 32px 24px 0;
+}
+
+.mart-section h2 {
+	margin: 0 0 16px;
+}
+
+/* Hero: a large banner plus two promo cards. */
+.mart-hero__grid {
+	gap: 16px;
+	margin: 0;
+}
+
+.mart-hero__grid > .wp-block-column {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.mart-banner,
+.mart-promo {
+	border-radius: var(--wp--custom--radius--medium);
+}
+
+.mart-banner {
+	text-align: left;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 360px;
+	padding: 40px;
+	background-image: linear-gradient(135deg, #0b57d0, #083d96);
+}
+
+.mart-banner h1 {
+	margin: 8px 0 12px;
+	letter-spacing: -0.02em;
+}
+
+.mart-banner .wp-block-button__link {
+	color: var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--base);
+}
+
+.mart-banner .wp-block-button__link:hover {
+	color: var(--wp--preset--color--accent-dark);
+	background: var(--wp--preset--color--soft);
+}
+
+.mart-promo {
+	flex: 1;
+	padding: 24px;
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--line);
+}
+
+.mart-promo h2 {
+	margin: 0 0 4px;
+}
+
+.mart-promo h2 a {
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+}
+
+.mart-eyebrow {
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.wp-block-button__link {
+	padding: 12px 24px;
+	color: var(--wp--preset--color--base);
+	text-decoration: none;
+	background: var(--wp--preset--color--accent);
+	border-radius: var(--wp--custom--radius--pill);
+}
+
+.wp-block-button__link:hover {
+	color: var(--wp--preset--color--base);
+	background: var(--wp--preset--color--accent-dark);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link {
+	color: var(--wp--preset--color--accent);
+	background: none;
+	border: 1px solid currentcolor;
+}
+
+.mart-card,
+.mart-tile {
+	height: 100%;
+	border-radius: var(--wp--custom--radius--medium);
+}
+
+.mart-card {
+	padding: 28px 28px 0;
+	overflow: hidden;
+}
+
+.mart-card h3 {
+	margin: 0 0 4px;
+}
+
+.mart-card h3 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.mart-card .wp-block-image {
+	margin: 24px 0 0;
+}
+
+.mart-card img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: var(--wp--custom--radius--small) var(--wp--custom--radius--small) 0 0;
+}
+
+.mart-tile {
+	min-height: 200px;
+	padding: 32px;
+}
+
+.mart-tile h2 {
+	margin-top: 0;
+}
+
+.mart-tile a {
+	color: inherit;
+}
+
+/* Generic pages and company page patterns */
+.mart-page {
+	padding-top: 40px;
+}
+
+.mart-page__title {
+	margin: 0 0 24px;
+	font-size: var(--wp--preset--font-size--xx-large);
+	letter-spacing: -0.03em;
+}
+
+.mart-company {
+	max-width: 960px;
+}
+
+.mart-company > * + * {
+	margin-top: 24px;
+}
+
+.mart-company h2 {
+	margin-top: 48px;
+	font-size: var(--wp--preset--font-size--x-large);
+	letter-spacing: -0.02em;
+}
+
+.mart-card-plain {
+	height: 100%;
+	padding: 28px;
+	border-radius: var(--wp--custom--radius--medium);
+}
+
+.mart-card-plain > * + * {
+	margin-top: 8px;
+}
+
+.mart-card-plain h3 {
+	margin: 0 0 8px;
+}
+
+.mart-company .wp-block-table table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.mart-company .wp-block-table thead {
+	border-bottom: 0;
+}
+
+.mart-company .wp-block-table th,
+.mart-company .wp-block-table td {
+	padding: 12px 16px;
+	text-align: left;
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.mart-company .wp-block-table th {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.wp-block-details {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-details summary {
+	padding: 16px 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.wp-block-details[open] summary {
+	padding-bottom: 8px;
+}
+
+.wp-block-details > :not(summary) {
+	margin: 0 0 16px;
+	color: var(--wp--preset--color--muted);
+}
