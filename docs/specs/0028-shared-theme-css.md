@@ -1,8 +1,9 @@
 # Spec 0028: One source for the CSS that Pure, Volt and Folio share
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-21
+- Approved: 2026-12-21 by the project owner (recommendations in the open questions accepted)
 - Related: specs 0001 to 0003 (Pure, Volt, Folio), the audit of 2026-12 (finding: the same CSS is kept three times)
 
 ## Context
@@ -55,7 +56,8 @@ step on the host and no change in what the visitor sees.
 - `scripts/build-theme-css.js`: `node scripts/build-theme-css.js` writes the files, `--check` writes nothing and exits
   non-zero when a committed file differs from what the sources produce. Node, because the repository already uses it
   for tooling and CI has it; no new dependency (plain string replacement).
-- Generated files start with a comment: `Generated from src/classic-css by scripts/build-theme-css.js; do not edit.`
+- Generated files start with a comment that names the sources (`src/classic-css/shared/<file>.css` and the theme's own
+  file) and says not to edit.
 - `npm run build:css` runs the build; `.githooks/pre-commit` and the CI lint job run `--check`. The generated files are
   committed, so a theme folder stays installable on its own and the host never builds anything.
 - Stylelint and Prettier keep covering the generated files; the sources are covered too.
@@ -96,3 +98,4 @@ The visitor receives the same CSS as before, byte for byte after the header comm
 ## Change log
 - 2026-12-21: drafted after measuring the duplication; waiting for the owner's approval of the open-question
   recommendations.
+- 2026-12-21: approved with all five recommendations.
