@@ -1,6 +1,6 @@
 # Spec 0030: The block editor looks like the classic themes
 
-- Status: Approved
+- Status: Implemented
 - Owner (approver): project owner
 - Date: 2026-12-21
 - Approved: 2026-12-21 by the project owner (recommendations in the open questions accepted)
@@ -44,7 +44,7 @@ does, so the content manager edits what the visitor will see, on every classic t
 | S0030-AC3 | Given the editor canvas of each classic theme, when it loads, then it shows the theme's page background and text colour (dark on Volt) | `tests/e2e/editor-styles.spec.js` |
 | S0030-AC4 | Given a public page, when it loads, then no editor stylesheet is requested | `tests/e2e/editor-styles.spec.js` |
 | S0030-AC5 | Given the editor stylesheet of a theme, when its size is measured, then it is at most 30 KB and holds no rule for the site header, footer, cart, search panel or other chrome that the editor does not show | `tests/build-theme-files.test.js` |
-| S0030-AC6 | Given a theme, when the owner opens the editor on a post, then the pattern blocks show no "unexpected or invalid content" warning (the editor styles do not change block markup) | `manual: open one page per theme in the editor and look for warnings; same checklist as S0001-AC4` |
+| S0030-AC6 | Given a theme, when the owner opens the editor on a post, then the pattern blocks show no "unexpected or invalid content" warning (the editor styles do not change block markup) | `tests/e2e/editor-styles.spec.js` |
 
 ## Design and behaviour
 - Each classic theme declares `add_theme_support( 'editor-styles' )` and calls `add_editor_style( 'assets/css/editor.css' )`
@@ -105,3 +105,9 @@ No front-end effect (AC4). The editor loads one extra stylesheet of at most 30 K
   container with padding, which the editor canvas cannot know. With `editor.css` AC1 to AC4 pass on Pure, Volt and Folio
   (shared source, Folio hero override); without it AC1 and AC2 fail. The front-end HTML of 22 pages is unchanged on all
   five themes. Mart and Norm have a placeholder `editor.css` (slice 3).
+- 2026-12-21: slices 3 and 4 done. Pushing slice 1 and 2 left CI red: the editor test failed on Mart and Norm, whose
+  `editor.css` was still a placeholder (my mistake: the test should have passed on every theme, or skipped the unfinished
+  ones, before the push). Mart and Norm now have their content rules copied by hand from `main.css` (the files carry a
+  note to keep them in step). The hero probes are theme-neutral (Norm has no button or h1 in its hero). AC6 is now an
+  automatic check (no `.block-editor-warning` in the canvas) instead of a manual one; AC5 is a test over the five
+  files (size and no chrome selectors). AC1 to AC4 and AC6 pass on all five themes. Spec implemented.
