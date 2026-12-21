@@ -1,8 +1,9 @@
 # Spec 0030: The block editor looks like the classic themes
 
-- Status: Draft
+- Status: Approved
 - Owner (approver): project owner
 - Date: 2026-12-21
+- Approved: 2026-12-21 by the project owner (recommendations in the open questions accepted)
 - Related: specs 0001 to 0005 (the classic themes and their editable patterns, S0001-AC4 and its copies), spec 0028 and
   0029 (shared sources), spec 0010 (Frame already loads its stylesheet in the editor)
 
@@ -96,3 +97,4 @@ No front-end effect (AC4). The editor loads one extra stylesheet of at most 30 K
 
 ## Change log
 - 2026-12-21: drafted; waiting for the owner's approval of the open-question recommendations.
+- 2026-12-21: approved with all five recommendations.
