@@ -105,3 +105,12 @@ Identical files at run time apart from one extra docblock line per PHP file.
 - 2026-12-21: drafted after measuring the duplication; waiting for the owner's approval of the open-question
   recommendations.
 - 2026-12-21: approved with all six recommendations.
+- 2026-12-21: slice 1 done (generator generalised and renamed, tests AC1 to AC5, scripts, hook, CI). Slice 2 done: 13
+  files (templates, template parts, `navigation.js`) and 7 patterns are shared by the five themes; Mart overrides
+  the About and Contacts patterns. Each generated file differs from the old one by only the two docblock lines
+  (200 inserted lines, none removed). AC6: the server HTML of 22 pages (home, shop, product, company pages, blog post,
+  cart, checkout, account, wishlist, compare, search, 404, an English page, a category) from freshly seeded content is
+  identical before and after for all five themes; the blog index is left out because posts with the same date come in
+  random order. AC7: layout, a11y, pages, comments, catalog cart, contact form, plain permalinks, search field and
+  responsive specs: 133 to 135 passed on each of the five themes; `composer lint`, `composer phpstan` and `npm run
+  lint` pass. `home-picks.php` stays for slice 4 (Mart and Norm differ).
