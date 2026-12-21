@@ -104,3 +104,7 @@ The visitor receives the same CSS as before, byte for byte after the header comm
   checked on effective declarations per selector and media context (a rule that only moved or merged does not count as
   a change); the comparison script is not committed, the result is "same" for all six files. Layout, catalog layout,
   a11y, focus ring, checkout contrast, catalog cart and pages specs: 119 passed on each of the three themes.
+- 2026-12-21: slice 3 done: `product.css` (Volt: tab and review button rules; Folio: 4 / 5 gallery ratio) and
+  `checkout.css` (Volt: error colours, payment box text, the dark-scheme and Select2 block) are shared with per-theme
+  files. Comparison "same" for all six files; layout, catalog layout, a11y, focus ring, checkout, checkout contrast,
+  catalog cart, comments, gallery, lightbox, pages and sticky cart specs: 148 passed on Pure, 143 on Volt and Folio.
